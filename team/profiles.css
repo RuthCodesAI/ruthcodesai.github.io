@@ -7,10 +7,18 @@
 }
 
 .team h1 {
-  margin: 0 0 clamp(1.75rem, 3.6vw, 3.25rem);
+  margin: 0 0 clamp(1.1rem, 2.2vw, 1.9rem);
   font-size: min(clamp(3.25rem, 7vw, 6rem), 22vw);
   line-height: .96;
   letter-spacing: -.045em;
+}
+
+.team-thesis {
+  max-width: 58ch;
+  margin: 0 0 clamp(2rem, 3.8vw, 3.25rem);
+  color: var(--quiet);
+  font-size: clamp(1.18rem, 1.5vw, 1.44rem);
+  line-height: 1.46;
 }
 
 .founder-index { display: none; }
@@ -120,8 +128,27 @@
   margin-block-start: .9em;
 }
 
+.team-joining {
+  margin-top: clamp(2.75rem, 5vw, 4.5rem);
+  padding-top: clamp(1.75rem, 3.2vw, 2.5rem);
+  border-top: 1px solid var(--line);
+}
+
+.team-joining .folio {
+  margin: 0 0 .85rem;
+}
+
+.team-joining .joining-copy {
+  max-width: 58ch;
+  margin: 0;
+  color: color-mix(in srgb, var(--ink) 84%, var(--ground) 16%);
+  font-size: clamp(1.12rem, 1.4vw, 1.36rem);
+  line-height: 1.5;
+}
+
 @media (max-width: 56rem) {
-  .team h1 { margin-block-end: .4em; }
+  .team h1 { margin-block-end: .35em; }
+  .team-thesis { margin-bottom: clamp(1rem, 2.5vw, 1.5rem); }
   .founder-index {
     display: flex;
     flex-wrap: wrap;

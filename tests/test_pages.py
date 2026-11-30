@@ -88,7 +88,8 @@ class Pages(unittest.TestCase):
         frames = page.locator('main svg').evaluate('''svg => {
           const animations = svg.getAnimations({subtree: true});
           const left = svg.querySelector('.left'), right = svg.querySelector('.right');
-          const gap = () => right.getBoundingClientRect().left - left.getBoundingClientRect().right;
+          const scale = svg.getBoundingClientRect().width / 240;
+          const gap = () => Math.round(((right.getBoundingClientRect().left - left.getBoundingClientRect().right) / scale) * 100) / 100;
           const snapshot = time => {
             for (const a of animations) { a.pause(); a.currentTime = time; }
             return [gap(), Number(getComputedStyle(svg.querySelector('.ghost')).opacity)];
@@ -100,7 +101,8 @@ class Pages(unittest.TestCase):
         self.assertEqual(start, [0, 0])
         self.assertLess(start[0], moving[0])
         self.assertLess(moving[0], final[0])
-        self.assertEqual(final, [46, 1])
+        self.assertAlmostEqual(final[0], 46, delta=0.1)
+        self.assertEqual(final[1], 1)
         self.assertEqual(later, final)
         self.assertEqual(frames['iterations'], [1, 1, 1])
 
@@ -111,14 +113,25 @@ class Pages(unittest.TestCase):
                 self.assertTrue(page.evaluate("document.querySelector('link[rel~=icon]')?.href.startsWith('data:image/svg+xml')"))
                 self.assertTrue(page.evaluate("!!document.querySelector('meta[property=\"og:image\"]')?.content"))
                 self.assertTrue(page.evaluate("!!document.querySelector('meta[name=\"description\"]')?.content"))
+                self.assertEqual(page.locator('meta[name="robots"]').count(), 0)
+        page404 = self.visit('/no/such/page/', 404)
+        self.assertEqual(page404.locator('meta[name="robots"]').get_attribute('content'), 'noindex,nofollow')
+
+    def test_robots_and_sitemap_present_for_launch(self):
+        robots = self.visit('/robots.txt', 200)
+        self.assertIn('Sitemap: https://ruth.codes/sitemap.xml', robots.locator('body').inner_text())
+        sitemap = (ROOT / 'sitemap.xml').read_text(encoding='utf-8')
+        for loc in ('https://ruth.codes/', 'https://ruth.codes/about/', 'https://ruth.codes/team/', 'https://ruth.codes/privacy/'):
+            self.assertIn(f'<loc>{loc}</loc>', sitemap)
 
     def test_about_print_follows_reader_color_scheme_and_edition_toggle(self):
         page = self.visit('/about/', 200, js=True)
         self.assertEqual(
             page.get_by_role('heading', level=1).inner_text().strip(),
-            'We build legal infrastructure tailored closely to each organization’s needs.',
+            'We engineer sovereign legal infrastructure for consequential work.',
         )
-        self.assertEqual(page.locator('p.folio').inner_text().strip(), 'About Ruth')
+        self.assertEqual(page.locator('p.folio').first.text_content().strip(), 'About Ruth')
+        self.assertEqual(page.locator('.operations .op-item').count(), 4)
         for mode, token in [('light', 'about-justitia-day'), ('dark', 'about-justitia-night')]:
             with self.subTest(mode=mode):
                 page.emulate_media(color_scheme=mode)
@@ -129,9 +142,11 @@ class Pages(unittest.TestCase):
 
     def test_team_has_balanced_three_paragraph_bios_and_framed_portraits(self):
         page = self.visit('/team/', 200)
+        self.assertEqual(page.locator('.team-thesis').count(), 1)
+        self.assertEqual(page.locator('.team-joining').count(), 1)
         for name, home in [('Jonas Hertner', 'https://jonashertner.com/'),
                            ('Joel Niklaus', 'https://niklaus.ai/')]:
-            section = page.locator('section').filter(has=page.get_by_role('heading', name=name))
+            section = page.locator('section.founder').filter(has=page.get_by_role('heading', name=name))
             self.assertEqual(section.locator('.bio > p').count(), 3)
             self.assertTrue(section.locator('.bio > p').first.inner_text().startswith(f'{name} is '))
             self.assertEqual(section.locator('h2 a').get_attribute('href'), home)

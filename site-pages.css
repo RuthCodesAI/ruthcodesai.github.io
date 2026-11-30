@@ -124,6 +124,10 @@ html[data-ruth-theme="day"] .reading-page:not(:has(.about-print)) {
   line-height: 1.44;
 }
 
+.about .practice + .practice {
+  margin-top: 1.05em;
+}
+
 .about-print {
   display: block;
   aspect-ratio: 840 / 874;
@@ -193,12 +197,12 @@ html[data-ruth-theme="day"] .about-print {
   max-width: 44ch;
 }
 
-/* Compact 3-column Swiss operational specification band ("How Ruth runs") */
+/* Architectural 2x2 Swiss operational specification band ("How Ruth operates") */
 .operations {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  column-gap: clamp(2rem, 4.5vw, 4rem);
-  row-gap: clamp(1.5rem, 3vw, 2.25rem);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(2.25rem, 6vw, 5.75rem);
+  row-gap: clamp(2rem, 3.8vw, 3.25rem);
   margin-top: clamp(2.75rem, 5vw, 4.5rem);
   padding-top: clamp(1.75rem, 3.2vw, 2.75rem);
   border-top: 1px solid var(--line);
@@ -225,7 +229,7 @@ html[data-ruth-theme="day"] .about-print {
   margin: 0;
   color: color-mix(in srgb, var(--ink) 78%, var(--ground) 22%);
   font: 420 .96rem/1.56 var(--sans);
-  max-width: 42ch;
+  max-width: 44ch;
 }
 
 .about .origin {
@@ -488,6 +492,13 @@ html[data-ruth-theme="day"] .about-print {
   align-items: center;
   min-height: 44px;
   text-decoration: none;
+}
+
+.colophon-entity {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--quiet);
 }
 
 .colophon-links a:is(:hover, :focus-visible) {

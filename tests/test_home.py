@@ -10,7 +10,7 @@ from playwright.sync_api import expect, sync_playwright
 
 
 ROOT = Path(__file__).resolve().parents[1]
-HEADLINE = 'Legal infrastructure tailored to your organization.'
+HEADLINE = 'Sovereign legal infrastructure, built for consequential work.'
 
 
 class Quiet(SimpleHTTPRequestHandler):

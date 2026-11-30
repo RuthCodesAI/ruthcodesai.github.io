@@ -171,8 +171,8 @@ export function initSiteMenu() {
 
   // Full-viewport Swiss archival monograph menu overlay.
   const entries = [
-    { num: '01', label: 'Home', sub: 'Tailored legal infrastructure', href: '/' },
-    { num: '02', label: 'About', sub: 'Four pillars & how Ruth runs', href: '/about/' },
+    { num: '01', label: 'Home', sub: 'Sovereign legal infrastructure', href: '/' },
+    { num: '02', label: 'About', sub: 'Architecture & how Ruth operates', href: '/about/' },
     { num: '03', label: 'Team', sub: 'Jonas Hertner & Joel Niklaus', href: '/team/' },
   ];
 
