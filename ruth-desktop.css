@@ -69,20 +69,6 @@
   }
 
   .hero-lockup :is(.headline-lead, .headline-end) { display: block; }
-
-  .hero-lockup .hero-headline {
-    grid-row: 3;
-    align-self: center;
-    align-items: flex-start;
-  }
-
-  .hero-lockup .hero-headline h1 { align-self: flex-start; }
-
-  .hero-lockup .hero-audience {
-    max-width: 38ch;
-    text-align: left;
-    text-shadow: none;
-  }
   .hero-lockup :is(h1, .join)::before { content: none; }
   .hero-lockup .join { text-shadow: none; }
 
