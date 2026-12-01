@@ -26,7 +26,7 @@ html[data-ruth-theme="day"] .art .veil {
   background: none;
 }
 html[data-ruth-theme="day"] :is(h1, .join)::before { background: none; }
-html[data-ruth-theme="day"] .join { text-shadow: none; }
+html[data-ruth-theme="day"] :is(.join, .hero-audience) { text-shadow: none; }
 
 @media (prefers-color-scheme: light) {
   html:not([data-ruth-theme="night"]) body[data-design] {
@@ -48,7 +48,7 @@ html[data-ruth-theme="day"] .join { text-shadow: none; }
     background: none;
   }
   html:not([data-ruth-theme="night"]) :is(h1, .join)::before { background: none; }
-  html:not([data-ruth-theme="night"]) .join { text-shadow: none; }
+  html:not([data-ruth-theme="night"]) :is(.join, .hero-audience) { text-shadow: none; }
 }
 
 @media (forced-colors: active) {

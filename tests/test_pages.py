@@ -128,7 +128,7 @@ class Pages(unittest.TestCase):
         page = self.visit('/about/', 200, js=True)
         self.assertEqual(
             page.get_by_role('heading', level=1).inner_text().strip(),
-            'We engineer sovereign legal infrastructure for consequential work.',
+            'We build the legal systems that consequential decisions run on.',
         )
         self.assertEqual(page.locator('p.folio').first.text_content().strip(), 'About Ruth')
         self.assertEqual(page.locator('.operations .op-item').count(), 4)

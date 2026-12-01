@@ -232,7 +232,8 @@ html[data-ruth-theme="day"] .about-print {
   max-width: 44ch;
 }
 
-.about .origin {
+.about .origin,
+.about .example {
   margin-top: clamp(2.5rem, 4.5vw, 4.25rem);
   padding-top: clamp(1.5rem, 2.5vw, 2.1rem);
   border-top: 1px solid var(--line);
@@ -241,9 +242,18 @@ html[data-ruth-theme="day"] .about-print {
   line-height: 1.5;
 }
 
-.origin p {
+.origin p,
+.example p:not(.folio) {
   max-width: 62ch;
   margin: 0;
+}
+
+.about .example .folio {
+  margin: 0 0 .7rem;
+}
+
+.about .example p:not(.folio) {
+  color: var(--ink);
 }
 
 .about time {
@@ -309,6 +319,25 @@ html[data-ruth-theme="day"] .about-print {
 .prose-block p + p {
   grid-column: 2;
   margin-top: .75rem;
+}
+
+.prose-minimal {
+  display: grid;
+  gap: 1rem;
+  padding-top: clamp(1.5rem, 2.8vw, 2.25rem);
+  border-top: 1px solid var(--line);
+}
+
+.prose-minimal p {
+  margin: 0;
+  max-width: 60ch;
+  color: color-mix(in srgb, var(--ink) 80%, var(--ground) 20%);
+  font: 420 1.02rem/1.62 var(--sans);
+}
+
+.prose-minimal .prose-updated {
+  margin-top: .5rem;
+  color: var(--quiet);
 }
 
 /* Shared architectural colophon footer */

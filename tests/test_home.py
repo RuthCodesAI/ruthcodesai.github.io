@@ -187,7 +187,7 @@ class Home(unittest.TestCase):
         trigger.focus()
         page.keyboard.press('Enter')
         expect(email).to_be_focused()
-        expect(page.locator('#waitlist-agreement')).to_have_text('By joining, you agree to receive Ruth launch updates by email.')
+        expect(page.locator('#waitlist-agreement')).to_have_text('By joining, you agree to receive Ruth launch updates by email. You can unsubscribe at any time.')
         page.keyboard.press('Tab')
         expect(join).to_be_focused()
         page.keyboard.press('Enter')
