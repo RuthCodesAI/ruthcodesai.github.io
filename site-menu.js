@@ -1,7 +1,7 @@
 /**
  * Ruth archival monograph mobile navigation menu (<= 680px).
  * Progressively enhances the semantic .masthead / .site-nav on every route:
- *   - Desktop (> 680px): keeps inline About / Team links untouched.
+ *   - Desktop (> 680px): keeps inline About / Use cases / Team links untouched.
  *   - Mobile (<= 680px): reveals a razor-thin two-hairline toggle at top-right
  *     across every route that morphs in-place into an archival x and opens a
  *     full-viewport laid-cotton (Day) or obsidian (Night) editorial index.
@@ -173,7 +173,8 @@ export function initSiteMenu() {
   const entries = [
     { num: '01', label: 'Home', sub: 'Sovereign legal infrastructure', href: '/' },
     { num: '02', label: 'About', sub: 'Architecture & how Ruth operates', href: '/about/' },
-    { num: '03', label: 'Team', sub: 'Jonas Hertner & Joel Niklaus', href: '/team/' },
+    { num: '03', label: 'Use cases', sub: 'Eighteen use cases, figure by figure', href: '/examples/' },
+    { num: '04', label: 'Team', sub: 'Jonas Hertner & Joel Niklaus', href: '/team/' },
   ];
 
   const sheet = document.createElement('div');

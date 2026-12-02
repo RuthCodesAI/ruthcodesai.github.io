@@ -1,0 +1,21 @@
+{
+  "title": "Four documents, one share sale",
+  "desc": "Family A has an offer of CHF 48m for its 50% stake. Four documents bear on the sale: the articles of association, which bind the company and every shareholder, a shareholders’ agreement between the two families, and side letters of 2019 and 2022. On consent, the board must approve the transfer and Family B must consent: both apply. On pre-emption, the agreement’s 30-day right of first refusal is extended to 60 days by the 2019 letter. On price, the articles and the 2022 letter point to net asset value from audited accounts, CHF 36m, while the agreement matches the buyer’s offer, CHF 48m. CHF 12m is in dispute. The process: notice on day 0, the window closes on day 60, then the sale with both consents. Illustrative figures.",
+  "sources": {
+    "note": "An illustrative case. Amounts in CHF m. The clauses of the articles, the shareholders' agreement and the side letters are assumed for the example; which rules apply to a transfer restriction depends on the company's law and its articles.",
+    "items": [
+      {
+        "text": "Switzerland: Art. 685b para. 1 OR. Where the articles make the transfer of registered shares subject to approval, the company may refuse it for an important reason stated in the articles, or by offering to take over the shares for its own account, for other shareholders or for third parties at their real value at the time of the request.",
+        "url": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_685b"
+      },
+      {
+        "text": "Switzerland: Art. 685b para. 5 OR. The court at the company's seat can be asked to determine the real value; the company bears the cost of the valuation.",
+        "url": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_685b"
+      },
+      {
+        "text": "The shareholders' agreement (consent of Family B, a 30-day right of first refusal, a price matching the buyer's offer) and the side letters of 2019 (window extended to 60 days) and 2022 (net asset value from audited accounts)."
+      }
+    ],
+    "asof": "1 December 2026"
+  }
+}

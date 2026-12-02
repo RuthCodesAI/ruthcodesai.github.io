@@ -1,0 +1,41 @@
+{
+  "title": "Royalty term mapped country by country",
+  "desc": "A royalty fund buys royalties on a drug's sales in the US, Germany, France and Italy from January 2027. The license pays in each country until the later of the last valid patent claim covering the product, SPCs included, and the end of regulatory exclusivity. The basic patent expires in July 2029. A US term extension runs to July 2031, 14 years after approval; EU SPCs run to July 2033 and, with 6 months for a completed paediatric plan, to January 2034. Regulatory exclusivity ended earlier: July 2022 in the US, July 2028 in the EU. On the seller's model the fund receives USD 606m: US 270, Germany 168, France 98, Italy 70. A nullity action is pending against the German SPC. If it succeeds, German royalties end with the patent in July 2029: Germany 60, and USD 498m in all.",
+  "sources": {
+    "note": "A stylised case: the product, dates and amounts are fictional. Royalties in USD m, undiscounted. The license's definitions of the royalty term and of a valid claim are assumed for the example. The EU pharmaceutical reform (procedure 2023/0132(COD)) was adopted by the Council on 28 September 2026 and by Parliament on 25 November 2026 and awaits publication in the Official Journal. It sets new protection periods for medicines authorised under it; even its longest, 12 years, would end before this product's SPCs.",
+    "items": [
+      {
+        "text": "EU: Regulation (EC) No 469/2009 on supplementary protection certificates for medicinal products. Art. 3 (conditions, including a basic patent in force protecting the product), Art. 13(1) to (3) (duration: the period from patent application to first EU authorisation, less 5 years, at most 5 years, plus 6 months under the paediatric regulation), Art. 15(1)(a) (invalidity where granted contrary to Art. 3).",
+        "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02009R0469-20190701"
+      },
+      {
+        "text": "EU: Regulation (EC) No 1901/2006 on medicinal products for paediatric use, Art. 36(1): a six-month extension of the SPC where the application includes the results of all studies under an agreed paediatric investigation plan.",
+        "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32006R1901"
+      },
+      {
+        "text": "EU: Directive 2001/83/EC, Art. 10(1): a generic may rely on the reference product's data after 8 years and reach the market after 10 years from the initial authorisation, 11 years with a significant new indication in the first 8 years.",
+        "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02001L0083-20250101"
+      },
+      {
+        "text": "EU pharmaceutical reform: Legislative Observatory, procedure 2023/0132(COD), status and dates of adoption.",
+        "url": "https://oeil.secure.europarl.europa.eu/oeil/en/procedure-file?reference=2023/0132(COD)"
+      },
+      {
+        "text": "EU pharmaceutical reform: Council of the EU, press release of 28 September 2026 on the adoption of the pharma package and its protection periods.",
+        "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/09/28/pharma-package-council-adopts-new-rules-for-a-fairer-and-more-competitive-eu-pharmaceutical-sector/"
+      },
+      {
+        "text": "US: 35 U.S.C. 156(c)(3). Patent term extension: the remaining term after approval plus the extension may not exceed 14 years.",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title35/html/USCODE-2023-title35-partII-chap14-sec156.htm"
+      },
+      {
+        "text": "US: 21 U.S.C. 355(j)(5)(F)(ii). New chemical entity exclusivity: no abbreviated application for 5 years from approval, or 4 years with a certification of patent invalidity or non-infringement.",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title21/html/USCODE-2023-title21-chap9-subchapV-partA-sec355.htm"
+      },
+      {
+        "text": "The license: royalties in each country until the later of the expiry of the last valid claim of a licensed patent covering the product there, SPCs and patent term extensions included, and the end of regulatory exclusivity there. A claim held invalid by a final decision is no longer a valid claim."
+      }
+    ],
+    "asof": "1 December 2026"
+  }
+}

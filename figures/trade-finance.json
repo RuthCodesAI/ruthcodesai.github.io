@@ -1,0 +1,25 @@
+{
+  "title": "Three documents checked against the record",
+  "desc": "A trader presents three documents for a drawing of USD 31.5m. The bill of lading says Vessel 1 loaded 50,000 t at Port A on 14 March, but the vessel’s position track shows it 620 nautical miles from Port A that day; it arrived on 19 March. The warehouse receipt is for 50,000 t in Tank 4, which holds 80,000 t, yet receipts for 50,000 t in the same tank are already pledged to other banks, so this one claims 20,000 t more than the tank can hold. The invoice, INV-2207 for 50,000 t at USD 630, was already financed in a drawing on 2 February. All three findings are flagged when the documents are presented, and the drawing is held before the bank pays.",
+  "sources": {
+    "note": "The rules the notes rely on, read at these official sources. The facility terms are assumed for the example.",
+    "items": [
+      {
+        "text": "Carriage of Goods by Sea Act 1971, Schedule (Hague-Visby Rules), Art. III r. 3, 4 and 7 (United Kingdom)",
+        "url": "https://www.legislation.gov.uk/ukpga/1971/19/schedule"
+      },
+      {
+        "text": "Swiss Civil Code (ZGB), Art. 902: pledge of goods represented by a document of title",
+        "url": "https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_902"
+      },
+      {
+        "text": "Swiss Civil Code (ZGB), Art. 925: transfer of a document of title as transfer of the goods; a good-faith acquirer of the goods prevails",
+        "url": "https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_925"
+      },
+      {
+        "text": "Facility agreement: representations on presented documents and events of default (terms assumed for the example)"
+      }
+    ],
+    "asof": "1 December 2026"
+  }
+}

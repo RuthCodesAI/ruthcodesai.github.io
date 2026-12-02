@@ -1,0 +1,34 @@
+{
+  "title": "One counterparty, three ownership tests",
+  "desc": "Counterparty C is owned 30% by one listed person, 25% by another, and 45% by others, with no joint arrangement between the two. EU guidance adds the listed holdings together: at 55% the company counts as owned by listed persons, and its assets are frozen. The UK does not aggregate the holdings of different designated persons: neither holding exceeds 50%, so C is not owned for UK purposes, though the separate control test still applies. Under the US 50 Percent Rule the holdings are aggregated, and C is blocked. The figure shows the ownership tests only; each regime also has a control test.",
+  "sources": {
+    "note": "A stylised case. Counterparty C and its shareholders are invented. The figure shows the ownership tests only; each regime also has a separate control test, and a holding subject to a joint arrangement would change the UK answer.",
+    "items": [
+      {
+        "text": "EU: Council of the EU, Update of the EU Best Practices for the effective implementation of restrictive measures, doc 11623/24 (3 July 2024), paras 63 and 64. Ownership is 50% or more of the proprietary rights; the holdings of different listed persons are aggregated, with a worked example of 30% and 25%. Guidance, not binding law.",
+        "url": "https://data.consilium.europa.eu/doc/document/ST-11623-2024-INIT/en/pdf"
+      },
+      {
+        "text": "UK: OFSI, UK Financial Sanctions FAQs, Russia FAQ 4. Different designated persons' holdings are not aggregated unless, for example, they are subject to a joint arrangement or one designated person controls the rights of another.",
+        "url": "https://www.gov.uk/government/publications/uk-financial-sanctions-faqs/uk-financial-sanctions-faqs"
+      },
+      {
+        "text": "UK: HM Treasury, Ownership and Control Test in UK Financial Sanctions Regulations, call for evidence (16 February to 20 April 2026), paras 1.5 and 1.13. The current test is more than 50%; aggregation and a 50% or more threshold were under consideration. No outcome had been published by 1 December 2026.",
+        "url": "https://www.gov.uk/government/calls-for-evidence/ownership-and-control-test-in-uk-financial-sanctions-regulations"
+      },
+      {
+        "text": "US: OFAC FAQ 398. The 50 Percent Rule turns on ownership, not control.",
+        "url": "https://ofac.treasury.gov/faqs/398"
+      },
+      {
+        "text": "US: OFAC FAQ 399. Holdings of blocked persons are aggregated: an entity owned 50% or more in the aggregate by blocked persons is itself blocked.",
+        "url": "https://ofac.treasury.gov/faqs/399"
+      },
+      {
+        "text": "US: OFAC FAQ 401. The rule also reaches indirect ownership.",
+        "url": "https://ofac.treasury.gov/faqs/401"
+      }
+    ],
+    "asof": "1 December 2026"
+  }
+}

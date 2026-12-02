@@ -1,0 +1,17 @@
+{
+  "title": "A compliance certificate, recalculated under the loan",
+  "desc": "A borrower certifies EBITDA of 66.0: 40.0 as reported, plus 12.0 of synergies, 6.0 of restructuring costs and 8.0 for a business acquired after the test date. On that basis leverage is 300.0 ÷ 66.0 = 4.55x against a 5.00x maximum, with 9.1% headroom. The loan’s own definition caps synergies and restructuring together at 20% of reported EBITDA, 8.0, and gives no credit for the acquisition. EBITDA under the loan is 48.0 and leverage 6.25x: a breach, 25% beyond the limit. Applied to 200 loans, each under its own terms, the same method moves the portfolio from no breaches, 29 loans on watch (headroom under 15%) and 171 comfortable, to 6 breaches, 37 on watch and 157 comfortable. Illustrative figures.",
+  "sources": {
+    "note": "Illustrative figures. The certificate, the loan's definitions and the 200 loans are assumed for the example; the covenant test, the add-back cap and the treatment of acquisitions are terms of each facility agreement, which governs over the borrower's own presentation.",
+    "items": [
+      {
+        "text": "The facility agreement (assumed terms): leverage, total debt to EBITDA, may not exceed 5.00x on each test date; EBITDA may add back synergies and restructuring costs up to 20% of reported EBITDA together, and includes acquired businesses only for acquisitions closed within the test period."
+      },
+      {
+        "text": "ECB, Guidance on leveraged transactions (May 2017), Section 3 n. 7: any enhancements to EBITDA should be duly justified and reviewed by a function independent of the front office. Section 5: for most industries, leverage above 6.0 times total debt to EBITDA raises concerns. Section 6: systems should flag weak covenant features, including significant headroom, and track any covenant breach; a breach of a material financial covenant triggers an assessment of financial difficulty and an impairment test.",
+        "url": "https://www.bankingsupervision.europa.eu/ecb/pub/pdf/ssm.leveraged_transactions_guidance_201705.en.pdf"
+      }
+    ],
+    "asof": "1 December 2026"
+  }
+}

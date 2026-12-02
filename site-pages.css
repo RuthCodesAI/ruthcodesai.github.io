@@ -431,6 +431,34 @@ html[data-ruth-theme="day"] .about-print {
   overflow-wrap: normal;
 }
 
+.reading-edition main .examples-more a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  color: var(--ink);
+  font: 430 clamp(1.1rem, 1.35vw, 1.28rem)/1.2 var(--serif);
+  text-decoration: none;
+}
+
+.examples-more {
+  margin: clamp(1rem, 2vw, 1.5rem) 0 0;
+}
+
+.examples-more svg {
+  width: 17px;
+  height: 12px;
+  fill: none;
+  stroke: var(--quiet);
+  stroke-width: 1.35;
+  transition: transform .18s var(--ease), stroke .18s ease;
+}
+
+.examples-more a:is(:hover, :focus-visible) svg {
+  transform: translateX(3px);
+  stroke: var(--ink);
+}
+
 @keyframes example-dwell {
   to { transform: scaleX(1); }
 }

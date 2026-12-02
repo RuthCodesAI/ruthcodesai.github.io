@@ -1,0 +1,20 @@
+{
+  "title": "What one deal touches across six operators",
+  "desc": "A group structure: a listed parent, a holding company, two sub-holdings, and six operating companies, each licensed in its own country. An investor agrees to buy 60% of Sub-holding 2. Control of the three operators beneath it, in Countries C, D and E, passes indirectly, while the operators in Countries A, B and F are untouched. Reading each licence, financing and supply contract shows what the deal needs: the regulator's consent in all three countries, foreign-investment reviews in C and E, lenders' consent at C, at E and under the group facility's disposal clause, and six suppliers' change-of-control consents. In all, 14 consents to obtain before signing.",
+  "sources": {
+    "note": "An illustrative group: no facts about any real country, regulator or operator. Which consents a deal needs turns on each licence, contract and national regime; the 25% and 50% thresholds used in the what-if are assumptions for the example.",
+    "items": [
+      {
+        "text": "UK: National Security and Investment Act 2021, s. 8(2). A person gains control of a qualifying entity when their shareholding rises from 25% or less to more than 25%, from 50% or less to more than 50%, or from less than 75% to 75% or more. Cited as one example of a foreign-investment regime; others set different thresholds and sectors.",
+        "url": "https://www.legislation.gov.uk/ukpga/2021/25/section/8"
+      },
+      {
+        "text": "The licences, financings and supply contracts of Opcos C, D and E: change-of-control clauses that reach control held indirectly, through Sub-holding 2."
+      },
+      {
+        "text": "The group facility agreement: an undertaking not to dispose of assets, including shares in subsidiaries, without the lenders' consent."
+      }
+    ],
+    "asof": "1 December 2026"
+  }
+}

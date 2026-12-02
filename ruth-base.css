@@ -926,7 +926,9 @@ body[data-menu-open="true"] {
 @media (max-height: 520px) and (min-width: 520px) {
   .menu-list {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    /* One row of equal columns, however many entries the index has. */
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
     border-top: 1px solid var(--line);
     border-bottom: 1px solid var(--line);
   }

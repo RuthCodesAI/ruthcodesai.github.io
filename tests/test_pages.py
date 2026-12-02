@@ -9,7 +9,7 @@ import unittest
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-ROUTES = [('About', '/about/'), ('Team', '/team/')]
+ROUTES = [('About', '/about/'), ('Use cases', '/examples/'), ('Team', '/team/')]
 
 
 class PagesHandler(SimpleHTTPRequestHandler):
@@ -108,7 +108,7 @@ class Pages(unittest.TestCase):
         self.assertEqual(frames['iterations'], [1, 1, 1])
 
     def test_all_pages_share_wordmark_favicon_and_og_metadata(self):
-        for route in ('/', '/about/', '/team/', '/privacy/'):
+        for route in ('/', '/about/', '/examples/', '/team/', '/privacy/'):
             with self.subTest(route=route):
                 page = self.visit(route, 200)
                 self.assertTrue(page.evaluate("document.querySelector('link[rel~=icon]')?.href.startsWith('data:image/svg+xml')"))
@@ -122,7 +122,7 @@ class Pages(unittest.TestCase):
         robots = self.visit('/robots.txt', 200)
         self.assertIn('Sitemap: https://ruth.codes/sitemap.xml', robots.locator('body').inner_text())
         sitemap = (ROOT / 'sitemap.xml').read_text(encoding='utf-8')
-        for loc in ('https://ruth.codes/', 'https://ruth.codes/about/', 'https://ruth.codes/team/', 'https://ruth.codes/privacy/'):
+        for loc in ('https://ruth.codes/', 'https://ruth.codes/about/', 'https://ruth.codes/examples/', 'https://ruth.codes/team/', 'https://ruth.codes/privacy/'):
             self.assertIn(f'<loc>{loc}</loc>', sitemap)
 
     def test_about_print_follows_reader_color_scheme_and_edition_toggle(self):
@@ -252,3 +252,277 @@ class Pages(unittest.TestCase):
                 self.assertEqual(privacy.count(), 1)
                 self.assertGreaterEqual(privacy.bounding_box()['height'], 44)
                 self.assertEqual(page.locator('.site-colophon a[href="/imprint/"]').count(), 0)
+
+    FIGURES = tuple(sorted(('insolvency-claims', 'sanctions', 'derivatives', 'recalls', 'telecoms', 'cyber-exposure',
+                           'merger-control', 'humanitarian-aid', 'demurrage', 'trade-finance', 'disputes',
+                           'governance', 'shareholders', 'covenants', 'force-majeure', 'succession', 'royalties',
+                           'outsourcing')))
+
+    def test_examples_page_lists_every_case_without_javascript(self):
+        page = self.visit('/examples/', 200)
+        self.assert_navigation(page)
+        current = page.locator('[aria-current="page"]')
+        self.assertEqual(current.count(), 1)
+        self.assertEqual(current.get_attribute('href'), '/examples/')
+        cases = page.locator('section.case')
+        self.assertEqual(cases.count(), len(self.FIGURES))
+        self.assertEqual(sorted(c.get_attribute('id') for c in cases.all()), list(self.FIGURES))
+        anchors = [a.get_attribute('href') for a in page.locator('.case-index a').all()]
+        self.assertEqual(anchors, ['#' + c.get_attribute('id') for c in cases.all()])
+        about = self.visit('/about/', 200)
+        self.assertEqual(about.locator('.examples a[href="/examples/"]').count(), 1)
+        for slug in self.FIGURES:
+            with self.subTest(slug=slug):
+                fig = page.locator(f'[data-figure="{slug}"]')
+                self.assertTrue(fig.locator('.fig-desc').is_visible())
+                self.assertFalse(fig.locator('.fig-plate').is_visible())
+                self.assertGreater(len(fig.locator('.fig-desc').inner_text()), 120)
+                self.assertNotIn('preparation', fig.locator('.fig-title').inner_text())
+        self.assertNotIn('\u2014', page.locator('main').inner_text())
+
+    def test_examples_figures_settle_and_step_with_reduced_motion(self):
+        page = self.visit('/examples/', 200, js=True)
+        errors = []
+        page.on('pageerror', lambda e: errors.append(str(e)))
+        page.reload()
+        figures = page.locator('[data-figure]')
+        self.assertEqual(sorted(f.get_attribute('data-figure') for f in figures.all()), list(self.FIGURES))
+        for width in (320, 390, 768, 1440):
+            with self.subTest(width=width):
+                page.set_viewport_size({'width': width, 'height': 900})
+                page.wait_for_timeout(150)
+                self.assertLessEqual(page.evaluate('document.documentElement.scrollWidth'), width)
+                for fig in figures.all():
+                    svg = fig.locator('svg.fig-art')
+                    view = float(svg.get_attribute('viewBox').split()[2])
+                    self.assertAlmostEqual(view, svg.bounding_box()['width'], delta=1.5)
+                    self.assertGreater(svg.locator('text').count(), 6)
+        for fig in figures.all():
+            steps = fig.locator('.fig-steps button')
+            self.assertEqual(steps.count(), 5)
+            self.assertEqual(fig.get_attribute('data-state'), 'done')
+            self.assertEqual(steps.nth(4).get_attribute('aria-current'), 'step')
+            first = fig.locator('svg.fig-art').inner_html()
+            steps.nth(1).click()
+            self.assertEqual(steps.nth(1).get_attribute('aria-current'), 'step')
+            self.assertEqual(steps.nth(4).get_attribute('aria-current'), None)
+            self.assertNotEqual(fig.locator('svg.fig-art').inner_html(), first)
+            label = fig.locator('svg.fig-art').get_attribute('aria-labelledby').split()
+            self.assertTrue(all(page.locator('#' + i).count() == 1 for i in label))
+        self.assertEqual(errors, [])
+
+    SIZES = ((320, 640), (360, 740), (390, 844), (430, 932), (600, 900), (669, 900), (768, 1024), (960, 720), (1024, 768),
+             (1280, 800), (1440, 900), (1920, 1080), (844, 390))
+
+    LAYOUT_JS = """() => {
+      const out = [];
+      document.querySelectorAll('[data-figure]').forEach(fig => {
+        const svg = fig.querySelector('svg.fig-art');
+        const box = svg.getBoundingClientRect();
+        const texts = [...svg.querySelectorAll('text')].filter(t => {
+          if (!t.textContent.trim() || t.closest('.fig-markers')) return false;
+          for (let n = t; n && n !== svg; n = n.parentNode) {
+            const cs = getComputedStyle(n);
+            if (cs.display === 'none' || cs.visibility === 'hidden' || +(n.getAttribute('opacity') ?? 1) < .5 || +cs.opacity < .5) return false;
+          }
+          return true;
+        }).map(t => ({ t: t.textContent.trim(), r: t.getBoundingClientRect() }));
+        for (const a of texts) {
+          if (a.r.left < box.left - 1.5 || a.r.right > box.right + 1.5) out.push(`${fig.dataset.figure}: "${a.t}" leaves the figure`);
+        }
+        for (let i = 0; i < texts.length; i++) for (let j = i + 1; j < texts.length; j++) {
+          const a = texts[i].r, b = texts[j].r;
+          const ix = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+          const iy = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+          if (ix > 2 && iy > 3) out.push(`${fig.dataset.figure}: "${texts[i].t}" overlaps "${texts[j].t}"`);
+        }
+        if (svg.querySelector('.fig-markers.is-on')) svg.querySelectorAll('.fig-marker-ring').forEach((m, k) => {
+          const r = m.getBoundingClientRect();
+          if (r.left < box.left - 1.5 || r.right > box.right + 1.5 || r.top < box.top - 1.5 || r.bottom > box.bottom + 1.5)
+            out.push(`${fig.dataset.figure}: note ${k + 1} leaves the figure`);
+          for (const a of texts) {
+            const ix = Math.min(a.r.right, r.right) - Math.max(a.r.left, r.left);
+            const iy = Math.min(a.r.bottom, r.bottom) - Math.max(a.r.top, r.top);
+            if (ix > 2 && iy > 2) out.push(`${fig.dataset.figure}: note ${k + 1} covers "${a.t}"`);
+          }
+        });
+      });
+      return out;
+    }"""
+
+    def test_examples_figures_fit_every_screen(self):
+        page = self.visit('/examples/', 200, js=True)
+        errors = []
+        page.on('pageerror', lambda e: errors.append(str(e)))
+        page.reload()
+        page.wait_for_function("document.querySelectorAll('.case-figure.is-live').length === document.querySelectorAll('[data-figure]').length")
+        for width, height in self.SIZES:
+            with self.subTest(size=f'{width}x{height}'):
+                page.set_viewport_size({'width': width, 'height': height})
+                page.wait_for_timeout(200)
+                self.assertLessEqual(page.evaluate('document.documentElement.scrollWidth'), width)
+                for fig in page.locator('[data-figure]').all():
+                    slug = fig.get_attribute('data-figure')
+                    svg = fig.locator('svg.fig-art')
+                    box = svg.bounding_box()
+                    self.assertAlmostEqual(float(svg.get_attribute('viewBox').split()[2]), box['width'], delta=1.5, msg=slug)
+                    limit = height if height < 600 else height * .8
+                    self.assertLessEqual(box['height'], limit + 1, msg=f'{slug} is taller than the screen allows')
+                    for b in fig.locator('.fig-step, .fig-range, .fig-sources summary').all():
+                        self.assertGreaterEqual(b.bounding_box()['height'], 24, msg=f'{slug} tap target')
+                self.assertEqual(page.evaluate(self.LAYOUT_JS), [])
+                self.assertEqual(page.evaluate(self.INDEX_JS), [], msg='index entries overlap or overflow')
+        self.assertEqual(errors, [])
+
+    # Every index entry stays inside its own cell, and no two cells overlap.
+    INDEX_JS = """() => {
+      const out = [];
+      const items = [...document.querySelectorAll('.case-index li')];
+      const boxes = items.map(li => li.getBoundingClientRect());
+      items.forEach((li, i) => {
+        const c = boxes[i];
+        li.querySelectorAll('.case-thumb, a').forEach(el => {
+          const r = el.getBoundingClientRect();
+          if (r.left < c.left - 1 || r.right > c.right + 1) out.push(`entry ${i + 1} wider than its cell`);
+        });
+        for (let j = i + 1; j < items.length; j++) {
+          const d = boxes[j];
+          if (c.left < d.right - 1 && d.left < c.right - 1 && c.top < d.bottom - 1 && d.top < c.bottom - 1)
+            out.push(`entries ${i + 1} and ${j + 1} overlap`);
+        }
+      });
+      return out;
+    }"""
+
+    def test_examples_every_step_and_what_if_is_legible(self):
+        page = self.visit('/examples/', 200, js=True)
+        errors = []
+        page.on('pageerror', lambda e: errors.append(str(e)))
+        page.reload()
+        page.wait_for_function("document.querySelectorAll('.case-figure.is-live').length === document.querySelectorAll('[data-figure]').length")
+        for width, height in ((320, 640), (390, 844), (768, 1024), (1280, 800)):
+            page.set_viewport_size({'width': width, 'height': height})
+            page.wait_for_timeout(200)
+            for i in range(5):
+                with self.subTest(width=width, step=i + 1):
+                    for fig in page.locator('[data-figure]').all():
+                        fig.locator('.fig-step').nth(i).dispatch_event('click')
+                    self.assertEqual(page.evaluate(self.LAYOUT_JS), [])
+            for end in ('min', 'max'):
+                with self.subTest(width=width, what_if=end):
+                    for r in page.locator('.fig-range').all():
+                        r.fill(r.get_attribute(end))
+                    page.wait_for_timeout(500)
+                    self.assertEqual(page.evaluate(self.LAYOUT_JS), [])
+            for r in page.locator('.fig-control-reset').all():
+                r.dispatch_event('click')
+        self.assertEqual(errors, [])
+
+    def test_examples_figures_meet_the_scene_contract_and_add_up(self):
+        page = self.visit('/examples/', 200, js=True)
+        report = page.evaluate("""async slugs => {
+          const out = {};
+          for (const slug of slugs) {
+            const mod = await import(`/figures/${slug}.js`);
+            const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+            document.body.append(svg);
+            const s = mod.default(svg, 900, { maxH: 700 });
+            const c = s.control;
+            const vals = c ? [c.min, c.value, c.max] : [0];
+            const sentences = [...s.steps.map(x => x.say), ...(s.notes ?? []).flatMap(n => [n.title, n.text, n.cite]),
+              ...(c ? vals.map(v => c.say(v)) : []), c?.label,
+              ...(s.result ? vals.map(v => typeof s.result.label === 'function' ? s.result.label(v) : s.result.label) : [])];
+            out[slug] = {
+              steps: s.steps.length,
+              labels: s.steps.map(x => x.label),
+              ordered: s.steps.every((x, i) => x.a < x.b && (i === 0 || x.a === s.steps[i - 1].b)),
+              result: !!s.result, control: !!c, notes: (s.notes ?? []).length,
+              inRange: (s.notes ?? []).every(n => n.x >= 0 && n.x <= 900 && n.y >= 0 && n.y <= s.H),
+              sentences,
+              audit: mod.audit ? mod.audit().map(([label, got, want]) => [label, +got, +want]) : null,
+              finite: vals.every(v => { try { s.render(s.duration, v); return true; } catch { return false; } }),
+            };
+            svg.remove();
+          }
+          return out;
+        }""", list(self.FIGURES))
+        for slug, r in report.items():
+            with self.subTest(slug=slug):
+                self.assertEqual(r['steps'], 5)
+                self.assertTrue(r['ordered'])
+                self.assertTrue(all(0 < len(label) <= 30 for label in r['labels']), r['labels'])
+                self.assertTrue(r['result'])
+                self.assertTrue(r['control'])
+                self.assertGreaterEqual(r['notes'], 2)
+                self.assertTrue(r['inRange'])
+                self.assertTrue(r['finite'])
+                for text in r['sentences']:
+                    self.assertTrue(text and text.strip(), 'empty sentence')
+                    self.assertNotIn('—', text)
+                self.assertIsNotNone(r['audit'], 'audit() missing')
+                self.assertGreaterEqual(len(r['audit']), 2)
+                for label, got, want in r['audit']:
+                    self.assertAlmostEqual(got, want, places=6, msg=label)
+
+    def test_examples_figures_explain_link_and_respond_to_keys(self):
+        page = self.browser.new_page(reduced_motion='reduce', viewport={'width': 1280, 'height': 900})
+        self.addCleanup(page.close)
+        errors = []
+        page.on('pageerror', lambda e: errors.append(str(e)))
+        page.goto(self.origin + '/examples/#covenants-3')
+        page.wait_for_function("document.querySelectorAll('.case-figure.is-live').length === document.querySelectorAll('[data-figure]').length")
+        fig = page.locator('[data-figure="covenants"]')
+        page.wait_for_function("document.querySelector('[data-figure=covenants] .fig-step[aria-current]')")
+        self.assertEqual(fig.locator('.fig-step').nth(2).get_attribute('aria-current'), 'step')
+        self.assertTrue(fig.locator('.fig-say').inner_text().strip())
+        fig.locator('.fig-step').nth(2).focus()
+        page.keyboard.press('ArrowRight')
+        self.assertEqual(fig.locator('.fig-step').nth(3).get_attribute('aria-current'), 'step')
+        self.assertTrue(page.url.endswith('#covenants-4'))
+        fig.locator('.fig-step').nth(4).click()
+        marker = fig.locator('.fig-marker').first
+        marker.click()
+        note = fig.locator('.fig-note')
+        self.assertTrue(note.is_visible())
+        self.assertGreater(len(note.locator('.fig-note-text').inner_text()), 60)
+        page.keyboard.press('Escape')
+        self.assertFalse(note.is_visible())
+        result = fig.locator('.fig-result-num').inner_text()
+        rng = fig.locator('.fig-range')
+        rng.fill(rng.get_attribute('min') if rng.get_attribute('value') != rng.get_attribute('min') else rng.get_attribute('max'))
+        page.wait_for_timeout(500)
+        self.assertIn('What if', page.evaluate("getComputedStyle(document.querySelector('[data-figure=covenants] .fig-say'), '::before').content"))
+        self.assertNotEqual(fig.locator('.fig-result-num').inner_text(), result)
+        fig.locator('.fig-control-reset').click()
+        self.assertEqual(fig.locator('.fig-result-num').inner_text(), result)
+        thumbs = page.locator('.case-index .case-thumb svg')
+        self.assertEqual(thumbs.count(), len(self.FIGURES))
+        self.assertEqual(errors, [])
+
+    def test_examples_sources_are_listed_without_javascript(self):
+        page = self.visit('/examples/', 200)
+        for slug in self.FIGURES:
+            with self.subTest(slug=slug):
+                details = page.locator(f'[data-figure="{slug}"] details.fig-sources')
+                self.assertEqual(details.count(), 1)
+                self.assertGreaterEqual(details.locator('li').count(), 2)
+                self.assertIn('As of', details.text_content())
+                for a in details.locator('a').all():
+                    self.assertTrue(a.get_attribute('href').startswith('https://'))
+
+    def test_examples_figure_plays_in_view_and_pauses_offscreen(self):
+        page = self.browser.new_page(reduced_motion='no-preference', viewport={'width': 1280, 'height': 900})
+        self.addCleanup(page.close)
+        errors = []
+        page.on('pageerror', lambda e: errors.append(str(e)))
+        page.goto(self.origin + '/examples/')
+        fig = page.locator('[data-figure="sanctions"]')
+        self.assertNotEqual(fig.get_attribute('data-state'), 'playing')
+        fig.scroll_into_view_if_needed()
+        page.wait_for_function("document.querySelector('[data-figure=sanctions]').dataset.state === 'playing'", timeout=3000)
+        before = fig.locator('svg.fig-art').inner_html()
+        page.wait_for_timeout(600)
+        self.assertNotEqual(fig.locator('svg.fig-art').inner_html(), before)
+        page.evaluate('window.scrollTo(0, 0)')
+        page.wait_for_function("document.querySelector('[data-figure=sanctions]').dataset.state === 'paused'", timeout=3000)
+        self.assertEqual(errors, [])

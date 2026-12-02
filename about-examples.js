@@ -58,7 +58,7 @@ function init(root) {
     index.append(button);
     return button;
   });
-  root.append(index);
+  stage.after(index);
 
   index.addEventListener('keydown', event => {
     const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key];

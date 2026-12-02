@@ -1,0 +1,21 @@
+{
+  "title": "The 90-day time bar on a demurrage claim",
+  "desc": "Many tanker charters require a demurrage claim to be presented, with its supporting documents, within 90 days of completion of discharge. Here the claim is USD 312,000: 6.5 days at USD 48,000 a day. Checked as documents arrive, missing pumping records are flagged and chased on day 30, received on day 41, and the claim is presented complete on day 48, with 42 days to spare. Assembled only at the end, the same gap surfaces on day 80: the records arrive on day 91, and the claim, presented on day 98, is time-barred.",
+  "sources": {
+    "note": "A stylised case. The 90-day period follows common tanker charter forms. The day rate, the USD 312,000 claim, and the 11 days it takes to obtain missing records and the further week for the laytime calculation and invoice are assumed for the example. The time bar is a term of the charter, not a statute, and its exact wording decides each case.",
+    "items": [
+      {
+        "text": "The Abqaiq [2011] EWCA Civ 1127 (Court of Appeal): BPVOY4 cl. 20.1 releases the charterers unless a claim in writing is presented with all supporting documentation within 90 days of completion of discharge. The purpose is to let the charterers check the claim while the facts are fresh (para 54, citing The Oltenia); the court looks at the substance of what was presented, not too mechanistically (paras 63 to 64).",
+        "url": "https://caselaw.nationalarchives.gov.uk/ewca/civ/2011/1127"
+      },
+      {
+        "text": "The Eagle Valencia [2010] EWCA Civ 713 (Court of Appeal): under Shellvoy 5 cl. 15(3) a demurrage claim not fully and correctly documented within 90 days is extinguished; the notice of readiness is an essential supporting document, and the owners' alternative claim was extinguished (paras 29 to 31).",
+        "url": "https://caselaw.nationalarchives.gov.uk/ewca/civ/2010/713"
+      },
+      {
+        "text": "The charter party: the demurrage rate, the laytime terms and the 90-day claims clause."
+      }
+    ],
+    "asof": "1 December 2026"
+  }
+}

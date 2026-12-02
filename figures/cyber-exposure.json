@@ -1,0 +1,22 @@
+{
+  "title": "One attack, policy by policy",
+  "desc": "An insurer holds 120 cyber policies. On day 0 ransomware spreads through a shared software supplier and hits 84 policyholders. Reading each policy: 44 cover the loss, 10 do not, and 30 exclude state-backed attacks, so they stay open. On day 20 the same malware is found in every case: one event, so each covered loss is capped by one limit. Of USD 52.4m claimed, USD 41.8m is payable and USD 10.6m lies above limits. On day 140 a government attributes the attack to a state. 24 open policies resolve to excluded; 6 stay open because their wording looks first to attribution by the government of the state where the affected systems are located, and none has been made. Result: 44 covered (USD 41.8m payable), 34 excluded (USD 27.9m), 6 open (USD 5.3m), 36 without loss. Illustrative figures.",
+  "sources": {
+    "note": "A stylised book of policies. The insurer, policyholders, amounts and wordings are invented. The event and limit terms are assumed policy terms; the attribution wordings follow the two LMA model clauses cited, which are market clauses and bind only where a policy adopts them.",
+    "items": [
+      {
+        "text": "Lloyd’s Market Bulletin Y5381, State backed cyber-attack exclusions (17 August 2022). From 31 March 2023, standalone cyber-attack policies in risk codes CY and CZ must, unless Lloyd’s agrees otherwise, exclude war and state-backed cyber-attacks that significantly impair a state’s ability to function or its security capabilities, and set out a robust basis for attribution.",
+        "url": "https://assets.lloyds.com/media/e9a4058c-4c25-48d6-99d3-0c466987e099/Y5381%20Market%20Bulletin%20-%20Cyber-attack%20exclusions.pdf"
+      },
+      {
+        "text": "LMA5567 War, Cyber War and Cyber Operation Exclusion No. 4 (25 November 2021), paras 3 to 6: the insurer bears the burden of proof; attribution by the government of the state where the affected system is located is the primary but not exclusive factor; pending it, the insurer may rely on an objectively reasonable inference and no loss is paid.",
+        "url": "https://lmalloyds.com/wp-content/uploads/2025/10/LMA5567-WarCyberWarandCyberOperationExclusionNo4.pdf"
+      },
+      {
+        "text": "LMA5567A (18 January 2023), para 2: the insured and insurer consider the objectively reasonable evidence available to them, which may include formal attribution by the government of the state where the affected system is located; the insurer’s burden of proof is unchanged.",
+        "url": "https://lmalloyds.com/wp-content/uploads/2025/09/LMA5567A.pdf"
+      }
+    ],
+    "asof": "1 December 2026"
+  }
+}

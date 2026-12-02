@@ -1,0 +1,26 @@
+{
+  "title": "Three hundred contracts, read against the terms DORA requires",
+  "desc": "A bank’s EU entities hold 300 contracts for ICT services, 64 of them supporting critical or important functions as marked in the register of information. A sample of ten is read clause by clause: nine terms every contract needs under Art. 30(2) DORA, and six more under Art. 30(3) where the function is critical or important. Across all 300, each contract is placed by its worst gap: 9 critical contracts have no exit strategy, 14 have limited audit rights, 6 lack other critical terms, 76 lack a term every contract needs, and 195 meet every term. Ruth puts the 23 critical contracts without an exit strategy or full audit rights first. If 120 contracts counted as critical or important, 56 more would owe the Art. 30(3) terms and the count would rise to 65.",
+  "sources": {
+    "note": "A stylised case. The contracts, the counts and the gaps are assumed for the example. DORA sets the terms and the register; ranking gaps by consequence, with exit and audit terms first, is a judgment about supervisory priorities, not a rule in the text. The register’s reporting dates are set by the supervisors and are not shown.",
+    "items": [
+      {
+        "text": "DORA, Regulation (EU) 2022/2554. Art. 30(2): the terms every contract for ICT services must contain. Art. 30(3): the further terms for contracts supporting critical or important functions, among them unrestricted access, inspection and audit rights (e) and exit strategies with a mandatory transition period (f). Art. 3(22): what makes a function critical or important. Art. 28(3): the register of information. Art. 28(8): exit strategies. Applies from 17 January 2025 (Art. 64).",
+        "url": "https://eur-lex.europa.eu/eli/reg/2022/2554/oj/eng"
+      },
+      {
+        "text": "Commission Implementing Regulation (EU) 2024/2956: standard templates for the register of information.",
+        "url": "https://eur-lex.europa.eu/eli/reg_impl/2024/2956/oj/eng"
+      },
+      {
+        "text": "Commission Delegated Regulation (EU) 2024/1773: the policy on contracts for ICT services supporting critical or important functions.",
+        "url": "https://eur-lex.europa.eu/eli/reg_del/2024/1773/oj/eng"
+      },
+      {
+        "text": "Commission Delegated Regulation (EU) 2025/532: subcontracting of ICT services supporting critical or important functions.",
+        "url": "https://eur-lex.europa.eu/eli/reg_del/2025/532/oj/eng"
+      }
+    ],
+    "asof": "1 December 2026"
+  }
+}
