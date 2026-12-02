@@ -257,8 +257,6 @@ html[data-ruth-theme="day"] .about-print {
 .examples-head {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
   min-height: 2.25rem;
   margin-bottom: .55rem;
 }
@@ -266,56 +264,6 @@ html[data-ruth-theme="day"] .about-print {
 .examples-head .folio {
   margin: 0;
 }
-
-.examples-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: .55em;
-  min-height: 2.25rem;
-  padding: 0 0 0 .75rem;
-  border: 0;
-  background: none;
-  color: var(--quiet);
-  font: 500 .72rem/1 var(--mono);
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: color .16s ease;
-}
-
-.examples-toggle:is(:hover, :focus-visible) {
-  color: var(--ink);
-}
-
-.toggle-icon {
-  position: relative;
-  width: .62rem;
-  height: .7rem;
-}
-
-.toggle-icon::before,
-.toggle-icon::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 2px;
-  background: currentColor;
-}
-
-.toggle-icon::before { left: 1px; }
-.toggle-icon::after { right: 1px; }
-
-[data-mode="play"] .toggle-icon::before {
-  left: 1px;
-  width: 0;
-  border-style: solid;
-  border-width: .35rem 0 .35rem .56rem;
-  border-color: transparent transparent transparent currentColor;
-  background: none;
-}
-
-[data-mode="play"] .toggle-icon::after { display: none; }
 
 .example-slide + .example-slide {
   margin-top: clamp(1.5rem, 2.6vw, 2.1rem);
@@ -487,17 +435,51 @@ html[data-ruth-theme="day"] .about-print {
   to { transform: scaleX(1); }
 }
 
+/* Phones and narrow tablets: the numeral becomes a small counter beside the
+   heading, and the index becomes a labelled rail that bleeds to the screen
+   edges and scrolls sideways. */
 @media (max-width: 54rem) {
-  .examples-numeral { display: none; }
+  .examples { position: relative; }
   .examples.is-live .examples-stage { grid-template-columns: minmax(0, 1fr); }
-  .examples-index { grid-template-columns: repeat(var(--count), minmax(0, 1fr)); }
-  .seg-label {
+
+  .examples-numeral {
     position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
+    top: calc(clamp(1.5rem, 2.5vw, 2.1rem) + (2.25rem - 1em) / 2);
+    right: 0;
+    display: flex;
+    margin: 0;
+    color: var(--ink);
+    font: 500 .75rem/1 var(--mono);
+    letter-spacing: .1em;
+  }
+
+  .examples-numeral::after {
+    content: "\2009/\2009" attr(data-total);
+    color: var(--quiet);
+  }
+
+  .numeral-track { transition-duration: .7s; }
+
+  .examples-index {
+    position: relative;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 7.5rem;
+    gap: 0 .9rem;
+    margin-inline: calc(-1 * var(--reading-gutter));
+    padding-inline: var(--reading-gutter);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: var(--reading-gutter);
+    scrollbar-width: none;
+  }
+
+  .examples-index::-webkit-scrollbar { display: none; }
+
+  .examples-seg {
+    scroll-snap-align: center;
+    min-height: 3.5rem;
   }
 }
 

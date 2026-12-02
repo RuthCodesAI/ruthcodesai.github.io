@@ -3,6 +3,7 @@ from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Thread
+import re
 import unittest
 
 from playwright.sync_api import sync_playwright
@@ -148,7 +149,6 @@ class Pages(unittest.TestCase):
             self.assertTrue(slides.nth(i).is_visible())
             self.assertTrue(slides.nth(i).locator('.example-topic').inner_text().strip())
         self.assertEqual(page.locator('.examples-index').count(), 0)
-        self.assertFalse(page.locator('[data-examples-controls]').is_visible())
 
     def test_about_examples_reduced_motion_is_manual_and_accessible(self):
         page = self.visit('/about/', 200, js=True)
@@ -159,7 +159,6 @@ class Pages(unittest.TestCase):
         buttons = root.get_by_role('group', name='Choose an example').get_by_role('button')
         self.assertEqual(buttons.count(), count)
         self.assertEqual(root.get_attribute('data-run'), 'off')
-        self.assertFalse(root.locator('[data-examples-controls]').is_visible())
         first_text = slides.nth(0).locator('.example-text').inner_text()
         self.assertEqual(root.locator('.example-slide:not([inert])').count(), 1)
         buttons.nth(2).click()
@@ -179,12 +178,27 @@ class Pages(unittest.TestCase):
             with self.subTest(width=width):
                 page.set_viewport_size({'width': width, 'height': 900})
                 self.assertLessEqual(page.evaluate('document.documentElement.scrollWidth'), width)
+                # Narrow screens scroll the index sideways; wide screens fit every entry.
+                rail = width < 54 * 16
                 for i in range(count):
                     box = buttons.nth(i).bounding_box()
                     self.assertGreaterEqual(box['height'], 24)
-                    self.assertLessEqual(box['x'] + box['width'], width + 0.5)
+                    self.assertGreaterEqual(box['width'], 24)
+                    if not rail:
+                        self.assertLessEqual(box['x'] + box['width'], width + 0.5)
+                index = root.locator('.examples-index').bounding_box()
+                self.assertAlmostEqual(index['x'], 0 if rail else root.bounding_box()['x'], delta=0.5)
+                self.assertLessEqual(index['x'] + index['width'], width + 0.5)
+        # On a phone the index is a labelled rail that brings the chosen entry into view.
+        page.set_viewport_size({'width': 390, 'height': 844})
+        self.assertTrue(buttons.nth(count - 1).locator('.seg-label').is_visible())
+        buttons.nth(0).focus()
+        page.keyboard.press('End')
+        page.wait_for_function('''() => { const b = document.querySelectorAll('.examples-seg');
+            const r = b[b.length - 1].getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth; }''')
+        self.assertEqual(root.locator('.examples-numeral').get_attribute('data-total'), f'{count:02d}')
 
-    def test_about_examples_rotate_hold_and_pause(self):
+    def test_about_examples_rotate_hold_and_stop_on_choice(self):
         page = self.browser.new_page(reduced_motion='no-preference', viewport={'width': 1280, 'height': 800})
         self.addCleanup(page.close)
         page.add_init_script("document.addEventListener('DOMContentLoaded', () => "
@@ -206,17 +220,13 @@ class Pages(unittest.TestCase):
         self.assertEqual(page.evaluate(current), held)
         page.mouse.move(5, 5)
         page.wait_for_function(f'({current})() !== {held}', timeout=5000)
-        toggle = root.locator('[data-examples-toggle]')
-        toggle.click()
+        self.assertEqual(root.locator('button').filter(has_text=re.compile('pause|play', re.I)).count(), 0)
+        root.locator('.examples-seg').nth(4).click()
         page.mouse.move(5, 5)
         self.assertEqual(root.get_attribute('data-run'), 'off')
-        self.assertEqual(toggle.get_attribute('aria-label'), 'Play examples')
-        stopped = page.evaluate(current)
-        page.wait_for_timeout(1200)
-        self.assertEqual(page.evaluate(current), stopped)
-        toggle.click()
-        page.mouse.move(5, 5)
-        page.wait_for_function(f'({current})() !== {stopped}', timeout=5000)
+        self.assertEqual(page.evaluate(current), 4)
+        page.wait_for_timeout(1500)
+        self.assertEqual(page.evaluate(current), 4, 'a manual choice stops rotation for good')
 
     def test_team_has_balanced_three_paragraph_bios_and_framed_portraits(self):
         page = self.visit('/team/', 200)
