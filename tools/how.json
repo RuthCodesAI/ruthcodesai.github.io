@@ -1,129 +1,357 @@
 {
-  "_": "How Ruth works here: five lines per use case, rendered by tools/figure_markup.py below each figure. goal: whose decision and which workflow. data: inside and outside the client. system: what the models and agents do with it. advice: where legal advice comes in and why it is fast. control: what the client decides and keeps.",
+  "_": "How Ruth works here, one entry per use case, rendered below each figure by tools/figure_markup.py. It reads as a flow: the decision and its owner; the data, the client's own and from outside; what Ruth's system does with it (AI reads documents, rules apply the law, agents watch sources); what the decision owner gets, with the figure's own number; then where legal advice comes in and what the client controls.",
   "insolvency-claims": {
-    "goal": "The portfolio manager decides which claims to buy and at what price, often within days.",
-    "data": "Inside: trade confirmations, transfer agreements, the fund’s pricing model. Outside: the debtor’s schedules and list of payments, the claims register, court dockets.",
-    "system": "Models read every claim file, trace each transfer, match payments to earlier holders and flag clawback, set-off and gaps in title, each with its source.",
-    "advice": "When the administrator sues, the chain and evidence are already assembled, so Ruth advises on the claim that day.",
-    "control": "The fund sets its pricing rules and thresholds; each flag reaches its team for sign-off in the fund’s own tools."
+    "decision": "Which claims to buy, and at what price",
+    "owner": "Portfolio manager",
+    "yours": [
+      "Trade confirmations",
+      "Transfer agreements",
+      "Seller indemnities",
+      "The fund’s pricing model"
+    ],
+    "outside": [
+      "The debtor’s schedules and list of payments",
+      "Claims registers",
+      "Court dockets in each proceeding"
+    ],
+    "reads": "Each claim file, every assignment in its chain and the debtor’s payments before the filing.",
+    "tests": "Set-off, rank, chain of title and clawback exposure, under the law of each proceeding.",
+    "watches": "Each docket for a suit by the administrator, and reprice the claim the same day.",
+    "delivers": "Every claim priced on its own risks before you bid. Here 7.5 of 24.0 at face is lost or at risk, each finding with its source.",
+    "advice": "When the administrator sues, the chain and the evidence are already assembled, so Ruth advises on the claim and the seller’s indemnity that day.",
+    "control": "The fund sets its pricing rules and thresholds. Every flag reaches its team for sign-off, in its own systems."
   },
   "sanctions": {
-    "goal": "The desk and compliance decide, before each cut-off, which cargoes proceed, need a licence or stop.",
-    "data": "Inside: counterparty and ownership files, open contracts, vessel nominations. Outside: EU, UK and US lists and guidance, company registers, AIS vessel data.",
-    "system": "On each listing, agents rerun the ownership tests in every regime, match vessels and contracts, and rank the cargoes affected with their exit terms.",
-    "advice": "Ownership, contracts and facts already sit in one record, so Ruth advises on licences and exits on listing day.",
-    "control": "Compliance sets the thresholds and escalation rules; no cargo stops or proceeds without its sign-off."
+    "decision": "Which cargoes proceed, need a licence or stop, before the cut-off",
+    "owner": "Head of desk and compliance",
+    "yours": [
+      "Counterparty and ownership files",
+      "Open contracts and their exit terms",
+      "Vessel nominations"
+    ],
+    "outside": [
+      "EU, UK and US listings and guidance",
+      "Company registers",
+      "AIS vessel positions"
+    ],
+    "reads": "Ownership records, contracts and each new listing.",
+    "tests": "Every counterparty against the EU, UK and US ownership tests, which differ.",
+    "watches": "Listings, share transfers and vessel changes, and rerun the tests on each.",
+    "delivers": "On listing day, every cargo marked proceed, licence or stop, with its exit term. Here C counts as owned in the EU and the US, not in the UK.",
+    "advice": "The ownership chain and the contracts are already on record, so Ruth advises on licences and exits on listing day.",
+    "control": "Compliance sets the thresholds and escalation. No cargo is released or stopped without its sign-off."
   },
   "derivatives": {
-    "goal": "Credit and legal must close out and net the right trades under the right agreement within days of a default.",
-    "data": "Inside: master agreements, Schedules, collateral annexes, trade and margin data. Outside: netting opinions, insolvency filings and dockets in the counterparty’s country.",
-    "system": "Models extract each agreement’s elections and map them to the netting opinion for the counterparty’s law; agents watch the dockets for a filing.",
+    "decision": "What to close out, net and claim when a counterparty fails",
+    "owner": "Credit and legal",
+    "yours": [
+      "Master agreements and Schedules",
+      "Credit support annexes",
+      "Trade and collateral data"
+    ],
+    "outside": [
+      "Industry netting opinions",
+      "Insolvency filings and dockets",
+      "The counterparty’s insolvency law"
+    ],
+    "reads": "Each agreement’s form, elections, set-off clause and collateral terms.",
+    "tests": "Each agreement against the netting opinion for the counterparty’s country.",
+    "watches": "Insolvency dockets for a filing against the counterparty.",
+    "delivers": "On the day of the filing, what to claim and what to pay. Here 24.6 to claim under two agreements, 9.7 owed under the third.",
     "advice": "Each agreement is mapped before any default, so Ruth advises on set-off and drafts the close-out notices the day of the filing.",
-    "control": "Credit sees one view per counterparty; no notice goes out without the bank’s sign-off."
+    "control": "Credit decides whether and when to close out. No notice goes out without the bank’s sign-off."
   },
   "recalls": {
-    "goal": "Claims and procurement must pass recall costs on to suppliers before each contract’s notice period ends.",
-    "data": "Inside: supply contracts, purchase orders, part numbers, quality reports. Outside: the carmaker’s recall notice, authorities’ recall databases, each contract’s governing law.",
-    "system": "The system links each faulty part to its supplier contracts, reads each notice term and starts every clock on the day a defect is found.",
+    "decision": "Which suppliers bear the recall cost, and the deadline to tell each one",
+    "owner": "Claims, quality and procurement",
+    "yours": [
+      "Supply contracts",
+      "Part numbers and bills of material",
+      "Quality reports"
+    ],
+    "outside": [
+      "The carmaker’s recall notice",
+      "Authorities’ recall publications",
+      "Each contract’s governing law"
+    ],
+    "reads": "Each supply contract’s notice period, cap and warranty terms.",
+    "tests": "Which supplier made each faulty part, and when each contract’s notice falls due.",
+    "watches": "Quality reports for new defects, and start every clock the day one is found.",
+    "delivers": "A notice drafted for each supplier concerned on day 2, not day 12. Here the group pays its own 6.0 of a 40.0 recall, not 32.0.",
     "advice": "Contract, part and defect are already linked, so Ruth advises on each notice and claim within hours.",
-    "control": "Quality and legal approve each notice before it goes; the deadlines show in the group’s own tools."
+    "control": "Quality and legal approve each notice before it goes. Every deadline shows in the group’s own tools."
   },
   "telecoms": {
-    "goal": "M&A and legal need the full list of consents and a reliable timetable for each deal structure.",
-    "data": "Inside: licences, financing and supply contracts, the group structure. Outside: telecoms and foreign-investment rules in each country, regulators’ decisions and published practice.",
-    "system": "Each document’s change-of-control test is held as a rule; the system runs every deal variant against all of them and counts the consents.",
-    "advice": "When the structure or a national rule changes, Ruth advises on the new consent map that day, without a fresh review.",
-    "control": "The group’s counsel signs off the consent list and filings; every rule shows its source."
+    "decision": "Which consents the sale needs, and how long they take",
+    "owner": "M&A and group counsel",
+    "yours": [
+      "Each operator’s licences",
+      "Financing and supply contracts",
+      "The group structure"
+    ],
+    "outside": [
+      "Telecoms and foreign-investment rules",
+      "Regulators’ decisions and practice",
+      "Changes to national rules"
+    ],
+    "reads": "Every licence and contract for its change-of-control test.",
+    "tests": "Each deal structure against every document’s test, held as a rule.",
+    "watches": "National rules and regulators’ practice for a change that moves the count.",
+    "delivers": "For each structure, the full list of consents and the timetable. Here 14 consents before signing, though no operator’s shares change hands.",
+    "advice": "When the stake or the structure changes, Ruth advises on the new consent map that day, with local counsel on the same record.",
+    "control": "Group counsel signs off the consent list and every filing. Each rule shows its source."
   },
   "cyber-exposure": {
-    "goal": "Claims and reserving decide, policy by policy, what is paid and what is held while attribution is open.",
-    "data": "Inside: policy wordings, endorsements, claim files, exposure data. Outside: government attribution statements, security advisories, court decisions on war exclusions.",
-    "system": "Models read each wording’s exclusion, attribution and aggregation terms; agents watch the governments that count and update each policy’s status.",
-    "advice": "The terms are already extracted, so when a government attributes the attack, Ruth advises on every affected wording at once.",
-    "control": "Claims handlers decide each claim; reserving sees the basis for each status and signs off every change."
+    "decision": "Which claims to pay, exclude or hold while attribution is open",
+    "owner": "Claims and reserving",
+    "yours": [
+      "Policy wordings and endorsements",
+      "Claim files",
+      "Where each insured’s systems sit"
+    ],
+    "outside": [
+      "Government attribution statements",
+      "Security advisories",
+      "Court decisions on war exclusions"
+    ],
+    "reads": "Each wording’s war exclusion, attribution and event clauses.",
+    "tests": "Each policy against the facts and the statements as they emerge.",
+    "watches": "The governments each wording looks to, for an attribution.",
+    "delivers": "Every policy marked covered, excluded or open, with its basis. Here USD 5.3m stays open on six policies, and you know which.",
+    "advice": "The clauses are already read, so when a government attributes the attack, Ruth advises on every affected wording at once.",
+    "control": "Claims handlers decide each claim. Reserving signs off every change of status."
   },
   "merger-control": {
-    "goal": "The desk sizes and prices its position on when, and whether, the deal closes.",
-    "data": "Inside: the merger agreement, the position, the fund’s timetable model. Outside: filings, authorities’ notices and decisions in five jurisdictions, the parties’ announcements.",
-    "system": "Each published step updates the timetable; the system recomputes the margin to the outside date and flags the termination and fee terms in play.",
-    "advice": "The agreement and timetable are already in the system, so Ruth advises on the termination and fee wording the day a step lands.",
-    "control": "The desk sets the assumptions and decides the trade; every date carries its source."
+    "decision": "How much to hold until the deal closes or fails",
+    "owner": "Portfolio manager",
+    "yours": [
+      "The merger agreement",
+      "The position",
+      "The fund’s timetable model"
+    ],
+    "outside": [
+      "Filings and notices in five jurisdictions",
+      "Authorities’ decisions",
+      "The parties’ announcements"
+    ],
+    "reads": "The agreement’s outside date, extension, termination and fee clauses.",
+    "tests": "Each review clock, and the margin left before the outside date.",
+    "watches": "Every authority and party for a step that moves a clock.",
+    "delivers": "The margin, recomputed the day a step is published. Here closing in month 10.5, 1.5 months inside the outside date.",
+    "advice": "The agreement and the timetable are already in the system, so Ruth advises on termination and fee rights the day they come into play.",
+    "control": "The desk sets the assumptions and decides the trade. Every date carries its source."
   },
   "humanitarian-aid": {
-    "goal": "The organization must pay its partners on time, and its bank must be able to show each payment is lawful.",
-    "data": "Inside: grant agreements, partner files, payment instructions. Outside: sanctions lists, exemptions and licences in each regime, donor guidance.",
-    "system": "Models read every grant into one register of the strictest term for each obligation; agents screen partners and payments against new listings.",
-    "advice": "The basis for each payment is already set out, so Ruth advises the day a question arises and aid is not held for weeks.",
-    "control": "The organization and its bank approve each payment basis; the register and the file stay in their hands."
+    "decision": "Whether each payment to a partner can go, and on what basis",
+    "owner": "General counsel and finance",
+    "yours": [
+      "Grant agreements",
+      "Partner and staff files",
+      "Payment instructions"
+    ],
+    "outside": [
+      "UN, EU, UK and US sanctions lists",
+      "Humanitarian exemptions and licences",
+      "Donor guidance"
+    ],
+    "reads": "Every grant’s screening, reporting and notice terms.",
+    "tests": "Each payment against each regime’s exemption and each donor’s strictest term.",
+    "watches": "New listings against partners and staff, and each donor’s notice clock.",
+    "delivers": "A legal basis on file before the money moves, ready for the bank. Here the partner is paid on day 3, not held for 41 days.",
+    "advice": "Grants, partners and regimes are already on record, so Ruth advises on the basis for a payment in days, not weeks.",
+    "control": "The general counsel signs off each basis. The register and the file stay with the organization."
   },
   "demurrage": {
-    "goal": "Claims and operations must present every demurrage claim, complete, inside the charter’s time bar.",
-    "data": "Inside: charter parties, laytime statements, voyage documents, email. Outside: AIS port calls, agents’ and terminals’ records.",
-    "system": "Models read each charter’s claims clause, list the documents it requires, check them as they arrive and track every voyage’s deadline.",
-    "advice": "When the other side rejects a claim, Ruth advises on it at once, with the charter and every document already linked.",
-    "control": "The claims team presents each claim; deadlines and missing documents show in its own tools."
+    "decision": "Which claims to present, and whether each is complete in time",
+    "owner": "Claims and operations",
+    "yours": [
+      "Charter parties",
+      "Laytime statements and voyage documents",
+      "Email with agents and owners"
+    ],
+    "outside": [
+      "AIS port calls",
+      "Agents’ and terminals’ records"
+    ],
+    "reads": "Each charter’s claims clause and the documents it requires.",
+    "tests": "Each voyage’s documents against that list, as they arrive.",
+    "watches": "Every time bar, notice deadline and back-to-back deadline.",
+    "delivers": "A missing record flagged on day 30, not day 80. Here USD 312,000 is presented complete on day 48, with 42 days to spare.",
+    "advice": "The charter and every document are already linked, so when the other side rejects a claim, Ruth advises on it at once.",
+    "control": "The claims team presents each claim. Gaps and deadlines show in its own tools."
   },
   "trade-finance": {
-    "goal": "The credit officer decides whether to honour each drawing, often on the day it is presented.",
-    "data": "Inside: bills of lading, warehouse receipts, invoices, the bank’s earlier drawings. Outside: AIS vessel tracks, warehouse operators’ registers, inspection reports.",
-    "system": "At presentation, the system matches each document to the vessel’s track, the register and earlier drawings, and flags each conflict with the clause it engages.",
-    "advice": "The facts and clauses are already joined, so Ruth advises on holding or refusing a drawing within the examination period.",
-    "control": "The credit officer decides; each flag carries its evidence and the bank’s own limits."
+    "decision": "Whether to honour each drawing",
+    "owner": "Credit officer",
+    "yours": [
+      "Bills of lading, receipts and invoices",
+      "Earlier drawings",
+      "Facility terms"
+    ],
+    "outside": [
+      "AIS vessel tracks",
+      "Warehouse operators’ registers",
+      "Inspection reports"
+    ],
+    "reads": "Each document presented, and the facility clause it engages.",
+    "tests": "Each document against the vessel’s track, the register and earlier drawings.",
+    "watches": "Every presentation, as it arrives.",
+    "delivers": "Findings at presentation, each with its clause. Here three documents fail, and the drawing is held before any money moves.",
+    "advice": "Facts and clauses are already joined, so Ruth advises on holding or refusing a drawing within the examination period.",
+    "control": "The bank sets its limits and the credit officer decides each drawing. Every flag carries its evidence."
   },
   "disputes": {
-    "goal": "Finance and legal must sign off a provision for every dispute that the auditors can test.",
-    "data": "Inside: pleadings, outside counsel’s assessments, budgets, settlement history. Outside: dockets and rulings in each country.",
-    "system": "Models put each assessment on one basis of probability, amount and timing, with its source; agents watch the courts for rulings that move a case.",
-    "advice": "When a ruling lands before the accounts are signed, Ruth advises with group counsel on its effect on the provision at once.",
-    "control": "Management decides each provision; every number links to its reasoning for the auditors."
+    "decision": "What to provide for and disclose in the accounts",
+    "owner": "CFO and general counsel",
+    "yours": [
+      "Pleadings and filings",
+      "Outside counsel’s assessments",
+      "Budgets and settlement history"
+    ],
+    "outside": [
+      "Dockets and rulings in each country",
+      "Rulings in comparable cases"
+    ],
+    "reads": "Each law firm’s assessment, in its own words.",
+    "tests": "Every case on one IAS 37 basis: provide, disclose or remote.",
+    "watches": "The courts for rulings, up to the day the accounts are signed.",
+    "delivers": "One view the auditors can test. Here a ruling after the year end moves the provision from €43.0m to €61.0m.",
+    "advice": "When a ruling lands before sign-off, Ruth advises with group counsel on its effect at once.",
+    "control": "Management decides each provision. Every number links to its reasons and sources."
   },
   "governance": {
-    "goal": "Group legal must keep 120 boards valid, so that every guarantee, signature and filing holds.",
-    "data": "Inside: articles, minutes, resolutions, mandates, signatory lists. Outside: commercial registers and the corporate law of each entity’s country.",
-    "system": "The system checks every mandate, quorum and resolution against each entity’s articles and law, and compares the records with the registers.",
-    "advice": "Records and rules are already in one place, so Ruth advises on the fix under each entity’s law as soon as a defect appears.",
-    "control": "Each fix is adopted by the entity’s own board; group legal sees the status of every entity."
+    "decision": "Whether every board decision will hold when someone relies on it",
+    "owner": "General counsel and company secretary",
+    "yours": [
+      "Articles and regulations",
+      "Minutes and resolutions",
+      "Mandates and signatory lists"
+    ],
+    "outside": [
+      "Commercial registers",
+      "Each country’s company law"
+    ],
+    "reads": "Every resolution, mandate and term of office.",
+    "tests": "Each decision against the entity’s articles and law: quorum, mandate and authority.",
+    "watches": "Terms of office and the registers, and flag mandates before they lapse.",
+    "delivers": "Every defect found before a lender or a court does. Here 10 findings in 9 subsidiaries, fixed before the lender reads the records.",
+    "advice": "Ruth advises on each fix under the entity’s own law, with local counsel where needed, from records already in one place.",
+    "control": "The entity’s own board adopts each fix. The company secretary sees every entity’s status."
   },
   "shareholders": {
-    "goal": "The family office decides whether to sell, buy or contest, before each deadline runs.",
-    "data": "Inside: articles, shareholder agreement, correspondence, valuations. Outside: the commercial register and Swiss court practice on real value.",
-    "system": "The system keeps one dated record of every document and clock, and recomputes the deadlines when a notice arrives.",
-    "advice": "Ruth advises on each option and what a missed date costs from that record, so the family can act within days.",
-    "control": "The families decide; records and drafts stay in the family office’s own systems."
+    "decision": "How and when to sell, and at what price, before each deadline",
+    "owner": "Family A and its office",
+    "yours": [
+      "Articles of association",
+      "Shareholders’ agreement and side letters",
+      "Correspondence and valuations"
+    ],
+    "outside": [
+      "The commercial register",
+      "Swiss court practice on real value"
+    ],
+    "reads": "Every clause on consent, first refusal and price, in all four documents.",
+    "tests": "Which document governs each point, and each side’s price under Swiss law.",
+    "watches": "Every clock: the 60-day window, the company’s three months, deemed consent.",
+    "delivers": "One dated record of every document and clock. Here CHF 12m in dispute on price, and what each missed date would cost.",
+    "advice": "Ruth advises on each option from that record, so the family can act within days.",
+    "control": "Family A decides each step. Records and drafts stay in its office’s own systems."
   },
   "covenants": {
-    "goal": "Portfolio managers must know which borrowers are in breach while the fund can still act.",
-    "data": "Inside: credit agreements and amendments, compliance certificates, financial statements. Outside: borrowers’ public filings and registers.",
-    "system": "Models extract each loan’s definitions and recalculate every certificate under them as it arrives, flagging the gap.",
-    "advice": "Definitions and numbers are already reconciled, so Ruth advises on reserving rights, repricing or a cure before the window closes.",
-    "control": "The fund sets the thresholds and decides each response; every recalculation shows its inputs."
+    "decision": "Which borrowers are in breach, while the fund can still act",
+    "owner": "Portfolio managers",
+    "yours": [
+      "Credit agreements and amendments",
+      "Compliance certificates",
+      "Borrowers’ financial statements"
+    ],
+    "outside": [
+      "Accounts filed in company registers",
+      "Court and insolvency filings"
+    ],
+    "reads": "Each loan’s own definitions of EBITDA, debt and add-backs.",
+    "tests": "Every certificate, as it arrives, under that loan’s definitions and against the filed accounts.",
+    "watches": "Certificate dates, cure periods and insolvency filings across all 200 loans.",
+    "delivers": "Breaches found when the certificate arrives, not at default. Here leverage of 6.25x, not 4.55x as certified, against a 5.00x limit.",
+    "advice": "The numbers are already reconciled, so Ruth advises on reserving rights, repricing or a cure before the window closes.",
+    "control": "The fund sets the thresholds and decides each response. Every recalculation shows its inputs."
   },
   "force-majeure": {
-    "goal": "Procurement must know, plant by plant, what the supplier still owes.",
-    "data": "Inside: supply contracts, the notice, delivery records. Outside: authorities’ reports and news on the event, each contract’s governing law.",
-    "system": "Models read each clause against the notice, record when it reached each plant and compute the volume excused and the volume owed.",
-    "advice": "Each contract is already read, so Ruth advises on every reservation of rights in the days after the notice arrives.",
-    "control": "Procurement decides what to enforce; each position links to its clause."
+    "decision": "What the supplier still owes each plant, and what to buy elsewhere",
+    "owner": "Procurement and legal",
+    "yours": [
+      "Supply contracts by plant",
+      "The notice, and when it reached each plant",
+      "Delivery records"
+    ],
+    "outside": [
+      "Reports on the event",
+      "Each contract’s governing law"
+    ],
+    "reads": "Each plant’s force majeure clause and the supplier’s notice.",
+    "tests": "Each clause against the event, the notice date and the governing law.",
+    "watches": "Deliveries against what is still owed.",
+    "delivers": "What is owed, plant by plant. Here 1,210 t of 1,800 t a month is still owed, and only 590 t is excused.",
+    "advice": "Every contract is already read, so Ruth advises on each reservation of rights in the days after the notice.",
+    "control": "Procurement decides what to enforce. Each position links to its clause."
   },
   "succession": {
-    "goal": "The founder and the family office need an estate plan that holds in every court that could hear it.",
-    "data": "Inside: the will, holdings, structures, residence history. Outside: the law and case law of each country, the rules on jurisdiction and enforcement.",
-    "system": "The system maps each asset to the courts that could rule and the law each would apply, with the source for every step.",
-    "advice": "Ruth advises where the plan holds and where it does not, and updates that advice as courts rule.",
-    "control": "The family decides; the record stays in the family office’s own systems."
+    "decision": "Whether the estate plan holds in every court that could hear it",
+    "owner": "Founder and family office",
+    "yours": [
+      "The will",
+      "Holdings and structures",
+      "Residence history"
+    ],
+    "outside": [
+      "Each country’s inheritance law",
+      "Case law on public policy",
+      "Rules on jurisdiction and enforcement"
+    ],
+    "reads": "The will and every holding, with the country each sits in.",
+    "tests": "Which courts can rule, which law each applies and what each would award.",
+    "watches": "The courts for rulings on the question still open.",
+    "delivers": "Each court’s outcome side by side. Here a German court could award each of two children 8.0 more.",
+    "advice": "Ruth advises where the plan holds and where it does not, with local counsel, and updates that advice as courts rule.",
+    "control": "The family decides. The record stays in the family office’s own systems."
   },
   "royalties": {
-    "goal": "The fund prices a royalty stream and decides whether to sign.",
-    "data": "Inside: the license, the seller’s model, the data room. Outside: patent and certificate registers, court and patent office dockets, regulatory exclusivity data.",
-    "system": "The system builds each country’s tree of protections, applies the license’s definition of the royalty term and ties each cash flow to its protection.",
-    "advice": "Each protection is already tied to cash flows, so when a challenge is filed, Ruth advises on its effect on value at once.",
-    "control": "The fund sets the assumptions and decides the price; every branch shows its source."
+    "decision": "What to pay for a royalty stream, and whether to sign",
+    "owner": "Investment committee",
+    "yours": [
+      "The license",
+      "The seller’s model",
+      "The data room"
+    ],
+    "outside": [
+      "Patent and SPC registers",
+      "Nullity and opposition dockets",
+      "Regulatory exclusivity data"
+    ],
+    "reads": "The license’s royalty term and its definition of a valid claim.",
+    "tests": "Each country’s patents, SPCs and exclusivity against that definition.",
+    "watches": "Registers and courts for a challenge to any protection.",
+    "delivers": "What each protection is worth to you. Here USD 108m of USD 606m rests on one German SPC already under attack.",
+    "advice": "Each protection is already tied to its cash flows, so when a challenge is filed, Ruth advises on its effect on value at once.",
+    "control": "The fund sets the assumptions and decides the price. Every branch shows its source."
   },
   "outsourcing": {
-    "goal": "The bank must give supervisors compliant contracts and a correct register, and fix the gaps that matter first.",
-    "data": "Inside: 300 contracts, the register of information, vendor files. Outside: DORA, its technical standards, supervisors’ designations of critical providers.",
-    "system": "Models read each contract against the required terms and its register entry, and rank the gaps by the criticality of the function.",
+    "decision": "Which technology contracts to fix first, and how",
+    "owner": "COO and general counsel",
+    "yours": [
+      "300 technology contracts",
+      "The register of information",
+      "Assessments of critical functions"
+    ],
+    "outside": [
+      "DORA and its technical standards",
+      "Supervisors’ guidance and designations"
+    ],
+    "reads": "Each contract’s terms and its entry in the register.",
+    "tests": "Each contract against the terms DORA requires for its function.",
+    "watches": "New standards and supervisors’ designations of critical providers.",
+    "delivers": "Every gap ranked by consequence. Here 23 contracts for critical functions lack an exit strategy or full audit rights, and go first.",
     "advice": "Ruth advises on each gap and drafts the amendment from the same record, for the bank’s sign-off.",
-    "control": "The bank approves each amendment and register change; the work runs inside its perimeter."
+    "control": "The bank approves each amendment and register change. The work runs inside its perimeter."
   }
 }

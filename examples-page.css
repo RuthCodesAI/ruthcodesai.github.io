@@ -678,12 +678,16 @@
 .fig-marker:is(:hover, :focus-visible, .is-open) .fig-marker-num { fill: var(--ground); }
 .fig-marker:focus-visible .fig-marker-hit { stroke: var(--ink); stroke-width: 1; stroke-dasharray: 2 2; }
 
-/* How Ruth works here: five lines under each figure, from goal to control. */
+/* How Ruth works here: under each figure, the decision, then a flow from the
+   data through Ruth's system to what the decision owner gets, then advice and
+   control. Left to right on wide screens, top to bottom below. */
 .case-how {
-  margin-top: clamp(1.5rem, 2.6vw, 2.25rem);
+  margin-top: clamp(1.75rem, 3vw, 2.5rem);
   padding-top: .9rem;
   border-top: 1px solid var(--line);
 }
+
+.reading-page .case-how p { max-width: none; margin: 0; }
 
 .reading-page .case-how-title {
   margin: 0;
@@ -693,52 +697,171 @@
   text-transform: uppercase;
 }
 
-.case-how dl {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 1.25rem clamp(1rem, 2vw, 1.75rem);
-  margin: 1rem 0 0;
+.reading-page .case-how .how-label {
+  margin: 0 0 .55rem;
+  color: var(--quiet);
+  font: 500 .68rem/1.3 var(--mono);
+  letter-spacing: .09em;
+  text-transform: uppercase;
 }
 
-.case-how dl > div {
-  min-width: 0;
-  padding-top: .7rem;
-  border-top: 1px solid var(--line);
+.how-decision { margin-top: 1.1rem; }
+
+.reading-page .how-decision-text {
+  max-width: 40ch;
+  color: var(--ink);
+  font: 440 clamp(1.25rem, 1.8vw, 1.55rem)/1.25 var(--serif);
+  letter-spacing: -.015em;
+  text-wrap: balance;
 }
 
-.case-how dt {
+.reading-page .how-owner {
+  margin-top: .65rem;
   color: var(--ink);
   font: 500 .72rem/1.3 var(--mono);
   letter-spacing: .08em;
   text-transform: uppercase;
 }
 
-.case-how-k { color: var(--quiet); }
+.how-flow {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) 2.25rem minmax(0, 1.25fr) 2.25rem minmax(0, 1fr);
+  align-items: stretch;
+  margin-top: 1.5rem;
+}
 
-.case-how dd {
-  margin: .45rem 0 0;
+.how-data {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
+  gap: 1.25rem;
+  padding-top: .8rem;
+  border-top: 1px solid var(--line);
+}
+
+.how-data ul { margin: 0; padding: 0; list-style: none; }
+
+.how-data li {
+  position: relative;
+  padding-left: .9rem;
+  color: var(--ink);
+  font: 400 .98rem/1.35 var(--serif);
+}
+
+.how-data li + li { margin-top: .4rem; }
+
+.how-data li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .5em;
+  width: 5px;
+  height: 5px;
+  background: var(--quiet);
+}
+
+.how-arrow {
+  display: flex;
+  justify-content: center;
+  padding-top: 2.1rem;
+}
+
+.how-arrow svg {
+  width: 17px;
+  height: 12px;
+  fill: none;
+  stroke: var(--quiet);
+  stroke-width: 1.35;
+}
+
+/* Ruth's part: set apart like the figure's plate. */
+.how-system {
+  padding: .8rem clamp(.9rem, 1.4vw, 1.2rem) .95rem;
+  border: 1px solid var(--line);
+  background: var(--ground);
+}
+
+.how-system dl { margin: 0; }
+.how-system dl > div + div { margin-top: .6rem; }
+
+.how-system dt {
+  color: var(--ink);
+  font: 500 .68rem/1.3 var(--mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.how-system dd {
+  margin: .2rem 0 0;
+  color: var(--ink);
+  font: 400 .98rem/1.38 var(--serif);
+  text-wrap: pretty;
+}
+
+.how-out {
+  padding-top: .8rem;
+  border-top: 2px solid var(--fig-accent);
+}
+
+.reading-page .case-how .how-out .how-label { color: var(--fig-accent); }
+
+.reading-page .how-out-text {
+  color: var(--ink);
+  font: 400 1.08rem/1.42 var(--serif);
+  text-wrap: pretty;
+}
+
+.how-foot {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem clamp(1.5rem, 3vw, 2.5rem);
+  margin-top: 1.6rem;
+}
+
+.how-foot > div {
+  padding-top: .8rem;
+  border-top: 1px solid var(--line);
+}
+
+.reading-page .how-foot p:not(.how-label) {
+  max-width: 62ch;
   color: var(--ink);
   font: 400 1rem/1.45 var(--serif);
   text-wrap: pretty;
 }
 
-/* Narrower screens: one row per line, the label beside its text. */
+.how-owner span { margin-right: .5em; color: var(--quiet); }
+
+/* Narrow desktops: the two data lists sit one above the other. */
+@media (min-width: 64.01rem) and (max-width: 80rem) {
+  .how-data { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+}
+
+/* Below desktop: the flow runs down the page. */
 @media (max-width: 64rem) {
-  .case-how dl { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: .6rem; }
-  .case-how dl > div {
-    display: grid;
-    grid-template-columns: 6.5rem minmax(0, 62ch);
-    gap: 0 1rem;
-    padding: .75rem 0 .8rem;
-  }
-  .case-how dl > div:first-child { border-top: 0; }
-  .case-how dt { padding-top: .3rem; }
-  .case-how dd { margin: 0; }
+  .how-flow { grid-template-columns: minmax(0, 1fr); margin-top: 1.25rem; }
+  .how-arrow { padding: .55rem 0; justify-content: flex-start; padding-left: 1.4rem; }
+  .how-arrow svg { transform: rotate(90deg); }
+  .how-system dl > div { display: grid; grid-template-columns: 8rem minmax(0, 62ch); gap: 0 1rem; }
+  .how-system dt { padding-top: .3rem; }
+  .how-system dd { margin: 0; }
+  .reading-page .how-out-text { max-width: 62ch; }
+}
+
+@media (max-width: 40rem) {
+  .how-foot { grid-template-columns: minmax(0, 1fr); gap: 1rem; margin-top: 1.25rem; }
+  .how-system dl > div { display: block; }
+  .how-system dd { margin-top: .2rem; }
 }
 
 @media (max-width: 30rem) {
-  .case-how dl > div { grid-template-columns: minmax(0, 1fr); }
-  .case-how dd { margin-top: .35rem; }
+  .how-data { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .how-system { padding-inline: .75rem; }
+}
+
+@media (forced-colors: active) {
+  .how-data li::before { background: CanvasText; }
+  .how-out { border-top-color: CanvasText; }
 }
 
 /* Under each case: the previous example, back to the index, the next one. */

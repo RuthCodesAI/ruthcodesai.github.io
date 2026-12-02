@@ -15,26 +15,50 @@ def case_nav(slug):
     i = [o[0] for o in order].index(slug)
     prev = order[i - 1] if i else None
     nxt = order[i + 1] if i + 1 < len(order) else None
-    left = (f'<a class="case-prev" href="#{prev[0]}">{ARROW}<span class="case-nav-num">{prev[1]}</span> {prev[2]}</a>'
+    left = (f'<a class="case-prev" href="#{prev[0]}">{ARROW}<span class="case-nav-name"><span class="case-nav-num">{prev[1]}</span> {prev[2]}</span></a>'
             if prev else '<span class="case-prev"></span>')
-    right = (f'<a class="case-next" href="#{nxt[0]}"><span class="case-nav-num">{nxt[1]}</span> {nxt[2]}{ARROW}</a>'
+    right = (f'<a class="case-next" href="#{nxt[0]}"><span class="case-nav-name"><span class="case-nav-num">{nxt[1]}</span> {nxt[2]}</span>{ARROW}</a>'
              if nxt else '<a class="case-next" href="/about/">About Ruth' + ARROW + '</a>')
     return (f'\n        <div class="case-nav">\n          {left}\n'
             f'          <a class="case-top" href="#examples-index">All use cases</a>\n          {right}\n        </div>')
-# How Ruth works here: five short lines per case, shown below its figure.
+# How Ruth works here: below each figure, a flow from the decision through
+# the data and Ruth's system to what the decision owner gets, then advice and control.
 HOW = json.loads((ROOT / 'tools/how.json').read_text(encoding='utf-8'))
-HOW_ROWS = [('goal', 'Goal'), ('data', 'Data'), ('system', 'System'), ('advice', 'Advice'), ('control', 'Control')]
 def how_panel(slug):
-    rows = HOW[slug]
-    def dd(key):
-        text = html.escape(rows[key], quote=False)
-        # Inside and outside the client: the two halves of the data line.
-        return re.sub(r'\b(Inside|Outside):', r'<span class="case-how-k">\1:</span>', text) if key == 'data' else text
-    items = ''.join(f'\n            <div><dt>{label}</dt><dd>{dd(key)}</dd></div>' for key, label in HOW_ROWS)
-    return (f'\n        <div class="case-how" role="group" aria-labelledby="how-{slug}">\n'
-            f'          <h3 class="case-how-title" id="how-{slug}">How Ruth works here</h3>\n'
-            f'          <dl>{items}\n          </dl>\n'
-            f'        </div>')
+    h = HOW[slug]
+    e = lambda x: html.escape(x, quote=False)
+    ul = lambda xs: ''.join(f'<li>{e(x)}</li>' for x in xs)
+    i = '\n' + ' ' * 10
+    system = ''.join(f'{i}      <div><dt>{label}</dt><dd>{e(h[key])}</dd></div>'
+                     for key, label in (('reads', 'AI reads'), ('tests', 'Rules test'), ('watches', 'Agents watch')))
+    arrow = f'{i}  <span class="how-arrow" aria-hidden="true">{ARROW}</span>'
+    return (f'\n        <div class="case-how" role="group" aria-labelledby="how-{slug}">'
+            f'{i}<h3 class="case-how-title" id="how-{slug}">How Ruth works here</h3>'
+            f'{i}<div class="how-decision">'
+            f'{i}  <p class="how-label">The decision</p>'
+            f'{i}  <p class="how-decision-text">{e(h["decision"])}</p>'
+            f'{i}  <p class="how-owner"><span>Decided by</span> {e(h["owner"])}</p>'
+            f'{i}</div>'
+            f'{i}<div class="how-flow">'
+            f'{i}  <div class="how-data">'
+            f'{i}    <div><p class="how-label">Your data</p><ul>{ul(h["yours"])}</ul></div>'
+            f'{i}    <div><p class="how-label">Outside data</p><ul>{ul(h["outside"])}</ul></div>'
+            f'{i}  </div>{arrow}'
+            f'{i}  <div class="how-system">'
+            f'{i}    <p class="how-label">Ruth’s system</p>'
+            f'{i}    <dl>{system}'
+            f'{i}    </dl>'
+            f'{i}  </div>{arrow}'
+            f'{i}  <div class="how-out">'
+            f'{i}    <p class="how-label">What you get</p>'
+            f'{i}    <p class="how-out-text">{e(h["delivers"])}</p>'
+            f'{i}  </div>'
+            f'{i}</div>'
+            f'{i}<div class="how-foot">'
+            f'{i}  <div><p class="how-label">Legal advice</p><p>{e(h["advice"])}</p></div>'
+            f'{i}  <div><p class="how-label">Your control</p><p>{e(h["control"])}</p></div>'
+            f'{i}</div>'
+            f'\n        </div>')
 for meta in sorted((ROOT / 'figures').glob('*.json')):
     slug = meta.stem
     data = json.loads(meta.read_text(encoding='utf-8'))

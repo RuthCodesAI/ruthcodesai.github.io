@@ -7,7 +7,7 @@
  * and gives the reader the one variable the case turns on. Reduced motion shows
  * each step's settled frame.
  */
-import { initNav } from './examples-nav.js?v=2026-uc6';
+import { initNav } from './examples-nav.js?v=2026-uc7';
 
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const span = (t, a, b) => clamp((t - a) / (b - a));

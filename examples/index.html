@@ -29,9 +29,9 @@
   <link rel="stylesheet" href="/ruth-base.css?v=2026-nav1">
   <link rel="stylesheet" href="/site-pages.css?v=2026-fig1">
   <script type="module" src="/waitlist.js?v=2026-nav2"></script>
-  <link rel="stylesheet" href="/examples-page.css?v=2026-uc6">
+  <link rel="stylesheet" href="/examples-page.css?v=2026-uc7">
   <script>(()=>{const d=document.documentElement;d.classList.add('fig-js');if(new URLSearchParams(location.search).has('all'))return;const h=location.hash.slice(1).replace(/-\d$/,'');d.dataset.caseView=h&&h!=='examples-index'&&h!=='main'?'case':'index';setTimeout(()=>{if(!d.dataset.navReady)delete d.dataset.caseView},4000)})()</script>
-  <script type="module" src="/examples-figures.js?v=2026-uc6"></script>
+  <script type="module" src="/examples-figures.js?v=2026-uc7"></script>
 </head>
 <body class="reading-page reading-edition">
 <a class="skip" href="#main">Skip to content</a>
@@ -119,18 +119,40 @@
         </figure>
         <div class="case-how" role="group" aria-labelledby="how-insolvency-claims">
           <h3 class="case-how-title" id="how-insolvency-claims">How Ruth works here</h3>
-          <dl>
-            <div><dt>Goal</dt><dd>The portfolio manager decides which claims to buy and at what price, often within days.</dd></div>
-            <div><dt>Data</dt><dd><span class="case-how-k">Inside:</span> trade confirmations, transfer agreements, the fund’s pricing model. <span class="case-how-k">Outside:</span> the debtor’s schedules and list of payments, the claims register, court dockets.</dd></div>
-            <div><dt>System</dt><dd>Models read every claim file, trace each transfer, match payments to earlier holders and flag clawback, set-off and gaps in title, each with its source.</dd></div>
-            <div><dt>Advice</dt><dd>When the administrator sues, the chain and evidence are already assembled, so Ruth advises on the claim that day.</dd></div>
-            <div><dt>Control</dt><dd>The fund sets its pricing rules and thresholds; each flag reaches its team for sign-off in the fund’s own tools.</dd></div>
-          </dl>
+          <div class="how-decision">
+            <p class="how-label">The decision</p>
+            <p class="how-decision-text">Which claims to buy, and at what price</p>
+            <p class="how-owner"><span>Decided by</span> Portfolio manager</p>
+          </div>
+          <div class="how-flow">
+            <div class="how-data">
+              <div><p class="how-label">Your data</p><ul><li>Trade confirmations</li><li>Transfer agreements</li><li>Seller indemnities</li><li>The fund’s pricing model</li></ul></div>
+              <div><p class="how-label">Outside data</p><ul><li>The debtor’s schedules and list of payments</li><li>Claims registers</li><li>Court dockets in each proceeding</li></ul></div>
+            </div>
+            <span class="how-arrow" aria-hidden="true"><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg></span>
+            <div class="how-system">
+              <p class="how-label">Ruth’s system</p>
+              <dl>
+                <div><dt>AI reads</dt><dd>Each claim file, every assignment in its chain and the debtor’s payments before the filing.</dd></div>
+                <div><dt>Rules test</dt><dd>Set-off, rank, chain of title and clawback exposure, under the law of each proceeding.</dd></div>
+                <div><dt>Agents watch</dt><dd>Each docket for a suit by the administrator, and reprice the claim the same day.</dd></div>
+              </dl>
+            </div>
+            <span class="how-arrow" aria-hidden="true"><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg></span>
+            <div class="how-out">
+              <p class="how-label">What you get</p>
+              <p class="how-out-text">Every claim priced on its own risks before you bid. Here 7.5 of 24.0 at face is lost or at risk, each finding with its source.</p>
+            </div>
+          </div>
+          <div class="how-foot">
+            <div><p class="how-label">Legal advice</p><p>When the administrator sues, the chain and the evidence are already assembled, so Ruth advises on the claim and the seller’s indemnity that day.</p></div>
+            <div><p class="how-label">Your control</p><p>The fund sets its pricing rules and thresholds. Every flag reaches its team for sign-off, in its own systems.</p></div>
+          </div>
         </div>
         <div class="case-nav">
           <span class="case-prev"></span>
           <a class="case-top" href="#examples-index">All use cases</a>
-          <a class="case-next" href="#sanctions"><span class="case-nav-num">02</span> Sanctions<svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg></a>
+          <a class="case-next" href="#sanctions"><span class="case-nav-name"><span class="case-nav-num">02</span> Sanctions</span><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg></a>
         </div>
       </div>
     </section>
@@ -166,18 +188,40 @@
         </figure>
         <div class="case-how" role="group" aria-labelledby="how-sanctions">
           <h3 class="case-how-title" id="how-sanctions">How Ruth works here</h3>
-          <dl>
-            <div><dt>Goal</dt><dd>The desk and compliance decide, before each cut-off, which cargoes proceed, need a licence or stop.</dd></div>
-            <div><dt>Data</dt><dd><span class="case-how-k">Inside:</span> counterparty and ownership files, open contracts, vessel nominations. <span class="case-how-k">Outside:</span> EU, UK and US lists and guidance, company registers, AIS vessel data.</dd></div>
-            <div><dt>System</dt><dd>On each listing, agents rerun the ownership tests in every regime, match vessels and contracts, and rank the cargoes affected with their exit terms.</dd></div>
-            <div><dt>Advice</dt><dd>Ownership, contracts and facts already sit in one record, so Ruth advises on licences and exits on listing day.</dd></div>
-            <div><dt>Control</dt><dd>Compliance sets the thresholds and escalation rules; no cargo stops or proceeds without its sign-off.</dd></div>
-          </dl>
+          <div class="how-decision">
+            <p class="how-label">The decision</p>
+            <p class="how-decision-text">Which cargoes proceed, need a licence or stop, before the cut-off</p>
+            <p class="how-owner"><span>Decided by</span> Head of desk and compliance</p>
+          </div>
+          <div class="how-flow">
+            <div class="how-data">
+              <div><p class="how-label">Your data</p><ul><li>Counterparty and ownership files</li><li>Open contracts and their exit terms</li><li>Vessel nominations</li></ul></div>
+              <div><p class="how-label">Outside data</p><ul><li>EU, UK and US listings and guidance</li><li>Company registers</li><li>AIS vessel positions</li></ul></div>
+            </div>
+            <span class="how-arrow" aria-hidden="true"><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg></span>
+            <div class="how-system">
+              <p class="how-label">Ruth’s system</p>
+              <dl>
+                <div><dt>AI reads</dt><dd>Ownership records, contracts and each new listing.</dd></div>
+                <div><dt>Rules test</dt><dd>Every counterparty against the EU, UK and US ownership tests, which differ.</dd></div>
+                <div><dt>Agents watch</dt><dd>Listings, share transfers and vessel changes, and rerun the tests on each.</dd></div>
+              </dl>
+            </div>
+            <span class="how-arrow" aria-hidden="true"><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg></span>
+            <div class="how-out">
+              <p class="how-label">What you get</p>
+              <p class="how-out-text">On listing day, every cargo marked proceed, licence or stop, with its exit term. Here C counts as owned in the EU and the US, not in the UK.</p>
+            </div>
+          </div>
+          <div class="how-foot">
+            <div><p class="how-label">Legal advice</p><p>The ownership chain and the contracts are already on record, so Ruth advises on licences and exits on listing day.</p></div>
+            <div><p class="how-label">Your control</p><p>Compliance sets the thresholds and escalation. No cargo is released or stopped without its sign-off.</p></div>
+          </div>
         </div>
         <div class="case-nav">
-          <a class="case-prev" href="#insolvency-claims"><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg><span class="case-nav-num">01</span> Insolvency claims</a>
+          <a class="case-prev" href="#insolvency-claims"><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg><span class="case-nav-name"><span class="case-nav-num">01</span> Insolvency claims</span></a>
           <a class="case-top" href="#examples-index">All use cases</a>
-          <a class="case-next" href="#derivatives"><span class="case-nav-num">03</span> Derivatives<svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg></a>
+          <a class="case-next" href="#derivatives"><span class="case-nav-name"><span class="case-nav-num">03</span> Derivatives</span><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg></a>
         </div>
       </div>
     </section>
@@ -211,18 +255,40 @@
         </figure>
         <div class="case-how" role="group" aria-labelledby="how-derivatives">
           <h3 class="case-how-title" id="how-derivatives">How Ruth works here</h3>
-          <dl>
-            <div><dt>Goal</dt><dd>Credit and legal must close out and net the right trades under the right agreement within days of a default.</dd></div>
-            <div><dt>Data</dt><dd><span class="case-how-k">Inside:</span> master agreements, Schedules, collateral annexes, trade and margin data. <span class="case-how-k">Outside:</span> netting opinions, insolvency filings and dockets in the counterparty’s country.</dd></div>
-            <div><dt>System</dt><dd>Models extract each agreement’s elections and map them to the netting opinion for the counterparty’s law; agents watch the dockets for a filing.</dd></div>
-            <div><dt>Advice</dt><dd>Each agreement is mapped before any default, so Ruth advises on set-off and drafts the close-out notices the day of the filing.</dd></div>
-            <div><dt>Control</dt><dd>Credit sees one view per counterparty; no notice goes out without the bank’s sign-off.</dd></div>
-          </dl>
+          <div class="how-decision">
+            <p class="how-label">The decision</p>
+            <p class="how-decision-text">What to close out, net and claim when a counterparty fails</p>
+            <p class="how-owner"><span>Decided by</span> Credit and legal</p>
+          </div>
+          <div class="how-flow">
+            <div class="how-data">
+              <div><p class="how-label">Your data</p><ul><li>Master agreements and Schedules</li><li>Credit support annexes</li><li>Trade and collateral data</li></ul></div>
+              <div><p class="how-label">Outside data</p><ul><li>Industry netting opinions</li><li>Insolvency filings and dockets</li><li>The counterparty’s insolvency law</li></ul></div>
+            </div>
+            <span class="how-arrow" aria-hidden="true"><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg></span>
+            <div class="how-system">
+              <p class="how-label">Ruth’s system</p>
+              <dl>
+                <div><dt>AI reads</dt><dd>Each agreement’s form, elections, set-off clause and collateral terms.</dd></div>
+                <div><dt>Rules test</dt><dd>Each agreement against the netting opinion for the counterparty’s country.</dd></div>
+                <div><dt>Agents watch</dt><dd>Insolvency dockets for a filing against the counterparty.</dd></div>
+              </dl>
+            </div>
+            <span class="how-arrow" aria-hidden="true"><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg></span>
+            <div class="how-out">
+              <p class="how-label">What you get</p>
+              <p class="how-out-text">On the day of the filing, what to claim and what to pay. Here 24.6 to claim under two agreements, 9.7 owed under the third.</p>
+            </div>
+          </div>
+          <div class="how-foot">
+            <div><p class="how-label">Legal advice</p><p>Each agreement is mapped before any default, so Ruth advises on set-off and drafts the close-out notices the day of the filing.</p></div>
+            <div><p class="how-label">Your control</p><p>Credit decides whether and when to close out. No notice goes out without the bank’s sign-off.</p></div>
+          </div>
         </div>
         <div class="case-nav">
-          <a class="case-prev" href="#sanctions"><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg><span class="case-nav-num">02</span> Sanctions</a>
+          <a class="case-prev" href="#sanctions"><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg><span class="case-nav-name"><span class="case-nav-num">02</span> Sanctions</span></a>
           <a class="case-top" href="#examples-index">All use cases</a>
-          <a class="case-next" href="#recalls"><span class="case-nav-num">04</span> Recalls<svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg></a>
+          <a class="case-next" href="#recalls"><span class="case-nav-name"><span class="case-nav-num">04</span> Recalls</span><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg></a>
         </div>
       </div>
     </section>
@@ -256,18 +322,40 @@
         </figure>
         <div class="case-how" role="group" aria-labelledby="how-recalls">
           <h3 class="case-how-title" id="how-recalls">How Ruth works here</h3>
-          <dl>
-            <div><dt>Goal</dt><dd>Claims and procurement must pass recall costs on to suppliers before each contract’s notice period ends.</dd></div>
-            <div><dt>Data</dt><dd><span class="case-how-k">Inside:</span> supply contracts, purchase orders, part numbers, quality reports. <span class="case-how-k">Outside:</span> the carmaker’s recall notice, authorities’ recall databases, each contract’s governing law.</dd></div>
-            <div><dt>System</dt><dd>The system links each faulty part to its supplier contracts, reads each notice term and starts every clock on the day a defect is found.</dd></div>
-            <div><dt>Advice</dt><dd>Contract, part and defect are already linked, so Ruth advises on each notice and claim within hours.</dd></div>
-            <div><dt>Control</dt><dd>Quality and legal approve each notice before it goes; the deadlines show in the group’s own tools.</dd></div>
-          </dl>
+          <div class="how-decision">
+            <p class="how-label">The decision</p>
+            <p class="how-decision-text">Which suppliers bear the recall cost, and the deadline to tell each one</p>
+            <p class="how-owner"><span>Decided by</span> Claims, quality and procurement</p>
+          </div>
+          <div class="how-flow">
+            <div class="how-data">
+              <div><p class="how-label">Your data</p><ul><li>Supply contracts</li><li>Part numbers and bills of material</li><li>Quality reports</li></ul></div>
+              <div><p class="how-label">Outside data</p><ul><li>The carmaker’s recall notice</li><li>Authorities’ recall publications</li><li>Each contract’s governing law</li></ul></div>
+            </div>
+            <span class="how-arrow" aria-hidden="true"><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg></span>
+            <div class="how-system">
+              <p class="how-label">Ruth’s system</p>
+              <dl>
+                <div><dt>AI reads</dt><dd>Each supply contract’s notice period, cap and warranty terms.</dd></div>
+                <div><dt>Rules test</dt><dd>Which supplier made each faulty part, and when each contract’s notice falls due.</dd></div>
+                <div><dt>Agents watch</dt><dd>Quality reports for new defects, and start every clock the day one is found.</dd></div>
+              </dl>
+            </div>
+            <span class="how-arrow" aria-hidden="true"><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg></span>
+            <div class="how-out">
+              <p class="how-label">What you get</p>
+              <p class="how-out-text">A notice drafted for each supplier concerned on day 2, not day 12. Here the group pays its own 6.0 of a 40.0 recall, not 32.0.</p>
+            </div>
+          </div>
+          <div class="how-foot">
+            <div><p class="how-label">Legal advice</p><p>Contract, part and defect are already linked, so Ruth advises on each notice and claim within hours.</p></div>
+            <div><p class="how-label">Your control</p><p>Quality and legal approve each notice before it goes. Every deadline shows in the group’s own tools.</p></div>
+          </div>
         </div>
         <div class="case-nav">
-          <a class="case-prev" href="#derivatives"><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg><span class="case-nav-num">03</span> Derivatives</a>
+          <a class="case-prev" href="#derivatives"><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg><span class="case-nav-name"><span class="case-nav-num">03</span> Derivatives</span></a>
           <a class="case-top" href="#examples-index">All use cases</a>
-          <a class="case-next" href="#telecoms"><span class="case-nav-num">05</span> Telecoms<svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg></a>
+          <a class="case-next" href="#telecoms"><span class="case-nav-name"><span class="case-nav-num">05</span> Telecoms</span><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg></a>
         </div>
       </div>
     </section>
@@ -299,18 +387,40 @@
         </figure>
         <div class="case-how" role="group" aria-labelledby="how-telecoms">
           <h3 class="case-how-title" id="how-telecoms">How Ruth works here</h3>
-          <dl>
-            <div><dt>Goal</dt><dd>M&amp;A and legal need the full list of consents and a reliable timetable for each deal structure.</dd></div>
-            <div><dt>Data</dt><dd><span class="case-how-k">Inside:</span> licences, financing and supply contracts, the group structure. <span class="case-how-k">Outside:</span> telecoms and foreign-investment rules in each country, regulators’ decisions and published practice.</dd></div>
-            <div><dt>System</dt><dd>Each document’s change-of-control test is held as a rule; the system runs every deal variant against all of them and counts the consents.</dd></div>
-            <div><dt>Advice</dt><dd>When the structure or a national rule changes, Ruth advises on the new consent map that day, without a fresh review.</dd></div>
-            <div><dt>Control</dt><dd>The group’s counsel signs off the consent list and filings; every rule shows its source.</dd></div>
-          </dl>
+          <div class="how-decision">
+            <p class="how-label">The decision</p>
+            <p class="how-decision-text">Which consents the sale needs, and how long they take</p>
+            <p class="how-owner"><span>Decided by</span> M&amp;A and group counsel</p>
+          </div>
+          <div class="how-flow">
+            <div class="how-data">
+              <div><p class="how-label">Your data</p><ul><li>Each operator’s licences</li><li>Financing and supply contracts</li><li>The group structure</li></ul></div>
+              <div><p class="how-label">Outside data</p><ul><li>Telecoms and foreign-investment rules</li><li>Regulators’ decisions and practice</li><li>Changes to national rules</li></ul></div>
+            </div>
+            <span class="how-arrow" aria-hidden="true"><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg></span>
+            <div class="how-system">
+              <p class="how-label">Ruth’s system</p>
+              <dl>
+                <div><dt>AI reads</dt><dd>Every licence and contract for its change-of-control test.</dd></div>
+                <div><dt>Rules test</dt><dd>Each deal structure against every document’s test, held as a rule.</dd></div>
+                <div><dt>Agents watch</dt><dd>National rules and regulators’ practice for a change that moves the count.</dd></div>
+              </dl>
+            </div>
+            <span class="how-arrow" aria-hidden="true"><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg></span>
+            <div class="how-out">
+              <p class="how-label">What you get</p>
+              <p class="how-out-text">For each structure, the full list of consents and the timetable. Here 14 consents before signing, though no operator’s shares change hands.</p>
+            </div>
+          </div>
+          <div class="how-foot">
+            <div><p class="how-label">Legal advice</p><p>When the stake or the structure changes, Ruth advises on the new consent map that day, with local counsel on the same record.</p></div>
+            <div><p class="how-label">Your control</p><p>Group counsel signs off the consent list and every filing. Each rule shows its source.</p></div>
+          </div>
         </div>
         <div class="case-nav">
-          <a class="case-prev" href="#recalls"><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg><span class="case-nav-num">04</span> Recalls</a>
+          <a class="case-prev" href="#recalls"><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg><span class="case-nav-name"><span class="case-nav-num">04</span> Recalls</span></a>
           <a class="case-top" href="#examples-index">All use cases</a>
-          <a class="case-next" href="#cyber-exposure"><span class="case-nav-num">06</span> Cyber exposure<svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg></a>
+          <a class="case-next" href="#cyber-exposure"><span class="case-nav-name"><span class="case-nav-num">06</span> Cyber exposure</span><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg></a>
         </div>
       </div>
     </section>
@@ -343,18 +453,40 @@
         </figure>
         <div class="case-how" role="group" aria-labelledby="how-cyber-exposure">
           <h3 class="case-how-title" id="how-cyber-exposure">How Ruth works here</h3>
-          <dl>
-            <div><dt>Goal</dt><dd>Claims and reserving decide, policy by policy, what is paid and what is held while attribution is open.</dd></div>
-            <div><dt>Data</dt><dd><span class="case-how-k">Inside:</span> policy wordings, endorsements, claim files, exposure data. <span class="case-how-k">Outside:</span> government attribution statements, security advisories, court decisions on war exclusions.</dd></div>
-            <div><dt>System</dt><dd>Models read each wording’s exclusion, attribution and aggregation terms; agents watch the governments that count and update each policy’s status.</dd></div>
-            <div><dt>Advice</dt><dd>The terms are already extracted, so when a government attributes the attack, Ruth advises on every affected wording at once.</dd></div>
-            <div><dt>Control</dt><dd>Claims handlers decide each claim; reserving sees the basis for each status and signs off every change.</dd></div>
-          </dl>
+          <div class="how-decision">
+            <p class="how-label">The decision</p>
+            <p class="how-decision-text">Which claims to pay, exclude or hold while attribution is open</p>
+            <p class="how-owner"><span>Decided by</span> Claims and reserving</p>
+          </div>
+          <div class="how-flow">
+            <div class="how-data">
+              <div><p class="how-label">Your data</p><ul><li>Policy wordings and endorsements</li><li>Claim files</li><li>Where each insured’s systems sit</li></ul></div>
+              <div><p class="how-label">Outside data</p><ul><li>Government attribution statements</li><li>Security advisories</li><li>Court decisions on war exclusions</li></ul></div>
+            </div>
+            <span class="how-arrow" aria-hidden="true"><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg></span>
+            <div class="how-system">
+              <p class="how-label">Ruth’s system</p>
+              <dl>
+                <div><dt>AI reads</dt><dd>Each wording’s war exclusion, attribution and event clauses.</dd></div>
+                <div><dt>Rules test</dt><dd>Each policy against the facts and the statements as they emerge.</dd></div>
+                <div><dt>Agents watch</dt><dd>The governments each wording looks to, for an attribution.</dd></div>
+              </dl>
+            </div>
+            <span class="how-arrow" aria-hidden="true"><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg></span>
+            <div class="how-out">
+              <p class="how-label">What you get</p>
+              <p class="how-out-text">Every policy marked covered, excluded or open, with its basis. Here USD 5.3m stays open on six policies, and you know which.</p>
+            </div>
+          </div>
+          <div class="how-foot">
+            <div><p class="how-label">Legal advice</p><p>The clauses are already read, so when a government attributes the attack, Ruth advises on every affected wording at once.</p></div>
+            <div><p class="how-label">Your control</p><p>Claims handlers decide each claim. Reserving signs off every change of status.</p></div>
+          </div>
         </div>
         <div class="case-nav">
-          <a class="case-prev" href="#telecoms"><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg><span class="case-nav-num">05</span> Telecoms</a>
+          <a class="case-prev" href="#telecoms"><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg><span class="case-nav-name"><span class="case-nav-num">05</span> Telecoms</span></a>
           <a class="case-top" href="#examples-index">All use cases</a>
-          <a class="case-next" href="#merger-control"><span class="case-nav-num">07</span> Merger control<svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg></a>
+          <a class="case-next" href="#merger-control"><span class="case-nav-name"><span class="case-nav-num">07</span> Merger control</span><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg></a>
         </div>
       </div>
     </section>
@@ -388,18 +520,40 @@
         </figure>
         <div class="case-how" role="group" aria-labelledby="how-merger-control">
           <h3 class="case-how-title" id="how-merger-control">How Ruth works here</h3>
-          <dl>
-            <div><dt>Goal</dt><dd>The desk sizes and prices its position on when, and whether, the deal closes.</dd></div>
-            <div><dt>Data</dt><dd><span class="case-how-k">Inside:</span> the merger agreement, the position, the fund’s timetable model. <span class="case-how-k">Outside:</span> filings, authorities’ notices and decisions in five jurisdictions, the parties’ announcements.</dd></div>
-            <div><dt>System</dt><dd>Each published step updates the timetable; the system recomputes the margin to the outside date and flags the termination and fee terms in play.</dd></div>
-            <div><dt>Advice</dt><dd>The agreement and timetable are already in the system, so Ruth advises on the termination and fee wording the day a step lands.</dd></div>
-            <div><dt>Control</dt><dd>The desk sets the assumptions and decides the trade; every date carries its source.</dd></div>
-          </dl>
+          <div class="how-decision">
+            <p class="how-label">The decision</p>
+            <p class="how-decision-text">How much to hold until the deal closes or fails</p>
+            <p class="how-owner"><span>Decided by</span> Portfolio manager</p>
+          </div>
+          <div class="how-flow">
+            <div class="how-data">
+              <div><p class="how-label">Your data</p><ul><li>The merger agreement</li><li>The position</li><li>The fund’s timetable model</li></ul></div>
+              <div><p class="how-label">Outside data</p><ul><li>Filings and notices in five jurisdictions</li><li>Authorities’ decisions</li><li>The parties’ announcements</li></ul></div>
+            </div>
+            <span class="how-arrow" aria-hidden="true"><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg></span>
+            <div class="how-system">
+              <p class="how-label">Ruth’s system</p>
+              <dl>
+                <div><dt>AI reads</dt><dd>The agreement’s outside date, extension, termination and fee clauses.</dd></div>
+                <div><dt>Rules test</dt><dd>Each review clock, and the margin left before the outside date.</dd></div>
+                <div><dt>Agents watch</dt><dd>Every authority and party for a step that moves a clock.</dd></div>
+              </dl>
+            </div>
+            <span class="how-arrow" aria-hidden="true"><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg></span>
+            <div class="how-out">
+              <p class="how-label">What you get</p>
+              <p class="how-out-text">The margin, recomputed the day a step is published. Here closing in month 10.5, 1.5 months inside the outside date.</p>
+            </div>
+          </div>
+          <div class="how-foot">
+            <div><p class="how-label">Legal advice</p><p>The agreement and the timetable are already in the system, so Ruth advises on termination and fee rights the day they come into play.</p></div>
+            <div><p class="how-label">Your control</p><p>The desk sets the assumptions and decides the trade. Every date carries its source.</p></div>
+          </div>
         </div>
         <div class="case-nav">
-          <a class="case-prev" href="#cyber-exposure"><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg><span class="case-nav-num">06</span> Cyber exposure</a>
+          <a class="case-prev" href="#cyber-exposure"><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg><span class="case-nav-name"><span class="case-nav-num">06</span> Cyber exposure</span></a>
           <a class="case-top" href="#examples-index">All use cases</a>
-          <a class="case-next" href="#humanitarian-aid"><span class="case-nav-num">08</span> Humanitarian aid<svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg></a>
+          <a class="case-next" href="#humanitarian-aid"><span class="case-nav-name"><span class="case-nav-num">08</span> Humanitarian aid</span><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg></a>
         </div>
       </div>
     </section>
@@ -436,18 +590,40 @@
         </figure>
         <div class="case-how" role="group" aria-labelledby="how-humanitarian-aid">
           <h3 class="case-how-title" id="how-humanitarian-aid">How Ruth works here</h3>
-          <dl>
-            <div><dt>Goal</dt><dd>The organization must pay its partners on time, and its bank must be able to show each payment is lawful.</dd></div>
-            <div><dt>Data</dt><dd><span class="case-how-k">Inside:</span> grant agreements, partner files, payment instructions. <span class="case-how-k">Outside:</span> sanctions lists, exemptions and licences in each regime, donor guidance.</dd></div>
-            <div><dt>System</dt><dd>Models read every grant into one register of the strictest term for each obligation; agents screen partners and payments against new listings.</dd></div>
-            <div><dt>Advice</dt><dd>The basis for each payment is already set out, so Ruth advises the day a question arises and aid is not held for weeks.</dd></div>
-            <div><dt>Control</dt><dd>The organization and its bank approve each payment basis; the register and the file stay in their hands.</dd></div>
-          </dl>
+          <div class="how-decision">
+            <p class="how-label">The decision</p>
+            <p class="how-decision-text">Whether each payment to a partner can go, and on what basis</p>
+            <p class="how-owner"><span>Decided by</span> General counsel and finance</p>
+          </div>
+          <div class="how-flow">
+            <div class="how-data">
+              <div><p class="how-label">Your data</p><ul><li>Grant agreements</li><li>Partner and staff files</li><li>Payment instructions</li></ul></div>
+              <div><p class="how-label">Outside data</p><ul><li>UN, EU, UK and US sanctions lists</li><li>Humanitarian exemptions and licences</li><li>Donor guidance</li></ul></div>
+            </div>
+            <span class="how-arrow" aria-hidden="true"><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg></span>
+            <div class="how-system">
+              <p class="how-label">Ruth’s system</p>
+              <dl>
+                <div><dt>AI reads</dt><dd>Every grant’s screening, reporting and notice terms.</dd></div>
+                <div><dt>Rules test</dt><dd>Each payment against each regime’s exemption and each donor’s strictest term.</dd></div>
+                <div><dt>Agents watch</dt><dd>New listings against partners and staff, and each donor’s notice clock.</dd></div>
+              </dl>
+            </div>
+            <span class="how-arrow" aria-hidden="true"><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg></span>
+            <div class="how-out">
+              <p class="how-label">What you get</p>
+              <p class="how-out-text">A legal basis on file before the money moves, ready for the bank. Here the partner is paid on day 3, not held for 41 days.</p>
+            </div>
+          </div>
+          <div class="how-foot">
+            <div><p class="how-label">Legal advice</p><p>Grants, partners and regimes are already on record, so Ruth advises on the basis for a payment in days, not weeks.</p></div>
+            <div><p class="how-label">Your control</p><p>The general counsel signs off each basis. The register and the file stay with the organization.</p></div>
+          </div>
         </div>
         <div class="case-nav">
-          <a class="case-prev" href="#merger-control"><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg><span class="case-nav-num">07</span> Merger control</a>
+          <a class="case-prev" href="#merger-control"><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg><span class="case-nav-name"><span class="case-nav-num">07</span> Merger control</span></a>
           <a class="case-top" href="#examples-index">All use cases</a>
-          <a class="case-next" href="#demurrage"><span class="case-nav-num">09</span> Demurrage<svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg></a>
+          <a class="case-next" href="#demurrage"><span class="case-nav-name"><span class="case-nav-num">09</span> Demurrage</span><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg></a>
         </div>
       </div>
     </section>
@@ -482,18 +658,40 @@
         </figure>
         <div class="case-how" role="group" aria-labelledby="how-demurrage">
           <h3 class="case-how-title" id="how-demurrage">How Ruth works here</h3>
-          <dl>
-            <div><dt>Goal</dt><dd>Claims and operations must present every demurrage claim, complete, inside the charter’s time bar.</dd></div>
-            <div><dt>Data</dt><dd><span class="case-how-k">Inside:</span> charter parties, laytime statements, voyage documents, email. <span class="case-how-k">Outside:</span> AIS port calls, agents’ and terminals’ records.</dd></div>
-            <div><dt>System</dt><dd>Models read each charter’s claims clause, list the documents it requires, check them as they arrive and track every voyage’s deadline.</dd></div>
-            <div><dt>Advice</dt><dd>When the other side rejects a claim, Ruth advises on it at once, with the charter and every document already linked.</dd></div>
-            <div><dt>Control</dt><dd>The claims team presents each claim; deadlines and missing documents show in its own tools.</dd></div>
-          </dl>
+          <div class="how-decision">
+            <p class="how-label">The decision</p>
+            <p class="how-decision-text">Which claims to present, and whether each is complete in time</p>
+            <p class="how-owner"><span>Decided by</span> Claims and operations</p>
+          </div>
+          <div class="how-flow">
+            <div class="how-data">
+              <div><p class="how-label">Your data</p><ul><li>Charter parties</li><li>Laytime statements and voyage documents</li><li>Email with agents and owners</li></ul></div>
+              <div><p class="how-label">Outside data</p><ul><li>AIS port calls</li><li>Agents’ and terminals’ records</li></ul></div>
+            </div>
+            <span class="how-arrow" aria-hidden="true"><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg></span>
+            <div class="how-system">
+              <p class="how-label">Ruth’s system</p>
+              <dl>
+                <div><dt>AI reads</dt><dd>Each charter’s claims clause and the documents it requires.</dd></div>
+                <div><dt>Rules test</dt><dd>Each voyage’s documents against that list, as they arrive.</dd></div>
+                <div><dt>Agents watch</dt><dd>Every time bar, notice deadline and back-to-back deadline.</dd></div>
+              </dl>
+            </div>
+            <span class="how-arrow" aria-hidden="true"><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg></span>
+            <div class="how-out">
+              <p class="how-label">What you get</p>
+              <p class="how-out-text">A missing record flagged on day 30, not day 80. Here USD 312,000 is presented complete on day 48, with 42 days to spare.</p>
+            </div>
+          </div>
+          <div class="how-foot">
+            <div><p class="how-label">Legal advice</p><p>The charter and every document are already linked, so when the other side rejects a claim, Ruth advises on it at once.</p></div>
+            <div><p class="how-label">Your control</p><p>The claims team presents each claim. Gaps and deadlines show in its own tools.</p></div>
+          </div>
         </div>
         <div class="case-nav">
-          <a class="case-prev" href="#humanitarian-aid"><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg><span class="case-nav-num">08</span> Humanitarian aid</a>
+          <a class="case-prev" href="#humanitarian-aid"><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg><span class="case-nav-name"><span class="case-nav-num">08</span> Humanitarian aid</span></a>
           <a class="case-top" href="#examples-index">All use cases</a>
-          <a class="case-next" href="#trade-finance"><span class="case-nav-num">10</span> Trade finance<svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg></a>
+          <a class="case-next" href="#trade-finance"><span class="case-nav-name"><span class="case-nav-num">10</span> Trade finance</span><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg></a>
         </div>
       </div>
     </section>
@@ -529,18 +727,40 @@
         </figure>
         <div class="case-how" role="group" aria-labelledby="how-trade-finance">
           <h3 class="case-how-title" id="how-trade-finance">How Ruth works here</h3>
-          <dl>
-            <div><dt>Goal</dt><dd>The credit officer decides whether to honour each drawing, often on the day it is presented.</dd></div>
-            <div><dt>Data</dt><dd><span class="case-how-k">Inside:</span> bills of lading, warehouse receipts, invoices, the bank’s earlier drawings. <span class="case-how-k">Outside:</span> AIS vessel tracks, warehouse operators’ registers, inspection reports.</dd></div>
-            <div><dt>System</dt><dd>At presentation, the system matches each document to the vessel’s track, the register and earlier drawings, and flags each conflict with the clause it engages.</dd></div>
-            <div><dt>Advice</dt><dd>The facts and clauses are already joined, so Ruth advises on holding or refusing a drawing within the examination period.</dd></div>
-            <div><dt>Control</dt><dd>The credit officer decides; each flag carries its evidence and the bank’s own limits.</dd></div>
-          </dl>
+          <div class="how-decision">
+            <p class="how-label">The decision</p>
+            <p class="how-decision-text">Whether to honour each drawing</p>
+            <p class="how-owner"><span>Decided by</span> Credit officer</p>
+          </div>
+          <div class="how-flow">
+            <div class="how-data">
+              <div><p class="how-label">Your data</p><ul><li>Bills of lading, receipts and invoices</li><li>Earlier drawings</li><li>Facility terms</li></ul></div>
+              <div><p class="how-label">Outside data</p><ul><li>AIS vessel tracks</li><li>Warehouse operators’ registers</li><li>Inspection reports</li></ul></div>
+            </div>
+            <span class="how-arrow" aria-hidden="true"><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg></span>
+            <div class="how-system">
+              <p class="how-label">Ruth’s system</p>
+              <dl>
+                <div><dt>AI reads</dt><dd>Each document presented, and the facility clause it engages.</dd></div>
+                <div><dt>Rules test</dt><dd>Each document against the vessel’s track, the register and earlier drawings.</dd></div>
+                <div><dt>Agents watch</dt><dd>Every presentation, as it arrives.</dd></div>
+              </dl>
+            </div>
+            <span class="how-arrow" aria-hidden="true"><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg></span>
+            <div class="how-out">
+              <p class="how-label">What you get</p>
+              <p class="how-out-text">Findings at presentation, each with its clause. Here three documents fail, and the drawing is held before any money moves.</p>
+            </div>
+          </div>
+          <div class="how-foot">
+            <div><p class="how-label">Legal advice</p><p>Facts and clauses are already joined, so Ruth advises on holding or refusing a drawing within the examination period.</p></div>
+            <div><p class="how-label">Your control</p><p>The bank sets its limits and the credit officer decides each drawing. Every flag carries its evidence.</p></div>
+          </div>
         </div>
         <div class="case-nav">
-          <a class="case-prev" href="#demurrage"><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg><span class="case-nav-num">09</span> Demurrage</a>
+          <a class="case-prev" href="#demurrage"><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg><span class="case-nav-name"><span class="case-nav-num">09</span> Demurrage</span></a>
           <a class="case-top" href="#examples-index">All use cases</a>
-          <a class="case-next" href="#disputes"><span class="case-nav-num">11</span> Disputes<svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg></a>
+          <a class="case-next" href="#disputes"><span class="case-nav-name"><span class="case-nav-num">11</span> Disputes</span><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg></a>
         </div>
       </div>
     </section>
@@ -573,18 +793,40 @@
         </figure>
         <div class="case-how" role="group" aria-labelledby="how-disputes">
           <h3 class="case-how-title" id="how-disputes">How Ruth works here</h3>
-          <dl>
-            <div><dt>Goal</dt><dd>Finance and legal must sign off a provision for every dispute that the auditors can test.</dd></div>
-            <div><dt>Data</dt><dd><span class="case-how-k">Inside:</span> pleadings, outside counsel’s assessments, budgets, settlement history. <span class="case-how-k">Outside:</span> dockets and rulings in each country.</dd></div>
-            <div><dt>System</dt><dd>Models put each assessment on one basis of probability, amount and timing, with its source; agents watch the courts for rulings that move a case.</dd></div>
-            <div><dt>Advice</dt><dd>When a ruling lands before the accounts are signed, Ruth advises with group counsel on its effect on the provision at once.</dd></div>
-            <div><dt>Control</dt><dd>Management decides each provision; every number links to its reasoning for the auditors.</dd></div>
-          </dl>
+          <div class="how-decision">
+            <p class="how-label">The decision</p>
+            <p class="how-decision-text">What to provide for and disclose in the accounts</p>
+            <p class="how-owner"><span>Decided by</span> CFO and general counsel</p>
+          </div>
+          <div class="how-flow">
+            <div class="how-data">
+              <div><p class="how-label">Your data</p><ul><li>Pleadings and filings</li><li>Outside counsel’s assessments</li><li>Budgets and settlement history</li></ul></div>
+              <div><p class="how-label">Outside data</p><ul><li>Dockets and rulings in each country</li><li>Rulings in comparable cases</li></ul></div>
+            </div>
+            <span class="how-arrow" aria-hidden="true"><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg></span>
+            <div class="how-system">
+              <p class="how-label">Ruth’s system</p>
+              <dl>
+                <div><dt>AI reads</dt><dd>Each law firm’s assessment, in its own words.</dd></div>
+                <div><dt>Rules test</dt><dd>Every case on one IAS 37 basis: provide, disclose or remote.</dd></div>
+                <div><dt>Agents watch</dt><dd>The courts for rulings, up to the day the accounts are signed.</dd></div>
+              </dl>
+            </div>
+            <span class="how-arrow" aria-hidden="true"><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg></span>
+            <div class="how-out">
+              <p class="how-label">What you get</p>
+              <p class="how-out-text">One view the auditors can test. Here a ruling after the year end moves the provision from €43.0m to €61.0m.</p>
+            </div>
+          </div>
+          <div class="how-foot">
+            <div><p class="how-label">Legal advice</p><p>When a ruling lands before sign-off, Ruth advises with group counsel on its effect at once.</p></div>
+            <div><p class="how-label">Your control</p><p>Management decides each provision. Every number links to its reasons and sources.</p></div>
+          </div>
         </div>
         <div class="case-nav">
-          <a class="case-prev" href="#trade-finance"><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg><span class="case-nav-num">10</span> Trade finance</a>
+          <a class="case-prev" href="#trade-finance"><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg><span class="case-nav-name"><span class="case-nav-num">10</span> Trade finance</span></a>
           <a class="case-top" href="#examples-index">All use cases</a>
-          <a class="case-next" href="#governance"><span class="case-nav-num">12</span> Governance<svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg></a>
+          <a class="case-next" href="#governance"><span class="case-nav-name"><span class="case-nav-num">12</span> Governance</span><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg></a>
         </div>
       </div>
     </section>
@@ -619,18 +861,40 @@
         </figure>
         <div class="case-how" role="group" aria-labelledby="how-governance">
           <h3 class="case-how-title" id="how-governance">How Ruth works here</h3>
-          <dl>
-            <div><dt>Goal</dt><dd>Group legal must keep 120 boards valid, so that every guarantee, signature and filing holds.</dd></div>
-            <div><dt>Data</dt><dd><span class="case-how-k">Inside:</span> articles, minutes, resolutions, mandates, signatory lists. <span class="case-how-k">Outside:</span> commercial registers and the corporate law of each entity’s country.</dd></div>
-            <div><dt>System</dt><dd>The system checks every mandate, quorum and resolution against each entity’s articles and law, and compares the records with the registers.</dd></div>
-            <div><dt>Advice</dt><dd>Records and rules are already in one place, so Ruth advises on the fix under each entity’s law as soon as a defect appears.</dd></div>
-            <div><dt>Control</dt><dd>Each fix is adopted by the entity’s own board; group legal sees the status of every entity.</dd></div>
-          </dl>
+          <div class="how-decision">
+            <p class="how-label">The decision</p>
+            <p class="how-decision-text">Whether every board decision will hold when someone relies on it</p>
+            <p class="how-owner"><span>Decided by</span> General counsel and company secretary</p>
+          </div>
+          <div class="how-flow">
+            <div class="how-data">
+              <div><p class="how-label">Your data</p><ul><li>Articles and regulations</li><li>Minutes and resolutions</li><li>Mandates and signatory lists</li></ul></div>
+              <div><p class="how-label">Outside data</p><ul><li>Commercial registers</li><li>Each country’s company law</li></ul></div>
+            </div>
+            <span class="how-arrow" aria-hidden="true"><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg></span>
+            <div class="how-system">
+              <p class="how-label">Ruth’s system</p>
+              <dl>
+                <div><dt>AI reads</dt><dd>Every resolution, mandate and term of office.</dd></div>
+                <div><dt>Rules test</dt><dd>Each decision against the entity’s articles and law: quorum, mandate and authority.</dd></div>
+                <div><dt>Agents watch</dt><dd>Terms of office and the registers, and flag mandates before they lapse.</dd></div>
+              </dl>
+            </div>
+            <span class="how-arrow" aria-hidden="true"><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg></span>
+            <div class="how-out">
+              <p class="how-label">What you get</p>
+              <p class="how-out-text">Every defect found before a lender or a court does. Here 10 findings in 9 subsidiaries, fixed before the lender reads the records.</p>
+            </div>
+          </div>
+          <div class="how-foot">
+            <div><p class="how-label">Legal advice</p><p>Ruth advises on each fix under the entity’s own law, with local counsel where needed, from records already in one place.</p></div>
+            <div><p class="how-label">Your control</p><p>The entity’s own board adopts each fix. The company secretary sees every entity’s status.</p></div>
+          </div>
         </div>
         <div class="case-nav">
-          <a class="case-prev" href="#disputes"><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg><span class="case-nav-num">11</span> Disputes</a>
+          <a class="case-prev" href="#disputes"><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg><span class="case-nav-name"><span class="case-nav-num">11</span> Disputes</span></a>
           <a class="case-top" href="#examples-index">All use cases</a>
-          <a class="case-next" href="#shareholders"><span class="case-nav-num">13</span> Shareholders<svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg></a>
+          <a class="case-next" href="#shareholders"><span class="case-nav-name"><span class="case-nav-num">13</span> Shareholders</span><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg></a>
         </div>
       </div>
     </section>
@@ -664,18 +928,40 @@
         </figure>
         <div class="case-how" role="group" aria-labelledby="how-shareholders">
           <h3 class="case-how-title" id="how-shareholders">How Ruth works here</h3>
-          <dl>
-            <div><dt>Goal</dt><dd>The family office decides whether to sell, buy or contest, before each deadline runs.</dd></div>
-            <div><dt>Data</dt><dd><span class="case-how-k">Inside:</span> articles, shareholder agreement, correspondence, valuations. <span class="case-how-k">Outside:</span> the commercial register and Swiss court practice on real value.</dd></div>
-            <div><dt>System</dt><dd>The system keeps one dated record of every document and clock, and recomputes the deadlines when a notice arrives.</dd></div>
-            <div><dt>Advice</dt><dd>Ruth advises on each option and what a missed date costs from that record, so the family can act within days.</dd></div>
-            <div><dt>Control</dt><dd>The families decide; records and drafts stay in the family office’s own systems.</dd></div>
-          </dl>
+          <div class="how-decision">
+            <p class="how-label">The decision</p>
+            <p class="how-decision-text">How and when to sell, and at what price, before each deadline</p>
+            <p class="how-owner"><span>Decided by</span> Family A and its office</p>
+          </div>
+          <div class="how-flow">
+            <div class="how-data">
+              <div><p class="how-label">Your data</p><ul><li>Articles of association</li><li>Shareholders’ agreement and side letters</li><li>Correspondence and valuations</li></ul></div>
+              <div><p class="how-label">Outside data</p><ul><li>The commercial register</li><li>Swiss court practice on real value</li></ul></div>
+            </div>
+            <span class="how-arrow" aria-hidden="true"><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg></span>
+            <div class="how-system">
+              <p class="how-label">Ruth’s system</p>
+              <dl>
+                <div><dt>AI reads</dt><dd>Every clause on consent, first refusal and price, in all four documents.</dd></div>
+                <div><dt>Rules test</dt><dd>Which document governs each point, and each side’s price under Swiss law.</dd></div>
+                <div><dt>Agents watch</dt><dd>Every clock: the 60-day window, the company’s three months, deemed consent.</dd></div>
+              </dl>
+            </div>
+            <span class="how-arrow" aria-hidden="true"><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg></span>
+            <div class="how-out">
+              <p class="how-label">What you get</p>
+              <p class="how-out-text">One dated record of every document and clock. Here CHF 12m in dispute on price, and what each missed date would cost.</p>
+            </div>
+          </div>
+          <div class="how-foot">
+            <div><p class="how-label">Legal advice</p><p>Ruth advises on each option from that record, so the family can act within days.</p></div>
+            <div><p class="how-label">Your control</p><p>Family A decides each step. Records and drafts stay in its office’s own systems.</p></div>
+          </div>
         </div>
         <div class="case-nav">
-          <a class="case-prev" href="#governance"><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg><span class="case-nav-num">12</span> Governance</a>
+          <a class="case-prev" href="#governance"><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg><span class="case-nav-name"><span class="case-nav-num">12</span> Governance</span></a>
           <a class="case-top" href="#examples-index">All use cases</a>
-          <a class="case-next" href="#covenants"><span class="case-nav-num">14</span> Covenants<svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg></a>
+          <a class="case-next" href="#covenants"><span class="case-nav-name"><span class="case-nav-num">14</span> Covenants</span><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg></a>
         </div>
       </div>
     </section>
@@ -707,18 +993,40 @@
         </figure>
         <div class="case-how" role="group" aria-labelledby="how-covenants">
           <h3 class="case-how-title" id="how-covenants">How Ruth works here</h3>
-          <dl>
-            <div><dt>Goal</dt><dd>Portfolio managers must know which borrowers are in breach while the fund can still act.</dd></div>
-            <div><dt>Data</dt><dd><span class="case-how-k">Inside:</span> credit agreements and amendments, compliance certificates, financial statements. <span class="case-how-k">Outside:</span> borrowers’ public filings and registers.</dd></div>
-            <div><dt>System</dt><dd>Models extract each loan’s definitions and recalculate every certificate under them as it arrives, flagging the gap.</dd></div>
-            <div><dt>Advice</dt><dd>Definitions and numbers are already reconciled, so Ruth advises on reserving rights, repricing or a cure before the window closes.</dd></div>
-            <div><dt>Control</dt><dd>The fund sets the thresholds and decides each response; every recalculation shows its inputs.</dd></div>
-          </dl>
+          <div class="how-decision">
+            <p class="how-label">The decision</p>
+            <p class="how-decision-text">Which borrowers are in breach, while the fund can still act</p>
+            <p class="how-owner"><span>Decided by</span> Portfolio managers</p>
+          </div>
+          <div class="how-flow">
+            <div class="how-data">
+              <div><p class="how-label">Your data</p><ul><li>Credit agreements and amendments</li><li>Compliance certificates</li><li>Borrowers’ financial statements</li></ul></div>
+              <div><p class="how-label">Outside data</p><ul><li>Accounts filed in company registers</li><li>Court and insolvency filings</li></ul></div>
+            </div>
+            <span class="how-arrow" aria-hidden="true"><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg></span>
+            <div class="how-system">
+              <p class="how-label">Ruth’s system</p>
+              <dl>
+                <div><dt>AI reads</dt><dd>Each loan’s own definitions of EBITDA, debt and add-backs.</dd></div>
+                <div><dt>Rules test</dt><dd>Every certificate, as it arrives, under that loan’s definitions and against the filed accounts.</dd></div>
+                <div><dt>Agents watch</dt><dd>Certificate dates, cure periods and insolvency filings across all 200 loans.</dd></div>
+              </dl>
+            </div>
+            <span class="how-arrow" aria-hidden="true"><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg></span>
+            <div class="how-out">
+              <p class="how-label">What you get</p>
+              <p class="how-out-text">Breaches found when the certificate arrives, not at default. Here leverage of 6.25x, not 4.55x as certified, against a 5.00x limit.</p>
+            </div>
+          </div>
+          <div class="how-foot">
+            <div><p class="how-label">Legal advice</p><p>The numbers are already reconciled, so Ruth advises on reserving rights, repricing or a cure before the window closes.</p></div>
+            <div><p class="how-label">Your control</p><p>The fund sets the thresholds and decides each response. Every recalculation shows its inputs.</p></div>
+          </div>
         </div>
         <div class="case-nav">
-          <a class="case-prev" href="#shareholders"><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg><span class="case-nav-num">13</span> Shareholders</a>
+          <a class="case-prev" href="#shareholders"><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg><span class="case-nav-name"><span class="case-nav-num">13</span> Shareholders</span></a>
           <a class="case-top" href="#examples-index">All use cases</a>
-          <a class="case-next" href="#force-majeure"><span class="case-nav-num">15</span> Force majeure<svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg></a>
+          <a class="case-next" href="#force-majeure"><span class="case-nav-name"><span class="case-nav-num">15</span> Force majeure</span><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg></a>
         </div>
       </div>
     </section>
@@ -755,18 +1063,40 @@
         </figure>
         <div class="case-how" role="group" aria-labelledby="how-force-majeure">
           <h3 class="case-how-title" id="how-force-majeure">How Ruth works here</h3>
-          <dl>
-            <div><dt>Goal</dt><dd>Procurement must know, plant by plant, what the supplier still owes.</dd></div>
-            <div><dt>Data</dt><dd><span class="case-how-k">Inside:</span> supply contracts, the notice, delivery records. <span class="case-how-k">Outside:</span> authorities’ reports and news on the event, each contract’s governing law.</dd></div>
-            <div><dt>System</dt><dd>Models read each clause against the notice, record when it reached each plant and compute the volume excused and the volume owed.</dd></div>
-            <div><dt>Advice</dt><dd>Each contract is already read, so Ruth advises on every reservation of rights in the days after the notice arrives.</dd></div>
-            <div><dt>Control</dt><dd>Procurement decides what to enforce; each position links to its clause.</dd></div>
-          </dl>
+          <div class="how-decision">
+            <p class="how-label">The decision</p>
+            <p class="how-decision-text">What the supplier still owes each plant, and what to buy elsewhere</p>
+            <p class="how-owner"><span>Decided by</span> Procurement and legal</p>
+          </div>
+          <div class="how-flow">
+            <div class="how-data">
+              <div><p class="how-label">Your data</p><ul><li>Supply contracts by plant</li><li>The notice, and when it reached each plant</li><li>Delivery records</li></ul></div>
+              <div><p class="how-label">Outside data</p><ul><li>Reports on the event</li><li>Each contract’s governing law</li></ul></div>
+            </div>
+            <span class="how-arrow" aria-hidden="true"><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg></span>
+            <div class="how-system">
+              <p class="how-label">Ruth’s system</p>
+              <dl>
+                <div><dt>AI reads</dt><dd>Each plant’s force majeure clause and the supplier’s notice.</dd></div>
+                <div><dt>Rules test</dt><dd>Each clause against the event, the notice date and the governing law.</dd></div>
+                <div><dt>Agents watch</dt><dd>Deliveries against what is still owed.</dd></div>
+              </dl>
+            </div>
+            <span class="how-arrow" aria-hidden="true"><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg></span>
+            <div class="how-out">
+              <p class="how-label">What you get</p>
+              <p class="how-out-text">What is owed, plant by plant. Here 1,210 t of 1,800 t a month is still owed, and only 590 t is excused.</p>
+            </div>
+          </div>
+          <div class="how-foot">
+            <div><p class="how-label">Legal advice</p><p>Every contract is already read, so Ruth advises on each reservation of rights in the days after the notice.</p></div>
+            <div><p class="how-label">Your control</p><p>Procurement decides what to enforce. Each position links to its clause.</p></div>
+          </div>
         </div>
         <div class="case-nav">
-          <a class="case-prev" href="#covenants"><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg><span class="case-nav-num">14</span> Covenants</a>
+          <a class="case-prev" href="#covenants"><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg><span class="case-nav-name"><span class="case-nav-num">14</span> Covenants</span></a>
           <a class="case-top" href="#examples-index">All use cases</a>
-          <a class="case-next" href="#succession"><span class="case-nav-num">16</span> Succession<svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg></a>
+          <a class="case-next" href="#succession"><span class="case-nav-name"><span class="case-nav-num">16</span> Succession</span><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg></a>
         </div>
       </div>
     </section>
@@ -811,18 +1141,40 @@
         </figure>
         <div class="case-how" role="group" aria-labelledby="how-succession">
           <h3 class="case-how-title" id="how-succession">How Ruth works here</h3>
-          <dl>
-            <div><dt>Goal</dt><dd>The founder and the family office need an estate plan that holds in every court that could hear it.</dd></div>
-            <div><dt>Data</dt><dd><span class="case-how-k">Inside:</span> the will, holdings, structures, residence history. <span class="case-how-k">Outside:</span> the law and case law of each country, the rules on jurisdiction and enforcement.</dd></div>
-            <div><dt>System</dt><dd>The system maps each asset to the courts that could rule and the law each would apply, with the source for every step.</dd></div>
-            <div><dt>Advice</dt><dd>Ruth advises where the plan holds and where it does not, and updates that advice as courts rule.</dd></div>
-            <div><dt>Control</dt><dd>The family decides; the record stays in the family office’s own systems.</dd></div>
-          </dl>
+          <div class="how-decision">
+            <p class="how-label">The decision</p>
+            <p class="how-decision-text">Whether the estate plan holds in every court that could hear it</p>
+            <p class="how-owner"><span>Decided by</span> Founder and family office</p>
+          </div>
+          <div class="how-flow">
+            <div class="how-data">
+              <div><p class="how-label">Your data</p><ul><li>The will</li><li>Holdings and structures</li><li>Residence history</li></ul></div>
+              <div><p class="how-label">Outside data</p><ul><li>Each country’s inheritance law</li><li>Case law on public policy</li><li>Rules on jurisdiction and enforcement</li></ul></div>
+            </div>
+            <span class="how-arrow" aria-hidden="true"><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg></span>
+            <div class="how-system">
+              <p class="how-label">Ruth’s system</p>
+              <dl>
+                <div><dt>AI reads</dt><dd>The will and every holding, with the country each sits in.</dd></div>
+                <div><dt>Rules test</dt><dd>Which courts can rule, which law each applies and what each would award.</dd></div>
+                <div><dt>Agents watch</dt><dd>The courts for rulings on the question still open.</dd></div>
+              </dl>
+            </div>
+            <span class="how-arrow" aria-hidden="true"><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg></span>
+            <div class="how-out">
+              <p class="how-label">What you get</p>
+              <p class="how-out-text">Each court’s outcome side by side. Here a German court could award each of two children 8.0 more.</p>
+            </div>
+          </div>
+          <div class="how-foot">
+            <div><p class="how-label">Legal advice</p><p>Ruth advises where the plan holds and where it does not, with local counsel, and updates that advice as courts rule.</p></div>
+            <div><p class="how-label">Your control</p><p>The family decides. The record stays in the family office’s own systems.</p></div>
+          </div>
         </div>
         <div class="case-nav">
-          <a class="case-prev" href="#force-majeure"><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg><span class="case-nav-num">15</span> Force majeure</a>
+          <a class="case-prev" href="#force-majeure"><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg><span class="case-nav-name"><span class="case-nav-num">15</span> Force majeure</span></a>
           <a class="case-top" href="#examples-index">All use cases</a>
-          <a class="case-next" href="#royalties"><span class="case-nav-num">17</span> Royalties<svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg></a>
+          <a class="case-next" href="#royalties"><span class="case-nav-name"><span class="case-nav-num">17</span> Royalties</span><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg></a>
         </div>
       </div>
     </section>
@@ -861,18 +1213,40 @@
         </figure>
         <div class="case-how" role="group" aria-labelledby="how-royalties">
           <h3 class="case-how-title" id="how-royalties">How Ruth works here</h3>
-          <dl>
-            <div><dt>Goal</dt><dd>The fund prices a royalty stream and decides whether to sign.</dd></div>
-            <div><dt>Data</dt><dd><span class="case-how-k">Inside:</span> the license, the seller’s model, the data room. <span class="case-how-k">Outside:</span> patent and certificate registers, court and patent office dockets, regulatory exclusivity data.</dd></div>
-            <div><dt>System</dt><dd>The system builds each country’s tree of protections, applies the license’s definition of the royalty term and ties each cash flow to its protection.</dd></div>
-            <div><dt>Advice</dt><dd>Each protection is already tied to cash flows, so when a challenge is filed, Ruth advises on its effect on value at once.</dd></div>
-            <div><dt>Control</dt><dd>The fund sets the assumptions and decides the price; every branch shows its source.</dd></div>
-          </dl>
+          <div class="how-decision">
+            <p class="how-label">The decision</p>
+            <p class="how-decision-text">What to pay for a royalty stream, and whether to sign</p>
+            <p class="how-owner"><span>Decided by</span> Investment committee</p>
+          </div>
+          <div class="how-flow">
+            <div class="how-data">
+              <div><p class="how-label">Your data</p><ul><li>The license</li><li>The seller’s model</li><li>The data room</li></ul></div>
+              <div><p class="how-label">Outside data</p><ul><li>Patent and SPC registers</li><li>Nullity and opposition dockets</li><li>Regulatory exclusivity data</li></ul></div>
+            </div>
+            <span class="how-arrow" aria-hidden="true"><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg></span>
+            <div class="how-system">
+              <p class="how-label">Ruth’s system</p>
+              <dl>
+                <div><dt>AI reads</dt><dd>The license’s royalty term and its definition of a valid claim.</dd></div>
+                <div><dt>Rules test</dt><dd>Each country’s patents, SPCs and exclusivity against that definition.</dd></div>
+                <div><dt>Agents watch</dt><dd>Registers and courts for a challenge to any protection.</dd></div>
+              </dl>
+            </div>
+            <span class="how-arrow" aria-hidden="true"><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg></span>
+            <div class="how-out">
+              <p class="how-label">What you get</p>
+              <p class="how-out-text">What each protection is worth to you. Here USD 108m of USD 606m rests on one German SPC already under attack.</p>
+            </div>
+          </div>
+          <div class="how-foot">
+            <div><p class="how-label">Legal advice</p><p>Each protection is already tied to its cash flows, so when a challenge is filed, Ruth advises on its effect on value at once.</p></div>
+            <div><p class="how-label">Your control</p><p>The fund sets the assumptions and decides the price. Every branch shows its source.</p></div>
+          </div>
         </div>
         <div class="case-nav">
-          <a class="case-prev" href="#succession"><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg><span class="case-nav-num">16</span> Succession</a>
+          <a class="case-prev" href="#succession"><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg><span class="case-nav-name"><span class="case-nav-num">16</span> Succession</span></a>
           <a class="case-top" href="#examples-index">All use cases</a>
-          <a class="case-next" href="#outsourcing"><span class="case-nav-num">18</span> Outsourcing<svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg></a>
+          <a class="case-next" href="#outsourcing"><span class="case-nav-name"><span class="case-nav-num">18</span> Outsourcing</span><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg></a>
         </div>
       </div>
     </section>
@@ -906,16 +1280,38 @@
         </figure>
         <div class="case-how" role="group" aria-labelledby="how-outsourcing">
           <h3 class="case-how-title" id="how-outsourcing">How Ruth works here</h3>
-          <dl>
-            <div><dt>Goal</dt><dd>The bank must give supervisors compliant contracts and a correct register, and fix the gaps that matter first.</dd></div>
-            <div><dt>Data</dt><dd><span class="case-how-k">Inside:</span> 300 contracts, the register of information, vendor files. <span class="case-how-k">Outside:</span> DORA, its technical standards, supervisors’ designations of critical providers.</dd></div>
-            <div><dt>System</dt><dd>Models read each contract against the required terms and its register entry, and rank the gaps by the criticality of the function.</dd></div>
-            <div><dt>Advice</dt><dd>Ruth advises on each gap and drafts the amendment from the same record, for the bank’s sign-off.</dd></div>
-            <div><dt>Control</dt><dd>The bank approves each amendment and register change; the work runs inside its perimeter.</dd></div>
-          </dl>
+          <div class="how-decision">
+            <p class="how-label">The decision</p>
+            <p class="how-decision-text">Which technology contracts to fix first, and how</p>
+            <p class="how-owner"><span>Decided by</span> COO and general counsel</p>
+          </div>
+          <div class="how-flow">
+            <div class="how-data">
+              <div><p class="how-label">Your data</p><ul><li>300 technology contracts</li><li>The register of information</li><li>Assessments of critical functions</li></ul></div>
+              <div><p class="how-label">Outside data</p><ul><li>DORA and its technical standards</li><li>Supervisors’ guidance and designations</li></ul></div>
+            </div>
+            <span class="how-arrow" aria-hidden="true"><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg></span>
+            <div class="how-system">
+              <p class="how-label">Ruth’s system</p>
+              <dl>
+                <div><dt>AI reads</dt><dd>Each contract’s terms and its entry in the register.</dd></div>
+                <div><dt>Rules test</dt><dd>Each contract against the terms DORA requires for its function.</dd></div>
+                <div><dt>Agents watch</dt><dd>New standards and supervisors’ designations of critical providers.</dd></div>
+              </dl>
+            </div>
+            <span class="how-arrow" aria-hidden="true"><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg></span>
+            <div class="how-out">
+              <p class="how-label">What you get</p>
+              <p class="how-out-text">Every gap ranked by consequence. Here 23 contracts for critical functions lack an exit strategy or full audit rights, and go first.</p>
+            </div>
+          </div>
+          <div class="how-foot">
+            <div><p class="how-label">Legal advice</p><p>Ruth advises on each gap and drafts the amendment from the same record, for the bank’s sign-off.</p></div>
+            <div><p class="how-label">Your control</p><p>The bank approves each amendment and register change. The work runs inside its perimeter.</p></div>
+          </div>
         </div>
         <div class="case-nav">
-          <a class="case-prev" href="#royalties"><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg><span class="case-nav-num">17</span> Royalties</a>
+          <a class="case-prev" href="#royalties"><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg><span class="case-nav-name"><span class="case-nav-num">17</span> Royalties</span></a>
           <a class="case-top" href="#examples-index">All use cases</a>
           <a class="case-next" href="/about/">About Ruth<svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg></a>
         </div>

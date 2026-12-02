@@ -76,8 +76,11 @@ export function initNav({ onCase = () => {}, onIndex = () => {} } = {}) {
       const n = document.createElement('span');
       n.className = 'case-nav-num';
       n.textContent = num.get(slug);
-      if (before) a.append(...arrow(), n, ` ${nameOf(slug)}`);
-      else a.append(n, ` ${nameOf(slug)}`, ...arrow());
+      // Number and name wrap together, apart from the arrow.
+      const label = Object.assign(document.createElement('span'), { className: 'case-nav-name' });
+      label.append(n, ` ${nameOf(slug)}`);
+      if (before) a.append(...arrow(), label);
+      else a.append(label, ...arrow());
       return a;
     };
     const arrow = () => { const t = document.createElement('template'); t.innerHTML = ARROW; return [...t.content.childNodes]; };

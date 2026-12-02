@@ -543,20 +543,33 @@ class Pages(unittest.TestCase):
         self.assertEqual(errors, [])
 
     def test_every_case_says_how_ruth_works_here(self):
-        # Five lines per case, from the client's goal to the control it keeps.
+        # Per case: the decision and whose it is, the data going in, what Ruth's
+        # system does with it, what comes out (with the figure's own number),
+        # then legal advice and the control the client keeps.
         page_html = (ROOT / 'examples/index.html').read_text(encoding='utf-8')
         slugs = re.findall(r'<section class="case" id="([a-z-]+)"', page_html)
         how = json.loads((ROOT / 'tools/how.json').read_text(encoding='utf-8'))
         self.assertEqual(sorted(k for k in how if k != '_'), sorted(slugs))
+        keys = ['decision', 'owner', 'yours', 'outside', 'reads', 'tests', 'watches', 'delivers', 'advice', 'control']
+        limits = {'decision': 14, 'owner': 6, 'reads': 18, 'tests': 18, 'watches': 18,
+                  'delivers': 36, 'advice': 30, 'control': 26}
         for slug in slugs:
-            lines = how[slug]
-            self.assertEqual(list(lines), ['goal', 'data', 'system', 'advice', 'control'], slug)
-            for key, text in lines.items():
+            h = how[slug]
+            self.assertEqual(list(h), keys, slug)
+            for key in ('yours', 'outside'):
+                self.assertTrue(2 <= len(h[key]) <= 4, f'{slug} {key}')
+                for item in h[key]:
+                    self.assertLessEqual(len(item.split()), 8, f'{slug} {key} {item}')
+            for key, cap in limits.items():
+                self.assertLessEqual(len(h[key].split()), cap, f'{slug} {key}')
+            for text in [v for k in keys for v in (h[k] if isinstance(h[k], list) else [h[k]])]:
                 self.assertNotIn('\u2014', text, slug)
-                self.assertLessEqual(len(text.split()), 30, f'{slug} {key}')
-            self.assertRegex(lines['data'], r'^Inside: .+ Outside: .+', slug)
-            self.assertIn('Ruth', lines['advice'], slug)
-        for width in (390, 1440):
+                self.assertNotIn("'", text, slug)
+            self.assertIn(' Here ', h['delivers'], slug)
+            self.assertIn('Ruth', h['advice'], slug)
+        labels = ['the decision', 'your data', 'outside data', 'ruth\u2019s system',
+                  'what you get', 'legal advice', 'your control']
+        for width in (320, 820, 1100, 1440):
             page = self.browser.new_page(reduced_motion='reduce', viewport={'width': width, 'height': 900})
             self.addCleanup(page.close)
             page.goto(self.origin + f'/examples/#{slugs[0]}')
@@ -564,14 +577,21 @@ class Pages(unittest.TestCase):
             panel = page.locator(f'#{slugs[0]} .case-how')
             self.assertTrue(panel.is_visible(), width)
             self.assertEqual(panel.get_by_role('heading').inner_text().strip().lower(), 'how ruth works here')
+            self.assertEqual([t.strip().lower() for t in panel.locator('.how-label').all_inner_texts()], labels)
             self.assertEqual([t.strip().lower() for t in panel.locator('dt').all_inner_texts()],
-                             ['goal', 'data', 'system', 'advice', 'control'])
-            fits = page.evaluate("""s => [...document.querySelectorAll('section.case .case-how')].every(p => {
+                             ['ai reads', 'rules test', 'agents watch'])
+            self.assertTrue(panel.locator('.how-owner').inner_text().lower().startswith('decided by'))
+            # Every panel fits, and the flow reads in order: data, system, result.
+            bad = page.evaluate("""s => [...document.querySelectorAll('section.case .case-how')].filter(p => {
                 const c = p.closest('section.case'); c.classList.add('is-current');
-                const ok = p.scrollWidth <= p.clientWidth + 1 && p.getBoundingClientRect().right <= innerWidth + 1;
+                const [d, sys, out] = ['.how-data', '.how-system', '.how-out'].map(q => p.querySelector(q).getBoundingClientRect());
+                const wide = innerWidth > 1024;
+                const ok = p.scrollWidth <= p.clientWidth + 1 && p.getBoundingClientRect().right <= innerWidth + 1
+                  && [...p.querySelectorAll('*')].every(e => e.getBoundingClientRect().right <= innerWidth + 1)
+                  && (wide ? d.right <= sys.left && sys.right <= out.left : d.bottom <= sys.top && sys.bottom <= out.top);
                 if (c.id !== s) c.classList.remove('is-current');
-                return ok; })""", slugs[0])
-            self.assertTrue(fits, width)
+                return !ok; }).map(p => p.closest('section.case').id)""", slugs[0])
+            self.assertEqual(bad, [], width)
 
     def test_examples_filter_by_kind_of_organization(self):
         page = self.browser.new_page(reduced_motion='reduce', viewport={'width': 390, 'height': 844}, has_touch=True)
