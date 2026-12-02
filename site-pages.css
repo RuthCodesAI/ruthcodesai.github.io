@@ -233,7 +233,7 @@ html[data-ruth-theme="day"] .about-print {
 }
 
 .about .origin,
-.about .example {
+.about .examples {
   margin-top: clamp(2.5rem, 4.5vw, 4.25rem);
   padding-top: clamp(1.5rem, 2.5vw, 2.1rem);
   border-top: 1px solid var(--line);
@@ -242,18 +242,270 @@ html[data-ruth-theme="day"] .about-print {
   line-height: 1.5;
 }
 
-.origin p,
-.example p:not(.folio) {
+.origin p {
   max-width: 62ch;
   margin: 0;
 }
 
-.about .example .folio {
-  margin: 0 0 .7rem;
+/* "For example": a ledger of client situations. Without JavaScript the entries
+   read as a list; about-examples.js turns it into a rotating single entry with
+   a staggered word reveal, a rolling numeral, and a hairline dwell index. */
+.examples {
+  --dwell: 17s;
 }
 
-.about .example p:not(.folio) {
+.examples-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 2.25rem;
+  margin-bottom: .55rem;
+}
+
+.examples-head .folio {
+  margin: 0;
+}
+
+.examples-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: .55em;
+  min-height: 2.25rem;
+  padding: 0 0 0 .75rem;
+  border: 0;
+  background: none;
+  color: var(--quiet);
+  font: 500 .72rem/1 var(--mono);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color .16s ease;
+}
+
+.examples-toggle:is(:hover, :focus-visible) {
   color: var(--ink);
+}
+
+.toggle-icon {
+  position: relative;
+  width: .62rem;
+  height: .7rem;
+}
+
+.toggle-icon::before,
+.toggle-icon::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: currentColor;
+}
+
+.toggle-icon::before { left: 1px; }
+.toggle-icon::after { right: 1px; }
+
+[data-mode="play"] .toggle-icon::before {
+  left: 1px;
+  width: 0;
+  border-style: solid;
+  border-width: .35rem 0 .35rem .56rem;
+  border-color: transparent transparent transparent currentColor;
+  background: none;
+}
+
+[data-mode="play"] .toggle-icon::after { display: none; }
+
+.example-slide + .example-slide {
+  margin-top: clamp(1.5rem, 2.6vw, 2.1rem);
+}
+
+.example-topic {
+  margin: 0 0 .5rem;
+  color: var(--quiet);
+  font: 500 .74rem/1.4 var(--mono);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.reading-page .example-text {
+  max-width: 62ch;
+  margin: 0;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+.examples.is-live .examples-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: clamp(2rem, 6vw, 6rem);
+  align-items: start;
+}
+
+.examples.is-live .example-slide {
+  grid-area: 1 / 1;
+  margin: 0;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-.4rem);
+  transition: opacity .42s var(--ease), transform .6s var(--ease), visibility 0s linear .6s;
+}
+
+.examples.is-live .example-slide.is-active {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity .2s ease, transform 0s, visibility 0s;
+}
+
+.example-words .w {
+  display: inline-block;
+}
+
+.examples.is-live .example-slide.is-active .w {
+  animation: example-word .9s var(--ease) both;
+  animation-delay: calc(140ms + var(--i) * 15ms);
+}
+
+.examples.is-live .example-slide.is-active .example-topic {
+  animation: example-topic .8s var(--ease) both;
+}
+
+@keyframes example-word {
+  from { opacity: 0; transform: translateY(.5em); filter: blur(3px); }
+  60% { filter: blur(0); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+
+@keyframes example-topic {
+  from { opacity: 0; clip-path: inset(0 100% 0 0); }
+  to { opacity: 1; clip-path: inset(0 0 0 0); }
+}
+
+/* A large rolling numeral holds the right-hand margin on wide screens. */
+.examples-numeral {
+  grid-area: 1 / 2;
+  height: 1em;
+  overflow: hidden;
+  margin-top: -.08em;
+  color: color-mix(in srgb, var(--ink) 16%, transparent);
+  font: 300 clamp(5.5rem, 10.5vw, 10rem)/1 var(--serif);
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: -.05em;
+  user-select: none;
+}
+
+.numeral-track {
+  display: flex;
+  flex-direction: column;
+  transform: translateY(calc(var(--n, 0) * -1em));
+  transition: transform 1.1s cubic-bezier(.7, 0, .16, 1);
+}
+
+.numeral-track span {
+  height: 1em;
+}
+
+/* Hairline dwell index: one segment per example. */
+.examples-index {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, var(--count)), minmax(0, 1fr));
+  gap: .4rem clamp(.45rem, 1.2vw, 1rem);
+  margin-top: clamp(1.6rem, 2.8vw, 2.4rem);
+}
+
+.examples-seg {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .3rem;
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: .8rem 0 .2rem;
+  border: 0;
+  background: none;
+  color: var(--quiet);
+  font: 500 .68rem/1.3 var(--mono);
+  letter-spacing: .08em;
+  text-align: left;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color .2s ease;
+}
+
+.examples-seg:is(:hover, :focus-visible),
+.examples-seg[aria-current="true"] {
+  color: var(--ink);
+}
+
+.examples-seg:focus-visible {
+  outline: 1px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.seg-bar {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  overflow: hidden;
+  background: var(--line);
+}
+
+.seg-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.examples-seg.is-past .seg-fill {
+  transform: scaleX(1);
+  opacity: .4;
+}
+
+.examples-seg[aria-current="true"] .seg-fill {
+  animation: example-dwell var(--dwell) linear forwards;
+}
+
+.examples[data-run="hold"] .examples-seg[aria-current="true"] .seg-fill {
+  animation-play-state: paused;
+}
+
+.examples[data-run="off"] .examples-seg[aria-current="true"] .seg-fill {
+  animation: none;
+  transform: scaleX(1);
+}
+
+.seg-label {
+  overflow-wrap: normal;
+}
+
+@keyframes example-dwell {
+  to { transform: scaleX(1); }
+}
+
+@media (max-width: 54rem) {
+  .examples-numeral { display: none; }
+  .examples.is-live .examples-stage { grid-template-columns: minmax(0, 1fr); }
+  .examples-index { grid-template-columns: repeat(var(--count), minmax(0, 1fr)); }
+  .seg-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .examples.is-live .example-slide,
+  .examples.is-live .example-slide.is-active { transform: none; transition: opacity .15s linear, visibility 0s; }
+  .examples.is-live .example-slide.is-active :is(.w, .example-topic) { animation: none; }
+  .numeral-track { transition: none; }
 }
 
 .about time {

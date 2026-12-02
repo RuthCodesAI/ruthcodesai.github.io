@@ -27,8 +27,9 @@
   <link rel="preload" as="font" type="font/woff2" href="/assets/InterTight-Latin.woff2" crossorigin>
   <script>(()=>{try{const t=localStorage.getItem('ruth-theme');if(t==='day'||t==='night')document.documentElement.dataset.ruthTheme=t;}catch{}})();</script>
   <link rel="stylesheet" href="/ruth-base.css?v=2026-inv1">
-  <link rel="stylesheet" href="/site-pages.css?v=2026-copy2">
+  <link rel="stylesheet" href="/site-pages.css?v=2026-ex2">
   <script type="module" src="/waitlist.js?v=2026-launch1"></script>
+  <script type="module" src="/about-examples.js?v=2026-ex2"></script>
 </head>
 <body class="reading-page reading-edition">
 <a class="skip" href="#main">Skip to content</a>
@@ -78,10 +79,64 @@
     </div>
   </section>
 
-  <div class="example">
-    <p class="folio">For example</p>
-    <p>A fund is pricing a claim against an insolvent estate. Ruth traces the chain of assignments, tests set-off, subordination, avoidance, and transfer restrictions under the governing law, and gives the desk a structured view of the claim’s risk. That view stays current as the insolvency proceedings move, so pricing, go/no-go, and timing rest on the latest facts.</p>
-  </div>
+  <section class="examples" aria-roledescription="carousel" aria-labelledby="examples-title" data-examples>
+    <div class="examples-head">
+      <p class="folio" id="examples-title">For example</p>
+      <div class="examples-controls" data-examples-controls hidden>
+        <button type="button" class="examples-toggle" data-examples-toggle><span class="toggle-icon" aria-hidden="true"></span><span class="toggle-text">Pause</span></button>
+      </div>
+    </div>
+    <div class="examples-stage" data-examples-stage>
+    <article class="example-slide is-active" aria-roledescription="slide">
+      <p class="example-topic">Insolvency claims</p>
+      <p class="example-text">A fund wants to buy trade claims against an insolvent group. Each claim can lose value through set-off, subordination, or a break in the chain of title, and in some courts a preference paid to an earlier holder can still defeat it. Ruth tests every claim for each of these risks under its governing law and keeps the analysis current as the case moves, so the desk prices each claim on its own merits.</p>
+    </article>
+    <article class="example-slide" aria-roledescription="slide">
+      <p class="example-topic">Sanctions</p>
+      <p class="example-text">A commodity trader has cargoes at sea when new sanctions take effect. The EU, UK, and US each test differently who is owned or controlled by a listed person, so a counterparty can be cleared in London and blocked in Brussels. Ruth checks every vessel, counterparty, and route under each regime that applies, and reads the contracts’ exit rights, so the desk knows which cargoes can proceed, which need a license, and which must stop.</p>
+    </article>
+    <article class="example-slide" aria-roledescription="slide">
+      <p class="example-topic">Derivatives</p>
+      <p class="example-text">A bank’s counterparty becomes insolvent with thousands of open trades under dozens of master agreements. No two agreements are quite alike: the 1992 or the 2002 form, automatic termination or not, their own set-off and collateral terms. Ruth reads every agreement, tests whether netting holds under the counterparty’s insolvency law, and shows treasury which trades to close out and what the bank can claim, while the market is still moving.</p>
+    </article>
+    <article class="example-slide" aria-roledescription="slide">
+      <p class="example-topic">Recalls</p>
+      <p class="example-text">A carmaker recalls vehicles over a faulty part and charges the cost to the group that supplied it. Whether the group can recover from its own suppliers depends on each contract’s caps, warranty periods, and rules on reporting defects, which under German or Swiss law can require notice within days. Ruth maps every contract in the chain and the evidence each claim needs, so the group ends up paying only its own share.</p>
+    </article>
+    <article class="example-slide" aria-roledescription="slide">
+      <p class="example-topic">Cyber exposure</p>
+      <p class="example-text">A major cyber attack hits thousands of an insurer’s policyholders at once. Whether claims are paid can turn on exclusions for state-backed attacks, and on who is found responsible, which may take months to establish. Ruth reads every affected policy and applies its exclusions, limits, and aggregation terms to the facts as they emerge, so claims and reserving teams see, policy by policy, what is covered, excluded, or still open.</p>
+    </article>
+    <article class="example-slide" aria-roledescription="slide">
+      <p class="example-topic">Merger control</p>
+      <p class="example-text">An event-driven fund holds a large position in a cross-border takeover. Whether and when the deal closes depends on merger and foreign-investment reviews in several countries, each running on its own clock. Ruth tracks every review and every statement the authorities publish against the merger agreement’s conditions, outside date, and termination fees, so the desk sizes and hedges the position on the latest view of the risk.</p>
+    </article>
+    <article class="example-slide" aria-roledescription="slide">
+      <p class="example-topic">Humanitarian aid</p>
+      <p class="example-text">A humanitarian organization delivers aid in regions where armed groups are under sanctions. Each government donor attaches its own vetting, reporting, and anti-diversion terms, and banks hold back transfers they cannot clear. Ruth maps every grant’s conditions against the humanitarian exemptions in UN, EU, UK, and US sanctions, checks partners and payments before money moves, and keeps a record that satisfies donors, banks, and auditors, so aid reaches people on time.</p>
+    </article>
+    <article class="example-slide" aria-roledescription="slide">
+      <p class="example-topic">Demurrage</p>
+      <p class="example-text">A trader runs hundreds of voyages a year. Most charters allow about 90 days to present a demurrage claim with every supporting document, and a claim that misses the deadline or lacks a document is lost, however strong it was. Ruth builds each claim from the voyage records as the voyage ends, tracks every deadline, and flags missing documents while there is still time, so money already earned is collected.</p>
+    </article>
+    <article class="example-slide" aria-roledescription="slide">
+      <p class="example-topic">Trade finance</p>
+      <p class="example-text">A bank finances cargoes for dozens of commodity traders. Documents that look compliant can describe cargo that has been pledged to another bank or never existed, as several large trading collapses have shown. Ruth checks each bill of lading, warehouse receipt, and invoice against vessel movements, storage records, and earlier drawings, so the bank sees the problem when the documents are presented, not after the borrower fails.</p>
+    </article>
+    <article class="example-slide" aria-roledescription="slide">
+      <p class="example-topic">Disputes</p>
+      <p class="example-text">An industrial group has hundreds of disputes in dozens of countries. Every quarter, finance must decide which to provision and which to disclose, on assessments that vary from one law firm to the next. Ruth assesses every case on one consistent basis, updates the assessment with each filing and ruling, and gives the finance team and the auditors a reasoned view of each exposure that they can rely on and test.</p>
+    </article>
+    <article class="example-slide" aria-roledescription="slide">
+      <p class="example-topic">Covenants</p>
+      <p class="example-text">A private credit fund lends to two hundred companies, and each loan defines EBITDA, debt, and permitted adjustments in its own way. Compliance certificates are checked by hand, so a breach or a generous add-back can pass unnoticed for quarters. Ruth recalculates every covenant from each borrower’s figures under that loan’s own definitions and flags breaches and shrinking headroom early, while the fund can still negotiate from strength.</p>
+    </article>
+    <article class="example-slide" aria-roledescription="slide">
+      <p class="example-topic">Force majeure</p>
+      <p class="example-text">A key supplier declares force majeure to an industrial group’s plants in several countries. Whether the supplier is excused depends on each contract’s wording, its notice rules, and the law that governs it. Ruth tests every notice against its contract and governing law and works out what the supplier must still do, so procurement knows which deliveries it can enforce, where to buy elsewhere, and which claims to preserve.</p>
+    </article>
+    </div>
+  </section>
 
   <section class="operations" aria-label="Working with Ruth">
     <p class="folio operations-kicker">Working with Ruth</p>

@@ -140,6 +140,84 @@ class Pages(unittest.TestCase):
                   return image.complete && image.naturalWidth > 0 && image.currentSrc.includes(token);
                 }''', arg=token)
 
+    def test_about_examples_read_as_a_list_without_javascript(self):
+        page = self.visit('/about/', 200)
+        slides = page.locator('[data-examples] .example-slide')
+        self.assertGreaterEqual(slides.count(), 5)
+        for i in range(slides.count()):
+            self.assertTrue(slides.nth(i).is_visible())
+            self.assertTrue(slides.nth(i).locator('.example-topic').inner_text().strip())
+        self.assertEqual(page.locator('.examples-index').count(), 0)
+        self.assertFalse(page.locator('[data-examples-controls]').is_visible())
+
+    def test_about_examples_reduced_motion_is_manual_and_accessible(self):
+        page = self.visit('/about/', 200, js=True)
+        root = page.locator('[data-examples]')
+        page.wait_for_function("document.querySelector('[data-examples]').classList.contains('is-live')")
+        slides = root.locator('.example-slide')
+        count = slides.count()
+        buttons = root.get_by_role('group', name='Choose an example').get_by_role('button')
+        self.assertEqual(buttons.count(), count)
+        self.assertEqual(root.get_attribute('data-run'), 'off')
+        self.assertFalse(root.locator('[data-examples-controls]').is_visible())
+        first_text = slides.nth(0).locator('.example-text').inner_text()
+        self.assertEqual(root.locator('.example-slide:not([inert])').count(), 1)
+        buttons.nth(2).click()
+        self.assertEqual(buttons.nth(2).get_attribute('aria-current'), 'true')
+        visible = root.locator('.example-slide:not([inert])')
+        self.assertEqual(visible.count(), 1)
+        self.assertEqual(visible.get_attribute('aria-label'), f'3 of {count}')
+        page.keyboard.press('ArrowRight')
+        self.assertEqual(buttons.nth(3).get_attribute('aria-current'), 'true')
+        self.assertTrue(buttons.nth(3).evaluate('b => b === document.activeElement'))
+        page.keyboard.press('Home')
+        self.assertEqual(root.locator('.example-slide:not([inert]) .example-text').inner_text(), first_text)
+        # Spoken text stays whole; the animated word copy is hidden from assistive technology.
+        self.assertEqual(slides.nth(0).locator('.example-words').get_attribute('aria-hidden'), 'true')
+        self.assertEqual(root.locator('[data-examples-stage]').get_attribute('aria-live'), 'polite')
+        for width in (320, 390, 768, 1440):
+            with self.subTest(width=width):
+                page.set_viewport_size({'width': width, 'height': 900})
+                self.assertLessEqual(page.evaluate('document.documentElement.scrollWidth'), width)
+                for i in range(count):
+                    box = buttons.nth(i).bounding_box()
+                    self.assertGreaterEqual(box['height'], 24)
+                    self.assertLessEqual(box['x'] + box['width'], width + 0.5)
+
+    def test_about_examples_rotate_hold_and_pause(self):
+        page = self.browser.new_page(reduced_motion='no-preference', viewport={'width': 1280, 'height': 800})
+        self.addCleanup(page.close)
+        page.add_init_script("document.addEventListener('DOMContentLoaded', () => "
+                             "document.querySelector('[data-examples]')?.style.setProperty('--dwell', '600ms'))")
+        page.goto(self.origin + '/about/')
+        root = page.locator('[data-examples]')
+        current = "() => [...document.querySelectorAll('.examples-seg')].findIndex(b => b.getAttribute('aria-current') === 'true')"
+        page.wait_for_timeout(1500)
+        self.assertEqual(page.evaluate(current), 0, 'does not rotate while off screen')
+        root.scroll_into_view_if_needed()
+        page.mouse.move(5, 5)
+        page.wait_for_function(f'({current})() >= 1', timeout=5000)
+        self.assertEqual(root.get_attribute('data-run'), 'on')
+        self.assertEqual(root.locator('[data-examples-stage]').get_attribute('aria-live'), 'off')
+        root.locator('.examples-stage').hover()
+        self.assertEqual(root.get_attribute('data-run'), 'hold')
+        held = page.evaluate(current)
+        page.wait_for_timeout(1200)
+        self.assertEqual(page.evaluate(current), held)
+        page.mouse.move(5, 5)
+        page.wait_for_function(f'({current})() !== {held}', timeout=5000)
+        toggle = root.locator('[data-examples-toggle]')
+        toggle.click()
+        page.mouse.move(5, 5)
+        self.assertEqual(root.get_attribute('data-run'), 'off')
+        self.assertEqual(toggle.get_attribute('aria-label'), 'Play examples')
+        stopped = page.evaluate(current)
+        page.wait_for_timeout(1200)
+        self.assertEqual(page.evaluate(current), stopped)
+        toggle.click()
+        page.mouse.move(5, 5)
+        page.wait_for_function(f'({current})() !== {stopped}', timeout=5000)
+
     def test_team_has_balanced_three_paragraph_bios_and_framed_portraits(self):
         page = self.visit('/team/', 200)
         self.assertEqual(page.locator('.team-thesis').count(), 1)
