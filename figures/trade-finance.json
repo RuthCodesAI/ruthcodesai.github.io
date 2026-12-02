@@ -1,8 +1,12 @@
 {
   "title": "Three documents checked against the record",
-  "desc": "A trader presents three documents for a drawing of USD 31.5m. The bill of lading says Vessel 1 loaded 50,000 t at Port A on 14 March, but the vessel’s position track shows it 620 nautical miles from Port A that day; it arrived on 19 March. The warehouse receipt is for 50,000 t in Tank 4, which holds 80,000 t, yet receipts for 50,000 t in the same tank are already pledged to other banks, so this one claims 20,000 t more than the tank can hold. The invoice, INV-2207 for 50,000 t at USD 630, was already financed in a drawing on 2 February. All three findings are flagged when the documents are presented, and the drawing is held before the bank pays.",
+  "for": [
+    "banks",
+    "trading"
+  ],
+  "desc": "A trader presents three documents for a drawing of USD 31.5m. The bill of lading says Vessel 1 loaded 50,000 t at Port A on 14 March, but the vessel’s position track shows it 620 nautical miles from Port A that day; it arrived on 19 March. The warehouse receipt is for 50,000 t in Tank 4, which holds 80,000 t, yet the operator’s register shows receipts for 50,000 t in the same tank already outstanding and pledged, so this one claims 20,000 t more than the tank can hold. The invoice, INV-2207 for 50,000 t at USD 630, was already financed in a drawing on 2 February. All three findings are flagged when the documents are presented, and the drawing is held before the bank pays.",
   "sources": {
-    "note": "The rules the notes rely on, read at these official sources. The facility terms are assumed for the example.",
+    "note": "The rules the notes rely on, read at these official sources. The facility terms are assumed for the example, and the tank and pledge records are assumed to come from the tank operator or a collateral manager. Which law governs a bill of lading or a pledge depends on the contract and on where the goods lie.",
     "items": [
       {
         "text": "Carriage of Goods by Sea Act 1971, Schedule (Hague-Visby Rules), Art. III r. 3, 4 and 7 (United Kingdom)",
@@ -17,7 +21,22 @@
         "url": "https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_925"
       },
       {
-        "text": "Facility agreement: representations on presented documents and events of default (terms assumed for the example)"
+        "text": "Federal Act on Private International Law (IPRG), Art. 100, 101 and 106: the law applicable to goods and to goods documents",
+        "url": "https://www.fedlex.admin.ch/eli/cc/1988/1776_1776_1776/de"
+      },
+      {
+        "text": "Code of Obligations (OR), Art. 482: a licensed warehouse keeper’s goods documents",
+        "url": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_482"
+      },
+      {
+        "text": "ICC, UCP 600, Art. 14 and 16: examination of documents on their face, within five banking days, with a refusal notice listing every discrepancy"
+      },
+      {
+        "text": "Association of Banks in Singapore, Trade Finance Registry: a shared registry that matches financings across banks and validates bills of lading",
+        "url": "https://www.abs.org.sg/industry-guidelines/compliance-and-risk-management/trade-finance-registry"
+      },
+      {
+        "text": "Facility agreement: conditions to drawing and representations on presented documents (terms assumed for the example)"
       }
     ],
     "asof": "1 December 2026"

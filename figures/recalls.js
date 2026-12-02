@@ -236,11 +236,11 @@ export default function recalls(svg, W) {
   const capX = compact ? 182 : (mode === 'wide' ? 196 : 168) + 64;
   const notes = [
     { x: rB.xd(days) - 10, y: rB.y - (compact ? 24 : 22), title: 'Notice of defects',
-      text: 'In a commercial sale, German law requires the buyer to inspect delivered goods and report a defect without undue delay; Swiss law requires notice immediately once a hidden defect is discovered. Supply contracts usually fix the period in days. If notice comes late, the goods count as accepted and the claim against the supplier is lost.',
-      cite: '§ 377 HGB (Germany) · Art. 201 OR (Switzerland) · supply contract, notice clause' },
+      text: 'German law requires a buyer in a commercial sale to inspect goods and report a defect without undue delay, a hidden one once discovered; sending the notice in time is enough. Swiss law requires notice immediately on discovery, and the rule also governs damages claims. Late notice means the goods count as approved, unless the seller fraudulently concealed the defect. Supply contracts usually fix the period in days.',
+      cite: '§ 377(1) to (5) HGB (Germany) · Art. 201 and 203 OR (Switzerland) · BGE 133 III 335 · supply contract, notice clause' },
     { x: capX, y: compact ? rB.y - 84 : rB.y - 4, title: 'Liability cap',
-      text: 'Each supply contract caps the supplier’s liability. A share above the cap stays with the buyer, so each share is tested against its own contract’s cap: 26.0 against 30.0 for the sensor, 8.0 against 10.0 for the housing.',
-      cite: 'Supply contracts, limitation of liability clauses' },
+      text: 'Each supply contract caps the supplier’s liability, and a share above the cap stays with the buyer. Each share is tested against its own contract’s cap: 26.0 against 30.0 for the sensor, 8.0 against 10.0 for the housing. Under Swiss law a cap cannot exclude liability for intent or gross negligence.',
+      cite: 'Supply contracts, limitation of liability clauses · Art. 100(1) OR' },
     { x: lx + 26, y: (parts[2].d0 + parts[2].d1) / 2, title: 'The group’s own share',
       text: 'Root cause analysis traces 6.0 of the cost to the group’s own assembly. No supplier answers for that part, whatever the notice, so it is the floor of what the group bears.',
       cite: 'Root cause report and part traceability records' },
@@ -259,7 +259,7 @@ export default function recalls(svg, W) {
       { a: T.late, b: T.fix, label: 'A late notice keeps the cost',
         say: 'Found by hand, the defect is reported to Supplier B on day 12. Notice is late, the claim is lost, and the group carries 32.0.' },
       { a: T.fix, b: T.end, label: 'Each bears its own share',
-        say: 'Flagged when the defect is found, notice goes out on day 2. Each party bears its own share, and the group pays only the 6.0 for its own assembly.' },
+        say: 'Ruth flags the defect the day it is found and drafts notice to Supplier B for sign-off on day 2. Each party then bears only its own share: the group pays 6.0.' },
     ],
     result: {
       value: v => 6 + 26 * lateAt(v), decimals: 1, before: 'EUR ', after: 'm', at: T.fix + .6,

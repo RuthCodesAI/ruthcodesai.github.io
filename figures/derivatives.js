@@ -186,7 +186,7 @@ export default function derivatives(svg, W, opts = {}) {
   const pB = parts[1], pA = parts[0];
   const notes = [
     { x: pB.x0 + pB.titleW + 14, y: 36, title: 'Automatic early termination',
-      text: 'Under the ISDA Master Agreement the non-defaulting party ends all trades by notice, fixing an Early Termination Date. If the parties elect Automatic Early Termination, a filing ends them at once, as of the moment before it. Agreement B elected it, so its trades are valued as of day 0, before anyone acted.',
+      text: 'Under the ISDA Master Agreement the non-defaulting party ends all trades by notice, fixing an Early Termination Date. If the parties elect Automatic Early Termination, a filing ends them at once, as of the moment before it. Agreement B elected it, so its trades are valued as of day 0, while A and C are valued as of the day-3 notice.',
       cite: 'ISDA Master Agreement (1992 and 2002 forms), Section 6(a)' },
     compact
       ? { x: Math.min(W - 10, 12 + legendText.length * 7.04 + 14), y: base + 112, ...NETTING }
@@ -209,7 +209,7 @@ export default function derivatives(svg, W, opts = {}) {
       { a: 8.5, b: 10.5, label: 'Collateral applied',
         say: 'Collateral of 8.0 held under the credit support annex reduces the amount under C to 6.2.' },
       { a: 10.5, b: 12.5, label: 'What the bank can claim',
-        say: 'The bank claims 24.6 from the estate under A and C and owes 9.7 under B, and whether it may set one against the other decides what it recovers.' },
+        say: 'The bank claims 24.6 from the estate under A and C and owes 9.7 under B. Mapped before the filing, Ruth’s netting opinion shows at once whether A’s Section 6(f) lets it set one against the other under the estate’s insolvency law.' },
     ],
     result: {
       value: claimAt, decimals: 1, before: 'USD ', after: 'm', at: 10.8,
@@ -223,7 +223,7 @@ export default function derivatives(svg, W, opts = {}) {
       marks: [{ v: 0, label: 'No set-off' }, { v: 1, label: 'Set off' }],
       format: v => (v >= .5 ? 'Set off' : 'No set-off'),
       say: v => (v >= .5
-        ? 'Set off under Section 6(f) of agreement A, the 9.7 the bank owes under B cuts its claim to 14.9, so that 9.7 is recovered in full rather than as a dividend.'
+        ? 'Set off under Section 6(f) of agreement A, a 2002 form, the 9.7 the bank owes under B cuts its claim to 14.9, so that 9.7 is recovered in full rather than as a dividend, if the estate’s insolvency law recognises the set-off.'
         : 'Without set-off the bank pays the 9.7 it owes under B to the estate in full and proves for 24.6 alongside the other creditors.'),
     },
     notes,
@@ -233,13 +233,13 @@ export default function derivatives(svg, W, opts = {}) {
 
 const NETTING = {
   title: 'Netting holds in insolvency',
-  text: 'Insolvency law lets close-out netting run. In the United States the bankruptcy court cannot stay or limit a contractual right to end swap agreements on insolvency or to net their termination values. In Germany trades under one master agreement count as a single contract, and the parties may agree that it ends on a filing.',
-  cite: '11 U.S.C. § 560 (United States) · § 104(3) and (4) InsO (Germany)',
+  text: 'Insolvency law lets close-out netting run, for qualifying parties. In the United States the Bankruptcy Code does not stay a swap participant’s right to end swap agreements on insolvency or to net their termination values. In Germany trades under one master agreement count as a single contract, and the parties may agree that it ends on a filing.',
+  cite: '11 U.S.C. §§ 560, 561 (United States) · § 104(3) and (4) InsO (Germany)',
 };
 const SETOFF_NOTE = {
   title: 'Set-off across agreements',
-  text: 'Under the 2002 form the non-defaulting party may reduce an Early Termination Amount owed to it by setting off other amounts it owes the defaulting party, whether or not under the same agreement. Insolvency law must allow it too: US law preserves set-off of mutual pre-filing debts and protects netting across swap agreements.',
-  cite: '2002 ISDA Master Agreement, Section 6(f) · 11 U.S.C. §§ 553(a), 560',
+  text: 'Only the 2002 form lets the non-defaulting party reduce an Early Termination Amount owed to it by setting off other amounts it owes the defaulting party, under any agreement. Insolvency law must also allow it: US law preserves set-off of mutual pre-filing debts, and German law groups only trades under one agreement. The netting opinion decides.',
+  cite: '2002 ISDA Master Agreement, Section 6(f) · 11 U.S.C. § 553(a) · § 104(3) InsO',
 };
 
 export function audit() {

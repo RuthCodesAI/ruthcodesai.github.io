@@ -1,12 +1,15 @@
 {
   "title": "Forty disputes on one basis",
-  "desc": "Forty disputes worth €203.5m in total are plotted by the likelihood of an outflow and the amount at stake. At first each sits where its own law firm put it, as a wide range or a phrase such as “likely”, “good prospects”, or “cannot predict”. Assessed on one consistent basis, each case resolves to a single position and falls into one of three treatments: provide where an outflow is probable, meaning more likely than not; disclose a contingent liability where it is possible; neither where it is remote. Totals are €43.0m to provide, €120.2m to disclose, and €40.3m neither. A ruling on liability on 12 March moves an €18.0m case to probable, and a withdrawn claim moves €6.5m to remote, giving €61.0m, €95.7m, and €46.8m. Each case keeps its reasons, sources, and date of last change.",
+  "for": [
+    "industrial"
+  ],
+  "desc": "Forty disputes worth €203.5m in total are plotted by the likelihood of an outflow and the amount at stake. At first each sits where its own law firm put it, as a wide range or a phrase such as “likely”, “good prospects”, or “cannot predict”. Assessed on one consistent basis, each case resolves to a single position and falls into one of three treatments: provide where an outflow is probable, meaning more likely than not; disclose a contingent liability where it is possible; neither where it is remote. Totals are €43.0m to provide, €120.2m to disclose, and €40.3m neither. A ruling on liability on 12 March moves an €18.0m case to probable, and a withdrawn claim moves €6.5m to remote, giving €61.0m, €95.7m, and €46.8m. A ruling after the period end but before the accounts are authorised can move the provision into the period just closed. Each case keeps its reasons, sources, and date of last change.",
   "sources": {
-    "note": "A stylised portfolio. The cases, firms and amounts are invented. IAS 37 gives no number for remote; the 20% line is a convention assumed for the example, and assessments of likelihood are judgements that auditors review.",
+    "note": "A stylised portfolio. The cases, firms and amounts are invented. IAS 37 gives no number for remote; the 20% line is a convention assumed for the example, and assessments of likelihood are judgements that management owns and auditors review.",
     "items": [
       {
         "text": "IAS 37 Provisions, Contingent Liabilities and Contingent Assets, paras 14, 15, 16 and 23: recognise a provision when an outflow is probable, meaning more likely than not; in a lawsuit, decide on all available evidence, including expert opinion and events after the reporting period. As adopted in the EU by Commission Regulation (EU) 2023/1803.",
-        "url": "https://eur-lex.europa.eu/eli/reg/2023/1803/oj/eng"
+        "url": "https://www.ifrs.org/content/dam/ifrs/publications/html-standards/english/2026/issued/ias37.html"
       },
       {
         "text": "IAS 37, paras 27, 28 and 86: a contingent liability is not recognised but disclosed, unless the possibility of an outflow is remote.",
@@ -15,6 +18,14 @@
       {
         "text": "IAS 37, para 30: contingent liabilities are assessed continually; when an outflow becomes probable, a provision is recognised in the period in which the change in probability occurs.",
         "url": "https://eur-lex.europa.eu/eli/reg/2023/1803/oj/eng"
+      },
+      {
+        "text": "IAS 10 Events after the Reporting Period, paras 3 and 9(a): a court case settled after the period end that confirms an obligation existing at the period end is an adjusting event.",
+        "url": "https://www.ifrs.org/issued-standards/list-of-standards/ias-10-events-after-the-reporting-period/"
+      },
+      {
+        "text": "American Bar Association Statement of Policy on audit response letters: lawyers generally comment on the likelihood of an outcome only where it is probable or remote, so management needs its own documented basis for the middle ground.",
+        "url": "https://www.wilmerhale.com/en/insights/publications/20200701-the-aba-statement-on-audit-responses-a-framework-that-has-stood-the-test-of-time"
       }
     ],
     "asof": "1 December 2026"

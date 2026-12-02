@@ -154,14 +154,14 @@ export default function demurrage(svg, W, opts = {}) {
   const pumpNameW = textW('Pumping records');
   const notes = [
     { x: Math.min(xd(BAR) + 14, W - 11), y: 13, title: 'The 90-day time bar',
-      text: 'Tanker charters such as BPVOY4 and Shellvoy 5 release the charterers from a demurrage claim unless it is presented in writing, with its supporting documents, within 90 days of completion of discharge. A claim that misses the period is not delayed but lost.',
-      cite: 'BPVOY4 cl. 20.1, The Abqaiq [2011] EWCA Civ 1127 · Shellvoy 5 cl. 15(3), The Eagle Valencia [2010] EWCA Civ 713' },
+      text: 'Tanker charters such as BPVOY4 and Shellvoy release the charterers from a demurrage claim unless it is presented in writing, with its supporting documents, within 90 days of completion of discharge; some forms also require notice of the claim within 30 or 60 days. A claim that misses a period is not delayed but lost whole. Time runs in local time at the discharge port.',
+      cite: 'BPVOY4 cl. 20.1, The Abqaiq [2011] EWCA Civ 1127 · Shellvoy 5 cl. 15(3), The Eagle Valencia [2010] EWCA Civ 713 · Shellvoy 6 cl. 15(3), The Maria [2021] EWHC 2565 (Comm)' },
     { x: compact ? x0 + pumpNameW + 16 : pumpNameW + 18, y: compact ? pump.y - 15 : pump.y, title: 'Supporting documents',
-      text: 'The clause exists so the charterers can check the claim while the facts are fresh, so a claim whose supporting documents are not presented in time is shut out. The court looks at the substance of what was presented and warns against too mechanistic an approach: in The Abqaiq a mislabelled claim survived because no essential document was missing.',
-      cite: 'The Abqaiq [2011] EWCA Civ 1127 [54], citing The Oltenia, and [63]\u2013[64] · The Eagle Valencia [2010] EWCA Civ 713 [29]' },
-    { x: (xd(BAR) + x1) / 2 + 2, y: nor.y, title: 'Notice of readiness',
-      text: 'The notice of readiness is an essential document of every demurrage claim. In The Eagle Valencia the notice relied on was invalid, so the claim was not fully documented, and the owners’ alternative claim was extinguished by the time bar.',
-      cite: 'The Eagle Valencia [2010] EWCA Civ 713 [30]–[31]' },
+      text: '“All supporting documents” reaches beyond the essentials. Documents a charter lists, such as pumping logs, must be supplied even if irrelevant to the claim, and missing bills of lading barred a whole claim. They need arrive only within the period, not with the claim. The notice of readiness is essential: in The Eagle Valencia an invalid one left the claim extinguished. Courts avoid a mechanistic approach, as in The Abqaiq.',
+      cite: 'The Adventure [2015] EWHC 318 (Comm) [46] · Tricon Energy v MTM Trading [2020] EWHC 700 (Comm) [6], [8], [32]–[35] · The Amalie Essberger [2019] EWHC 3402 (Comm) [34]–[36], [49]–[50] · The Eagle Valencia [2010] EWCA Civ 713 [29]–[31] · The Abqaiq [2011] EWCA Civ 1127 [54], [63]–[64]' },
+    { x: (xd(BAR) + x1) / 2 + 2, y: nor.y, title: 'Both sides of the chain',
+      text: 'A trader is often charterer under one contract and owner or seller under the next. Each contract in the chain can carry its own bar, its own period and its own list of documents, so a claim can be in time on one contract and barred on the next. Reading each contract’s terms is part of the calendar.',
+      cite: 'the charter, sub-charter and sale contract (assumed for the example)' },
   ];
 
   return {
@@ -169,15 +169,15 @@ export default function demurrage(svg, W, opts = {}) {
     duration: 14,
     steps: [
       { a: 0, b: 1.8, label: 'Discharge starts the clock',
-        say: 'Discharge completes and the charter’s clock starts: the demurrage claim, with all its supporting documents, must be presented within 90 days.' },
+        say: 'Discharge completes and the charter’s clock starts: the demurrage claim, with all its supporting documents, must be presented within 90 days, counted in local time at the discharge port.' },
       { a: 1.8, b: 6, label: 'Documents arrive',
-        say: 'The notice of readiness, the statement of facts and the port log come in during the first days, and each is checked against the claim as it arrives.' },
+        say: 'The notice of readiness, the statement of facts and the port log come in during the first days, and each is checked against the claim and against the charter’s own list of required documents.' },
       { a: 6, b: 8.6, label: 'A missing record is chased',
         say: 'On day 30 the check finds the pumping records missing; they are chased the same day and arrive on day 41.' },
       { a: 8.6, b: 10.6, label: 'Claim presented complete',
-        say: 'The laytime calculation and the invoice follow, and the USD 312,000 claim is presented complete on day 48, with 42 days to spare.' },
+        say: 'The laytime calculation and the invoice follow, and the USD 312,000 claim is presented complete on day 48, with 42 days to spare. Ruth keeps any notice deadline and back-to-back deadlines in the same calendar.' },
       { a: 10.6, b: 14, label: 'Unchecked, the claim is lost',
-        say: 'Assembled only at the end, the same gap surfaces on day 80, the records arrive on day 91, and the claim presented on day 98 is time-barred.' },
+        say: 'Assembled only at the end, the same gap surfaces on day 80, the records arrive on day 91, and the claim presented on day 98 is time-barred: the whole USD 312,000 is lost.' },
     ],
     result: {
       value: v => CLAIM * (1 - barredAt(v)), decimals: 0, before: 'USD ', after: '', at: 9.8,

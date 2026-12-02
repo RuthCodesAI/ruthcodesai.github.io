@@ -1,15 +1,19 @@
 {
   "title": "Close-out netting under three master agreements",
-  "desc": "Thirty-six open trades under three master agreements. When the counterparty files for insolvency, the 1992 agreement with automatic early termination ends at once, and the bank terminates the other two by notice. Each trade is valued as of its agreement’s termination date, the trades under each agreement net to a single amount, and collateral held under a credit support annex reduces the third. The bank has a claim of 24.6 million against the estate under A and C and owes 9.7 million to the estate under B. Whether those amounts can be set off against each other turns on the contracts and the insolvency law.",
+  "for": [
+    "banks",
+    "funds"
+  ],
+  "desc": "Thirty-six open trades under three master agreements: A and C on the 2002 form, B on the 1992 form. When the counterparty files for insolvency, agreement B, which elected automatic early termination, ends at once, and the bank terminates the other two by notice. Each trade is valued as of its agreement’s termination date, the trades under each agreement net to a single amount, and collateral held under a credit support annex reduces the third. The bank has a claim of 24.6 million against the estate under A and C and owes 9.7 million to the estate under B. Whether those amounts can be set off against each other turns on the set-off clause in A, the contracts and the insolvency law.",
   "sources": {
-    "note": "A stylised case. Amounts in USD m. The trades, the elections in each Schedule, the collateral and the day-3 notices are assumed for the example. ISDA publishes its forms to members; the clauses quoted here were read in copies filed as exhibits with the US Securities and Exchange Commission.",
+    "note": "A stylised case. Amounts in USD m. The trades, the elections in each Schedule, the collateral, the day-3 notices and the form of each agreement (A and C 2002, B 1992) are assumed for the example. ISDA publishes its forms to members; the clauses quoted here were read in copies filed as exhibits with the US Securities and Exchange Commission.",
     "items": [
       {
         "text": "ISDA Master Agreement, 1992 form, Section 6(a). If Automatic Early Termination is specified in the Schedule, an Early Termination Date occurs immediately on the listed insolvency events, and for a petition as of the time immediately preceding it.",
         "url": "https://www.sec.gov/Archives/edgar/data/1071246/000128269510000034/exhibit_10-1.htm"
       },
       {
-        "text": "ISDA Master Agreement, 2002 form, Sections 6(a) and 6(f). Termination by notice of not more than 20 days, or automatically if elected; the non-defaulting party may reduce an Early Termination Amount by setting off Other Amounts payable to the other party, whether or not arising under the agreement.",
+        "text": "ISDA Master Agreement, 2002 form, Sections 6(a) and 6(f). Termination by notice of not more than 20 days, or automatically if elected; the non-defaulting party may reduce an Early Termination Amount by setting off Other Amounts payable to the other party, whether or not arising under the agreement. The 1992 form has no Section 6(f).",
         "url": "https://www.sec.gov/Archives/edgar/data/927003/000155837020003790/ex-10d2.htm"
       },
       {
@@ -17,7 +21,11 @@
         "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title11/html/USCODE-2023-title11-chap5-subchapIII-sec560.htm"
       },
       {
-        "text": "United States: 11 U.S.C. § 553(a). The Code does not affect a creditor's right to offset a mutual debt owed to the debtor against its claim, where both arose before the case, subject to listed exceptions.",
+        "text": "United States: 11 U.S.C. § 561. A master netting agreement participant’s contractual right to terminate, liquidate and offset or net across the agreement’s covered contracts is protected in the same way.",
+        "url": "https://www.law.cornell.edu/uscode/text/11/561"
+      },
+      {
+        "text": "United States: 11 U.S.C. § 553(a). The Code does not affect a creditor’s right to offset a mutual debt owed to the debtor against its claim, where both arose before the case, subject to listed exceptions.",
         "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title11/html/USCODE-2023-title11-chap5-subchapIII-sec553.htm"
       },
       {

@@ -221,14 +221,14 @@ export default function cyberExposure(svg, W, opts = {}) {
   // Notes sit beside each bin's count, clear of its name and its policies.
   const at = i => ({ x: i * binW + (compact ? 36 : 44), y: headY + 15 });
   const notes = [
-    { ...at(0), title: 'One event, one limit',
-      text: 'How much of a covered loss is paid turns on the policy wording: its limit of liability and its event or aggregation clause. Once the same malware is found in every case the attack counts as one event, so each covered loss is capped by a single limit and USD 10.6m of the USD 52.4m claimed lies above limits.',
-      cite: 'Policy wordings: limit of liability and event or aggregation clauses (assumed for the example)' },
+    { ...at(0), title: 'Event clauses work policy by policy',
+      text: 'How much of a covered loss is paid turns on each policy’s limit of liability and its event or aggregation clause. Finding the same malware in every case makes the related losses under one policy a single event with one limit, so USD 10.6m of USD 52.4m claimed lies above limits. It does not pool policyholders’ limits. Effects across the book come from widespread-event endorsements and reinsurance terms, not assumed here.',
+      cite: 'Policy wordings: limit of liability and event or aggregation clauses (assumed for the example); Insurance Business, report on cyber aggregation clauses and a supplier breach (24 October 2026)' },
     { ...at(1), title: 'State-backed attack exclusions',
-      text: 'From 31 March 2023 Lloyd’s requires standalone cyber-attack policies in risk codes CY and CZ, unless it agrees otherwise, to exclude losses from state-backed cyber-attacks that significantly impair a state’s ability to function or its security capabilities, and to set out a robust basis for attributing an attack to a state. This is a market requirement for Lloyd’s managing agents, not a statute.',
-      cite: 'Lloyd’s Market Bulletin Y5381, State backed cyber-attack exclusions (17 August 2022), requirements 1 to 4' },
+      text: 'Standalone cyber policies in Lloyd’s risk codes CY and CZ must, from 31 March 2023 unless Lloyd’s agrees otherwise, exclude losses from state-backed cyber-attacks that significantly impair a state’s ability to function or its security capabilities, and set out a robust basis for attributing an attack to a state. A bulletin of 14 May 2024 withdrew two clause types. This is a Lloyd’s market requirement, not a statute.',
+      cite: 'Lloyd’s Market Bulletin Y5381 (17 August 2022), requirements 2 and 4; Y5433 (14 May 2024)' },
     { ...at(2), title: 'Who must attribute the attack',
-      text: 'Model wordings differ. LMA5567 makes attribution by the government of the state where the affected system is located the primary but not exclusive factor; until it comes the insurer may rely on an objectively reasonable inference, but no loss is paid meanwhile. LMA5567A has the parties weigh any objectively reasonable evidence. In both, the insurer must prove that the exclusion applies. These are model clauses: each policy’s own wording decides.',
+      text: 'Model wordings differ. LMA5567 makes attribution by the government where the affected system is located the primary but not exclusive factor. Until it comes, the insurer may rely on an objectively reasonable inference and pay nothing; if that government is unreasonably slow, silent or unable, the insurer may prove attribution by other evidence. LMA5567A has the parties weigh objectively reasonable evidence; the burden of proof is unchanged.',
       cite: 'LMA5567 War, Cyber War and Cyber Operation Exclusion No. 4 (25 November 2021), paras 3 to 6; LMA5567A (18 January 2023), para 2' },
   ];
 
@@ -240,12 +240,12 @@ export default function cyberExposure(svg, W, opts = {}) {
         say: 'On day 0 ransomware spreads through a shared software supplier and hits 84 of the insurer’s 120 cyber policyholders.' },
       { a: 3, b: 6.5, label: 'Each policy read',
         say: 'Each wording is read: 44 policies cover the loss, 10 do not, and 30 exclude state-backed attacks, so those stay open until the attack is attributed.' },
-      { a: 6.5, b: 9, label: 'One event, one limit',
-        say: 'On day 20 the same malware is found in every case: the attack is one event, so each covered loss is capped by one limit and USD 41.8m of USD 52.4m claimed is payable.' },
+      { a: 6.5, b: 9, label: 'Each policy’s event clause',
+        say: 'On day 20 the same malware is found in every case. Under each policy’s own event clause, the related losses count as one event with one limit, so USD 41.8m of USD 52.4m claimed is payable.' },
       { a: 9, b: 12, label: 'A state is named',
-        say: 'On day 140 a government attributes the attack to a state, and 24 of the 30 exclusions accept that attribution, so those policies are excluded.' },
+        say: 'On day 140 a government attributes the attack to a state. Ruth matches that statement to each of the 30 wordings by where the affected systems sit: 24 accept it, so those policies are excluded.' },
       { a: 12, b: 14, label: 'Covered, excluded, open',
-        say: 'Six policies with USD 5.3m at stake stay open, because their wording looks first to attribution by the government where the affected systems are located, and none has been made.' },
+        say: 'Six policies, USD 5.3m, stay open: their wording looks first to the government where the systems sit, and none has attributed. Ruth watches those governments and flags where the wording allows other evidence after unreasonable delay.' },
     ],
     result: {
       value: v => openUsd(v), decimals: 1, before: 'USD ', after: 'm', at: 11.8,

@@ -1,27 +1,46 @@
 {
   "title": "A transfer that reaches the field",
-  "desc": "A humanitarian organization sends EUR 250,000 from two government donors, through its bank and a correspondent bank, to a local partner in a region where armed groups are under sanctions. Before the money moves, it checks each donor’s terms: Donor A requires vetting of partner and staff, monthly reporting and notice of diversion within 24 hours; Donor B requires vetting of the partner only, quarterly reporting and notice within 72 hours. It then documents a basis under each regime that applies: the UN and EU humanitarian exemptions, the UK humanitarian exception and a US general licence. With that basis on file the bank clears the transfer, and it reaches the partner on day 3. Without it, the same transfer is held for 41 days. The record stays for donors, banks and auditors. Illustrative amounts and days.",
+  "for": [
+    "banks"
+  ],
+  "desc": "A humanitarian organization sends EUR 250,000 from two government donors, through its bank and a correspondent bank, to a local partner in a region where armed groups are under sanctions. Before the money moves, it checks each donor’s terms: Donor A requires vetting of partner and staff, monthly reporting and notice of diversion within 24 hours; Donor B requires vetting of the partner only, quarterly reporting and notice within 72 hours. It then documents a basis under each regime that applies: the UN and EU humanitarian exemptions, the UK humanitarian exception or general licence, and a US general licence. With that basis on file the bank clears the transfer, and it reaches the partner on day 3. Without it, the same transfer is held for 41 days. The record stays for donors, banks and auditors. Illustrative amounts and days.",
   "sources": {
-    "note": "A stylised case. The organization, donors, partner, amounts and days are invented, and the donor terms are assumed grant conditions. Which exemption or licence applies turns on the regime, the listing and who makes the payment; the rules below are summarized, not quoted in full.",
+    "note": "A stylised case. The organization, donors, partner, amounts and days are invented, and the donor terms are assumed grant conditions; real templates vary. Which exemption or licence applies turns on the regime, the listing and who makes the payment; the rules below are summarized, not quoted in full. The 41 days is illustrative: no published average exists.",
     "items": [
       {
-        "text": "UN Security Council resolution 2664 (2022), para 1: payments and goods necessary for the timely delivery of humanitarian assistance or other activities that support basic human needs, by the UN, international and humanitarian organizations, NGOs in UN response plans and their implementing partners, are permitted and do not violate UN asset freezes.",
+        "text": "UN Security Council resolution 2664 (2022), paras 1 and 3: payments and goods necessary for the timely delivery of humanitarian assistance or other activities that support basic human needs, by the UN, international and humanitarian organizations, NGOs in UN response plans and their implementing partners, are permitted and do not violate UN asset freezes; providers are asked to use reasonable efforts to minimise benefit to listed persons.",
         "url": "https://documents.un.org/api/symbol/access?s=S/RES/2664(2022)&l=en&t=pdf"
+      },
+      {
+        "text": "UN Security Council resolution 2761 (2024): the carve-out was made indefinite for the ISIL (Da’esh) and Al-Qaida sanctions regime.",
+        "url": "https://digitallibrary.un.org/record/4068993/files/S_RES_2761_%282024%29-EN.pdf"
       },
       {
         "text": "EU: Council Regulation (EU) 2023/331 of 14 February 2023 inserts the humanitarian exemption into EU regulations implementing UN asset freezes.",
         "url": "https://eur-lex.europa.eu/eli/reg/2023/331/oj/eng"
       },
       {
-        "text": "EU: Council Regulation (EU) 2023/2694 of 27 November 2023 inserts humanitarian exceptions into certain autonomous EU regimes.",
+        "text": "EU: Council Regulation (EU) 2023/720 of 31 March 2023 does the same for further regulations implementing UN asset freezes.",
+        "url": "https://eur-lex.europa.eu/eli/reg/2023/720/oj/eng"
+      },
+      {
+        "text": "EU: Council Regulation (EU) 2023/2694 of 27 November 2023 inserts humanitarian exceptions, with an authorisation route, into certain autonomous EU regimes; it does not cover the Russia regime, which has its own derogation.",
         "url": "https://eur-lex.europa.eu/eli/reg/2023/2694/oj/eng"
       },
       {
-        "text": "UK: The Sanctions (Humanitarian Exception) (Amendment) Regulations 2023, SI 2023/121, in force 9 February 2023: an asset-freeze exception for activity necessary for humanitarian assistance or basic human needs, carried out by the same categories of actor, in UK regimes that implement UN sanctions.",
+        "text": "European Commission, guidance note on humanitarian aid and EU sanctions, C(2022) 4486 (30 June 2022): persons in need need not be vetted; sets out how partners and banks can document the basis.",
+        "url": "https://commission.europa.eu/system/files/2022-06/220630-humanitarian-aid-guidance-note_en.pdf"
+      },
+      {
+        "text": "UK: The Sanctions (Humanitarian Exception) (Amendment) Regulations 2023, SI 2023/121, in force 9 February 2023: an asset-freeze exception for activity necessary for humanitarian assistance or basic human needs, carried out by the same categories of actor, in UK regimes that implement UN sanctions. Autonomous UK regimes rely instead on OFSI general licences.",
         "url": "https://www.legislation.gov.uk/uksi/2023/121/made"
       },
       {
-        "text": "US: OFAC, Addition of General Licenses to OFAC Sanctions Regulations, 87 Fed. Reg. 78484 (21 December 2022): general licences across many programs for transactions incident to non-commercial NGO activities that directly benefit the civilian population, for example 31 CFR 536.514.",
+        "text": "UK: FCDO, Accountable Grant Arrangement template (version 3.5): a donor’s own screening, reporting and notice terms can be stricter than any sanctions exemption.",
+        "url": "https://assets.publishing.service.gov.uk/media/6a182e4c59fb7a60f827f452/Accountable_Grant_Arrangement_Template_V3.5.odt"
+      },
+      {
+        "text": "US: OFAC, Addition of General Licenses to OFAC Sanctions Regulations, 87 Fed. Reg. 78484 (21 December 2022): general licences across many programs for transactions incident to non-commercial NGO activities that directly benefit the civilian population, for example 31 CFR 536.514; the licences do not cover transfers to known blocked beneficiaries.",
         "url": "https://www.federalregister.gov/documents/2022/12/21/2022-27639/addition-of-general-licenses-to-ofac-sanctions-regulations-for-certain-transactions-of"
       }
     ],

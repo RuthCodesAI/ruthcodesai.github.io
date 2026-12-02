@@ -1,19 +1,22 @@
 {
   "title": "Eight claims, four ways to lose value",
-  "desc": "A ledger of eight trade claims against an insolvent group, EUR 24.0m at face value. Each claim is tested in turn for set-off, rank, chain of title and preference exposure. The freight claim loses 0.9 because the seller also owes the debtor that amount. The affiliate supplier is also a shareholder, and its 3.6, long deferred, is treated like a shareholder loan and ranks last. The energy claim is at risk because one assignment in its chain of title is missing, and the chemicals claim is exposed for 1.1 that an earlier holder was paid before the filing. Then the case moves: the missing assignment is found, restoring the energy claim. The administrator sues the earlier holder and, as some courts allow, the chemicals claim is disallowed until the 1.1 is repaid. Of 24.0 at face, 16.5 survives the tests, and each claim is priced on its own merits.",
+  "for": [
+    "funds"
+  ],
+  "desc": "A ledger of eight trade claims against an insolvent group, EUR 24.0m at face value. Each claim is tested in turn for set-off, rank, chain of title and preference exposure. The freight claim loses 0.9 because the seller also owes the debtor that amount. The affiliate supplier is also a shareholder, and its 3.6, deferred for months, is treated like a shareholder loan and ranks last. The energy claim is at risk because one assignment in its chain of title is missing, and the chemicals claim is exposed because an earlier holder was paid 1.1 before the filing. Then the case moves: the missing assignment is found, restoring the energy claim. The administrator sues the earlier holder and, as some courts allow, the whole chemicals claim becomes exposed to disallowance until the 1.1 is repaid. Of 24.0 at face, 16.5 survives the tests, and each claim is priced on its own merits.",
   "sources": {
-    "note": "A stylised case. Amounts in EUR m. The claims, the seller's 0.9 counterclaim, the affiliate's shareholding and the 1.1 payment are assumed for the example; the group's entities are taken to sit in German, Swiss and US proceedings, each claim under the law of its own proceeding.",
+    "note": "A stylised case. Amounts in EUR m. The claims, the seller’s 0.9 counterclaim, the affiliate’s shareholding and the 1.1 payment are assumed for the example; the group’s entities are taken to sit in German, Swiss and US proceedings, each claim under the law of its own proceeding.",
     "items": [
       {
         "text": "Germany: § 406 BGB. The debtor may set off a claim against the old creditor against the new one, unless it acquired the claim knowing of the assignment, or it fell due after that knowledge and later than the assigned claim.",
         "url": "https://www.gesetze-im-internet.de/bgb/__406.html"
       },
       {
-        "text": "Switzerland: Art. 169 OR. The debtor may raise against the assignee the defences it had against the assignor when it learned of the assignment, including set-off of a counterclaim that falls due no later than the assigned claim.",
+        "text": "Switzerland: Art. 169 OR. The debtor may raise against the assignee the defences it had against the assignor when it learned of the assignment; a counterclaim that falls due later can be set off only if it is not due later than the assigned claim.",
         "url": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_169"
       },
       {
-        "text": "Germany: § 39(1) no. 5 InsO. Claims to repay a shareholder loan, or from acts economically equivalent to one, rank after other insolvency claims; § 39(5) exempts a non-managing shareholder holding 10% or less.",
+        "text": "Germany: § 39(1) no. 5 InsO. Claims to repay a shareholder loan, or from acts economically equivalent to one, rank behind the claims listed in nos. 1 to 4; § 39(5) exempts a non-managing shareholder holding 10% or less.",
         "url": "https://www.gesetze-im-internet.de/inso/__39.html"
       },
       {
@@ -21,8 +24,12 @@
         "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title11/html/USCODE-2023-title11-chap5-subchapI-sec502.htm"
       },
       {
-        "text": "In re KB Toys Inc., 736 F.3d 247 (3d Cir. 2013). A trade claim disallowable under § 502(d) in the original claimant's hands stays disallowable in a purchaser's hands. The opinion notes that the district court in the Enron case took a different view, turning on whether the claim was sold or assigned; the point is contested between courts.",
+        "text": "In re KB Toys Inc., 736 F.3d 247 (3d Cir. 2013). A trade claim disallowable under § 502(d) in the original claimant’s hands stays disallowable in a purchaser’s hands. The opinion notes that the district court in the Enron case took a different view, turning on whether the claim was sold or assigned; the point is contested between courts.",
         "url": "https://www2.ca3.uscourts.gov/opinarch/131197p.pdf"
+      },
+      {
+        "text": "Switzerland: Art. 291 SchKG. A person who repays what it received under an avoidable act has its claim revive.",
+        "url": "https://www.fedlex.admin.ch/eli/cc/11/529_488_529/de#art_291"
       }
     ],
     "asof": "1 December 2026"

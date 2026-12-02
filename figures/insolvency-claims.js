@@ -148,7 +148,7 @@ export default function insolvencyClaims(svg, W, opts = {}) {
 
   const tick = compact
     ? ['Eight claims · face 24.0', 'Set-off tested', 'Ranking tested', 'Chain of title traced', 'Preference tested', 'Assignment found', 'Preference action filed', '']
-    : ['Eight trade claims · face value 24.0', 'Set-off: does the seller owe the debtor?', 'Rank: is any claim subordinated?', 'Title: is every assignment in place?', 'Preference: was an earlier holder paid?', 'The case moves · missing assignment found', 'Administrator sues the earlier holder', ''];
+    : ['Eight trade claims · face value 24.0', 'Set-off: whether the seller owes the debtor', 'Rank: whether a claim is subordinated', 'Title: whether every assignment is in place', 'Preference: whether an earlier holder was paid', 'The case moves · missing assignment found', 'Administrator sues the earlier holder', ''];
 
   const rowCentre = f => {
     const a = Math.floor(f), b = Math.min(claims.length - 1, a + 1);
@@ -221,14 +221,14 @@ export default function insolvencyClaims(svg, W, opts = {}) {
   };
   const notes = [
     { ...markAt(1), title: 'Set-off survives the sale',
-      text: 'A buyer takes a claim subject to the debtor’s defences against the seller. A debtor that holds a counterclaim against the seller, here 0.9 for freight, can set it off against the buyer, unless it acquired the counterclaim knowing of the assignment or that counterclaim fell due after both the assigned claim and that knowledge.',
+      text: 'A buyer takes a claim subject to the debtor’s defences against the seller. A debtor holding a counterclaim against the seller, here 0.9 for freight, can set it off against the buyer. German law denies this if the debtor bought the counterclaim after learning of the assignment, or if it fell due after that and after the assigned claim. Swiss law also looks to when the debtor learned of the assignment.',
       cite: '§ 406 BGB (Germany) · Art. 169 OR (Switzerland)' },
     { ...markAt(3), title: 'Shareholder credit ranks last',
-      text: 'In German insolvency, claims to repay a shareholder loan, and claims from acts economically equivalent to such a loan, rank after all other insolvency claims. A shareholder that leaves its supply invoices unpaid for long can fall within that rule. A non-managing shareholder holding 10% or less is exempt.',
+      text: 'In German insolvency, claims to repay a shareholder loan, and claims from acts economically equivalent to such a loan, rank behind the other insolvency claims. A shareholder that leaves its supply invoices unpaid for long can fall within that rule. A non-managing shareholder holding 10% or less is exempt.',
       cite: '§ 39(1) no. 5 and (5) InsO (Germany)' },
     { ...markAt(5), title: 'The whole claim waits',
-      text: 'US bankruptcy law disallows any claim of an entity that received an avoidable transfer, such as a preference, until the transfer is repaid. The Third Circuit holds that this follows a trade claim into a buyer’s hands; a district court in the Enron case held it depends on whether the claim was sold or assigned. The forum decides.',
-      cite: '11 U.S.C. § 502(d) · In re KB Toys Inc., 736 F.3d 247 (3d Cir. 2013)' },
+      text: 'US bankruptcy law disallows the claim of anyone who received an avoidable transfer, such as a preference, until it is repaid, and the whole claim waits, not just the amount paid. The Third Circuit holds this follows a trade claim to a buyer; a district court in the Enron case held it depends on sale or assignment. In Switzerland, repayment revives the claim.',
+      cite: '11 U.S.C. § 502(d) · In re KB Toys Inc., 736 F.3d 247 (3d Cir. 2013) · Art. 291 SchKG (Switzerland)' },
   ];
 
   return {
@@ -238,13 +238,13 @@ export default function insolvencyClaims(svg, W, opts = {}) {
       { a: 0, b: 2, label: 'Eight claims at face value',
         say: 'Eight trade claims against an insolvent group come up for sale at EUR 24.0m face value.' },
       { a: 2, b: 5.5, label: 'Set-off and rank tested',
-        say: 'The freight seller owes the debtor 0.9, which the debtor can set off, and the affiliate supplier is also a shareholder, so its long-deferred 3.6 ranks last.' },
+        say: 'The freight seller owes the debtor 0.9, which the debtor can set off, and the affiliate supplier is also a shareholder, so its 3.6, deferred for months, ranks last.' },
       { a: 5.5, b: 9, label: 'Title and preference tested',
-        say: 'One assignment in the energy claim’s chain of title is missing, and an earlier holder of the chemicals claim was paid 1.1 shortly before the filing.' },
+        say: 'One assignment in the energy claim’s chain of title is missing. The debtor’s filed list of recent payments shows 1.1 paid to an earlier holder of the chemicals claim shortly before the filing.' },
       { a: 9, b: 11.6, label: 'The case moves',
-        say: 'The missing assignment turns up, and once the administrator sues the earlier holder, the whole chemicals claim is disallowed until the 1.1 is repaid.' },
+        say: 'The missing assignment turns up. Ruth sees the administrator’s suit against the earlier holder on the docket, so the whole chemicals claim is exposed to disallowance until the 1.1 is repaid.' },
       { a: 11.6, b: 14, label: 'Priced claim by claim',
-        say: 'Of 24.0 at face, 16.5 survives the tests, and each claim is priced on what it can actually recover.' },
+        say: 'Of 24.0 at face, 16.5 survives the tests. The chemicals claim is priced as frozen at 3.0 until the 1.1 is repaid, not as a 1.1 haircut, since the seller’s indemnity may not be collectable.' },
     ],
     result: {
       value: lostAt, decimals: 1, before: 'EUR ', after: 'm', at: LATER + .4,
@@ -258,8 +258,8 @@ export default function insolvencyClaims(svg, W, opts = {}) {
       marks: [{ v: 0, label: 'Not paid' }, { v: PAID, label: 'As found' }, { v: 3, label: 'Whole claim' }],
       format: v => (v < .05 ? 'Nothing' : `EUR ${fmt(v)}m`),
       say: v => (v < .05
-        ? 'If no earlier holder was paid before the filing, nothing is recoverable and the chemicals claim keeps its full 3.0; 4.5 of 24.0 is lost or at risk.'
-        : `A payment of ${fmt(v)} is enough: until it is repaid the whole 3.0 chemicals claim is disallowed, not just ${fmt(v)}, and 7.5 of 24.0 is lost or at risk.`),
+        ? 'If no earlier holder was paid before the filing, there is nothing to repay and the chemicals claim keeps its full 3.0; 4.5 of 24.0 is lost or at risk.'
+        : `If an earlier holder was paid ${fmt(v)} before the filing, then where the Third Circuit’s rule applies the whole 3.0 chemicals claim is exposed until that payment is repaid, and 7.5 of 24.0 is lost or at risk.`),
     },
     notes,
     render,

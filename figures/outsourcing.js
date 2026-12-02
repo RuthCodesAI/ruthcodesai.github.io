@@ -232,14 +232,14 @@ export default function outsourcing(svg, W) {
   const noteBX = x0B + (side ? 10 : 5) * CH + 13;
   const notes = [
     { x: noteAX, y: head2 - 2, title: 'Terms every contract needs',
-      text: 'Article 30(2) requires every contract for ICT services to set out at least: a full description of the services and whether subcontracting is allowed, where services run and data is stored, data protection, access to and return of data on insolvency or exit, service levels, assistance in an incident, cooperation with the authorities, termination rights with notice periods, and the provider’s part in security training.',
+      text: 'Article 30(2) requires every contract for ICT services to set out at least: a full description of the services, with subcontracting conditions where the service supports a critical or important function, where services run and data is stored, data protection, access to and return of data on insolvency or exit, service levels, assistance in an incident, cooperation with the authorities, termination rights with notice periods, and security training.',
       cite: 'DORA, Regulation (EU) 2022/2554, Art. 30(2)(a) to (i)' },
     { x: noteBX, y: head2 - 2, title: 'If the function is critical or important',
-      text: 'A function is critical or important if its disruption would materially impair the bank’s performance, the soundness or continuity of its services, or its compliance with its authorization. Contracts supporting such a function need six more terms, including unrestricted rights of access, inspection and audit for the bank and its supervisor, and an exit strategy with a mandatory transition period while the bank moves to another provider or in house.',
+      text: 'A function is critical or important if its disruption would impair the bank’s performance, the soundness or continuity of its services, or its compliance with its authorization. Contracts supporting it need six more terms: unrestricted access, inspection and audit rights for the bank and its supervisor, with alternative assurance levels allowed, and an exit strategy with a mandatory transition period. The bank needs its own exit plan too.',
       cite: 'DORA Art. 3(22) · Art. 30(3)(a) to (f) · Art. 28(8)' },
     { x: side ? W - regText.length * CH - 14 : W - 12, y: 10, title: 'The register of information',
-      text: 'Each entity keeps a register of all its ICT contracts, at entity and group level, marking those that support critical or important functions. It reports on new arrangements at least yearly, gives the supervisor the full register on request, and must tell the supervisor when a function has become critical or important. Standard templates for the register are set by implementing technical standards.',
-      cite: 'DORA Art. 28(3) · Implementing Regulation (EU) 2024/2956' },
+      text: 'Each entity keeps a register of all its ICT contracts, at entity and group level, marking those that support critical or important functions. It reports on new arrangements at least yearly, gives the supervisor the full register on request, and must tell the supervisor in good time of planned critical arrangements and when a function becomes critical. In 2025 the supervisory authorities used register data to designate critical providers.',
+      cite: 'DORA Art. 28(3) · Implementing Regulation (EU) 2024/2956 · European supervisory authorities, 18 November 2025' },
   ];
 
   return {
@@ -255,7 +255,7 @@ export default function outsourcing(svg, W) {
       { a: T.rank, b: T.first, label: 'Ranked by consequence',
         say: 'Across all 300 contracts, each is placed by its worst gap: a missing exit strategy first, then limited audit rights, then other critical terms, then the terms every contract needs.' },
       { a: T.first, b: T.end, label: 'The worst gaps go first',
-        say: '23 contracts for critical or important functions lack an exit strategy or full audit rights. The bank renegotiates those first, before its supervisor reviews the register.' },
+        say: '23 contracts for critical or important functions lack an exit strategy or full audit rights. The bank renegotiates those first, because its supervisor reads the register and is examining third-party risk and exit.' },
     ],
     result: {
       value: v => found(v), decimals: 0, at: T.first + .2,

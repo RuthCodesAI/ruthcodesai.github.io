@@ -1,15 +1,18 @@
 {
   "title": "Five reviews, one outside date",
-  "desc": "A cross-border takeover is filed for review in five places, each on its own clock: US antitrust under the HSR Act (a 30-day initial waiting period), EU merger control (Phase 1 of 25 working days), the UK CMA (Phase 1 of 40 working days), China SAMR (phases of 30, 90 and 60 days), and a foreign-investment screening. At first, closing is expected in month 6, against an outside date in month 12. In month 1.5 Washington issues a second request, which has no fixed end: expected closing moves to month 9. In month 4.2 Brussels opens Phase 2 (90 working days, extendable): it moves to month 10.5. The UK, China and the screening clear. Latest view: closing in month 10.5, 1.5 months before the outside date, which extends to month 15 if only approvals remain; after that the reverse termination fee is due. Illustrative deal and dates.",
+  "for": [
+    "funds"
+  ],
+  "desc": "A cross-border takeover is filed for review in five places, each on its own clock: US antitrust under the HSR Act (a 30-day initial waiting period), EU merger control (Phase 1 of 25 working days), the UK CMA (Phase 1 of 40 working days), China SAMR (phases of 30, 90 and 60 days), and a foreign-investment screening. Each clock starts only once the authority accepts the filing. At first, closing is expected in month 6, against an outside date in month 12. In month 1.5 Washington issues a second request, which has no fixed end: expected closing moves to month 9. In month 4.2 Brussels opens Phase 2 (90 working days, extendable): it moves to month 10.5. The UK, China and the screening clear. Latest view: closing in month 10.5, 1.5 months before the outside date, which extends to month 15 if only approvals remain; after that either side can terminate, and the agreement’s fee clause decides whether the buyer owes the reverse termination fee. Illustrative deal and dates.",
   "sources": {
-    "note": "An illustrative deal. Months are counted from signing. The outside date, its extension to month 15 and the reverse termination fee are assumed terms of the merger agreement. Review periods run in working days or calendar days as each statute says; the months shown are approximations.",
+    "note": "An illustrative deal. Months are counted from signing. The outside date, its extension to month 15 and the reverse termination fee are assumed terms of the merger agreement. Review periods run in working days or calendar days as each statute says; the months shown are approximations, and the figure’s month 6 assumes filings accepted soon after signing.",
     "items": [
       {
-        "text": "EU: Regulation (EC) No 139/2004, Art. 10(1). Phase 1 decisions within 25 working days of notification, 35 where a member state requests a referral or the parties offer commitments.",
+        "text": "EU: Regulation (EC) No 139/2004, Art. 10(1). Phase 1 decisions within 25 working days of a complete notification, 35 where a member state requests a referral or the parties offer commitments.",
         "url": "https://eur-lex.europa.eu/eli/reg/2004/139/oj"
       },
       {
-        "text": "EU: Regulation (EC) No 139/2004, Art. 10(3). A Phase 2 decision within 90 working days of opening proceedings; the period can be extended.",
+        "text": "EU: Regulation (EC) No 139/2004, Art. 10(3) and (4). A Phase 2 decision within 90 working days of opening proceedings; 105 where commitments are offered 55 working days or more after opening (it stays at 90 for earlier commitments); up to 20 working days more at the parties’ request or with their agreement; the periods are suspended where the parties are responsible for delay.",
         "url": "https://eur-lex.europa.eu/eli/reg/2004/139/oj"
       },
       {
@@ -17,11 +20,15 @@
         "url": "https://www.law.cornell.edu/uscode/text/15/18a"
       },
       {
-        "text": "UK: Enterprise Act 2002, s. 34ZA. The CMA's Phase 1 decision within 40 working days.",
+        "text": "UK: Enterprise Act 2002, s. 34ZA. The CMA’s Phase 1 decision within 40 working days.",
         "url": "https://www.legislation.gov.uk/ukpga/2002/40/section/34ZA"
       },
       {
         "text": "China and the foreign-investment screening are shown with typical review phases; their statutory text is not cited here."
+      },
+      {
+        "text": "Market terms: Wachtell, Lipton, Rosen and Katz, Takeover Law and Practice 2026, on outside dates and regulatory reverse termination fees, typically 3% to 7% of the target’s equity value.",
+        "url": "https://www.wlrk.com/FirmMemos/WLRK/WLRK.29968.26.pdf"
       }
     ],
     "asof": "1 December 2026"

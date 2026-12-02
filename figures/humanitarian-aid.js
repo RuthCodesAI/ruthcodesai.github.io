@@ -185,15 +185,15 @@ export default function humanitarianAid(svg, W) {
   // Notes sit at the right of the regime rows, clear of the basis and On file.
   const mx = p2.x + p2.w - (compact ? 12 : 64);
   const notes = [
-    { x: mx - 24, y: regRows[0].y - 4, title: 'UN: a standing humanitarian carve-out',
-      text: 'Payments and goods necessary for the timely delivery of humanitarian assistance, or to support other activities that meet basic human needs, are permitted and do not violate UN asset freezes when made by the UN, international organizations, humanitarian organizations with UN General Assembly observer status, NGOs taking part in UN response plans or appeals, or their employees, grantees, subsidiaries and implementing partners. States must still freeze the listed persons’ assets.',
-      cite: 'UN Security Council resolution 2664 (2022), para 1' },
-    { x: mx, y: regRows[1].y - 4, title: 'EU: the exemption in Union law',
-      text: 'The EU wrote the same exemption into its regulations implementing UN asset freezes in February 2023, and in November 2023 added humanitarian exceptions to several autonomous EU regimes. Whether a payment is covered depends on the regime’s own regulation and on who makes it.',
-      cite: 'Council Regulation (EU) 2023/331 of 14 February 2023; Council Regulation (EU) 2023/2694 of 27 November 2023' },
+    { x: mx - 24, y: regRows[0].y - 4, title: 'UN, EU, UK: the exemption differs',
+      text: 'UN Security Council resolution 2664 (2022) lets humanitarian payments to listed persons proceed without violating UN asset freezes, and resolution 2761 (2024) made the carve-out indefinite for the ISIL (Da’esh) and Al-Qaida regime. The EU wrote it into its UN-implementing regulations (2023/331, 2023/720) and, with an authorisation route, into some autonomous regimes (2023/2694). The UK exception covers UN regimes only. Each regime’s own text decides.',
+      cite: 'UN Security Council resolution 2664 (2022), paras 1 and 3; resolution 2761 (2024); Council Regulations (EU) 2023/331, 2023/720 and 2023/2694; SI 2023/121' },
     { x: mx, y: regRows[3].y - 4, title: 'US: general licences for NGOs',
-      text: 'From 21 December 2022 OFAC authorizes, across many sanctions programs, transactions ordinarily incident and necessary to non-commercial NGO activities that directly benefit the civilian population, including humanitarian projects to meet basic human needs. Each program’s regulation sets its own terms and exclusions.',
+      text: 'From 21 December 2022 OFAC authorizes, across many sanctions programs, transactions ordinarily incident and necessary to non-commercial NGO activities that directly benefit the civilian population. Each program’s regulation sets its own terms, and the licences do not reach transfers to known blocked beneficiaries. They do not replace a donor’s own vetting terms.',
       cite: '87 Fed. Reg. 78484 (21 December 2022), for example 31 CFR 536.514' },
+    { x: W - 12, y: recY - 4, title: 'Donor terms can be stricter than the law',
+      text: 'The FCDO grant template lets FCDO recover funds on actual or suspected aid diversion and requires notice immediately and without undue delay, while saying partners need not screen end-beneficiaries. The EU’s humanitarian aid directorate says its sanctions clause applies whether or not a regime has exemptions, and asks partners to check suppliers, subcontractors and associated partners. A payment can be exempt and still breach the grant.',
+      cite: 'FCDO, Accountable Grant Arrangement template, version 3.5; EU humanitarian aid partners helpdesk, FAQ on the sanctions clause; Commission guidance note C(2022) 4486 (30 June 2022)' },
   ];
 
   return {
@@ -203,13 +203,13 @@ export default function humanitarianAid(svg, W) {
       { a: 0, b: 2.5, label: 'A transfer to the field',
         say: 'A humanitarian organization sends EUR 250,000 from two government donors to a local partner in a region where armed groups are under sanctions.' },
       { a: 2.5, b: 5.5, label: 'Donor terms, partner vetted',
-        say: 'Before the money moves it checks each donor’s terms and vets the partner, because each grant makes vetting, reporting and notice of diversion conditions of funding.' },
+        say: 'Ruth reads both grants and applies the stricter term of each: vetting of partner and staff, monthly reporting and notice of diversion within 24 hours. Donor B’s lighter terms do not lower the standard.' },
       { a: 5.5, b: 8.5, label: 'A basis under each regime',
-        say: 'It documents a basis under each sanctions regime that applies: the UN and EU humanitarian exemptions, the UK humanitarian exception and a US general licence.' },
+        say: 'Ruth sets out the basis under each applicable regime, for the general counsel to sign off: the UN and EU exemptions, the UK exception or general licence, and a US general licence, each checked against the listing and the payer.' },
       { a: 8.5, b: 11.5, label: 'The bank clears the transfer',
-        say: 'With that basis on file the bank can clear the payment without breaching an asset freeze, and the money reaches the partner on day 3.' },
-      { a: 11.5, b: 14, label: 'Aid arrives, the record stays',
-        say: 'Aid reaches people in need, and the record of vetting, donor terms and legal basis stays for donors, banks and auditors.' },
+        say: 'With that basis on file the bank has what it needs to clear the payment, and the money reaches the partner on day 3.' },
+      { a: 11.5, b: 14, label: 'Aid arrives, the clocks run',
+        say: 'Aid reaches people in need. Ruth keeps watching partner and staff lists; a new listing is flagged against each donor’s notice terms, 24 hours for Donor A, 72 for Donor B, and the record stays for donors, banks and auditors.' },
     ],
     result: {
       value: v => v + TRANSIT, decimals: 0, before: '', after: ' days', at: 10.4,

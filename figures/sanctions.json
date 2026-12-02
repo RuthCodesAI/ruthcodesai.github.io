@@ -1,19 +1,31 @@
 {
   "title": "One counterparty, three ownership tests",
+  "for": [
+    "trading",
+    "banks"
+  ],
   "desc": "Counterparty C is owned 30% by one listed person, 25% by another, and 45% by others, with no joint arrangement between the two. EU guidance adds the listed holdings together: at 55% the company counts as owned by listed persons, and its assets are frozen. The UK does not aggregate the holdings of different designated persons: neither holding exceeds 50%, so C is not owned for UK purposes, though the separate control test still applies. Under the US 50 Percent Rule the holdings are aggregated, and C is blocked. The figure shows the ownership tests only; each regime also has a control test.",
   "sources": {
-    "note": "A stylised case. Counterparty C and its shareholders are invented. The figure shows the ownership tests only; each regime also has a separate control test, and a holding subject to a joint arrangement would change the UK answer.",
+    "note": "A stylised case. Counterparty C and its shareholders are invented. The figure shows the ownership tests only; each regime also has a separate control test, and a holding under a joint arrangement would change the UK answer. Exactly 50% is owned under the EU freeze and the US rule but not under the UK test.",
     "items": [
       {
-        "text": "EU: Council of the EU, Update of the EU Best Practices for the effective implementation of restrictive measures, doc 11623/24 (3 July 2024), paras 63 and 64. Ownership is 50% or more of the proprietary rights; the holdings of different listed persons are aggregated, with a worked example of 30% and 25%. Guidance, not binding law.",
+        "text": "EU: Council Regulation (EU) 2025/2037 of 23 October 2025, Art. 1. Since 23 October 2025, Regulation 269/2014 itself treats a person as owning an entity at 50% or more of its proprietary rights or by a majority interest.",
+        "url": "https://eur-lex.europa.eu/eli/reg/2025/2037/oj"
+      },
+      {
+        "text": "EU: Council of the EU, Update of the EU Best Practices for the effective implementation of restrictive measures, doc 11623/24 (3 July 2024), paras 63 and 67(c). Adding different listed persons’ holdings together is guidance, with a worked example of 30% and 25%; a share transfer shortly before or after a listing is flagged as a sign of retained control.",
         "url": "https://data.consilium.europa.eu/doc/document/ST-11623-2024-INIT/en/pdf"
       },
       {
-        "text": "UK: OFSI, UK Financial Sanctions FAQs, Russia FAQ 4. Different designated persons' holdings are not aggregated unless, for example, they are subject to a joint arrangement or one designated person controls the rights of another.",
+        "text": "EU: Council Regulation (EU) No 833/2014, Art. 5aa(1)(b) and (c). Some transaction bans use \"more than 50%\" rather than \"50% or more\".",
+        "url": "https://eur-lex.europa.eu/eli/reg/2014/833/oj"
+      },
+      {
+        "text": "UK: OFSI, UK Financial Sanctions FAQs, Russia FAQ 4. Different designated persons’ holdings are not aggregated unless, for example, they are subject to a joint arrangement or one designated person controls the rights of another.",
         "url": "https://www.gov.uk/government/publications/uk-financial-sanctions-faqs/uk-financial-sanctions-faqs"
       },
       {
-        "text": "UK: HM Treasury, Ownership and Control Test in UK Financial Sanctions Regulations, call for evidence (16 February to 20 April 2026), paras 1.5 and 1.13. The current test is more than 50%; aggregation and a 50% or more threshold were under consideration. No outcome had been published by 1 December 2026.",
+        "text": "UK: HM Treasury, Ownership and Control Test in UK Financial Sanctions Regulations, call for evidence (16 February to 20 April 2026), paras 1.5 and 1.13. The call concerned the control test; the government said aggregation and a 50% or more ownership threshold remain under active exploration. An OFSI insights bulletin of 30 June 2026 summarised responses; no change had been announced by 1 December 2026.",
         "url": "https://www.gov.uk/government/calls-for-evidence/ownership-and-control-test-in-uk-financial-sanctions-regulations"
       },
       {

@@ -3,9 +3,9 @@ import { lerp, span, inOut, out, el, set, check } from './kit.js';
 /* Governance: 120 subsidiaries checked board by board. One board passed a
    resolution after a director's mandate had lapsed at the AGM; the articles
    require a quorum of three, so only two directors validly held office. The
-   director is re-elected and a properly constituted board ratifies the
-   resolution before a lender reads the records. The control is the date of
-   the resolution, against the AGM at which Director 3's term ended. */
+   director is re-elected and a properly constituted board adopts the
+   resolution again before a lender reads the records. The control is the date
+   of the resolution, against the AGM at which Director 3's term ended. */
 
 const DAY0 = Date.UTC(2025, 2, 1); // 1 Mar 2025
 const dayOf = (y, mo, d) => Math.round((Date.UTC(y, mo - 1, d) - DAY0) / 864e5);
@@ -119,7 +119,7 @@ export default function governance(svg, W) {
     return { x, pick, lane: k };
   };
   const agmP = place(AGM, 3, [['AGM 18 Jun · not re-elected'], ['AGM 18 Jun']]);
-  const ratP = place(RAT, 3, [['EGM re-elects · board ratifies', 'EGM re-elects Director 3'], ['Re-elected · ratified', 'Re-elected'], ['Ratified', 'Re-elected']]);
+  const ratP = place(RAT, 3, [['EGM re-elects · adopts again', 'EGM re-elects Director 3'], ['Re-elected · adopted again', 'Re-elected'], ['Adopted again', 'Re-elected']]);
   const ddP = place(DD, 4, roomy ? [['Lender reads the records, Mar'], ['Lender review']] : [['Lender review']]);
   const laneY = k => rowY[2] + 22 + k * 16;
 
@@ -153,8 +153,8 @@ export default function governance(svg, W) {
   const H = Math.max(py + ph + 2, sumY + 10);
 
   const lines = side
-    ? ['A group of 120 subsidiaries, each with its own board', 'Every board, mandate, and signatory checked', 'Subsidiary 47: a board short of its quorum', 'Director re-elected, resolution ratified', 'Each decision shown validly made, before due diligence']
-    : ['120 subsidiaries, 120 boards', 'Every board checked', 'A board short of its quorum', 'Re-elected and ratified', 'Each decision shown valid'];
+    ? ['A group of 120 subsidiaries, each with its own board', 'Every board, mandate, and signatory checked', 'Subsidiary 47: a board short of its quorum', 'Director re-elected, resolution adopted again', 'Each decision shown validly made, before due diligence']
+    : ['120 subsidiaries, 120 boards', 'Every board checked', 'A board short of its quorum', 'Re-elected, adopted again', 'Each decision shown valid'];
 
   function render(t, v = RES_D) {
     const lapsed = lapsedAt(v) > .5;
@@ -219,8 +219,8 @@ export default function governance(svg, W) {
     s1.textContent = t < 9.2
       ? (lapsed ? (roomy ? 'At the resolution: 2 of 3 directors in office · quorum is 3' : '2 of 3 in office · quorum is 3')
         : (roomy ? 'At the resolution: 3 of 3 directors in office · quorum met' : '3 of 3 in office · quorum met'))
-      : (lapsed ? (roomy ? 'Re-elected 14 Jan · ratified by a full board on 20 Jan' : 'Re-elected and ratified, Jan 2026')
-        : (roomy ? 'Re-elected 14 Jan · the resolution needed no ratification' : 'Re-elected; no ratification needed'));
+      : (lapsed ? (roomy ? 'Re-elected 14 Jan · adopted again by a full board on 20 Jan' : 'Re-elected, adopted again, Jan 2026')
+        : (roomy ? 'Re-elected 14 Jan · the resolution needed no re-adoption' : 'Re-elected; no re-adoption needed'));
     s1.setAttribute('opacity', t < 9.2 ? span(t, 8.3, 8.7) : span(t, 10.6, 11));
     const ok = t >= 10.9 || !lapsed;
     vText.textContent = !lapsed ? 'Resolution valid' : ok ? 'Decision shown valid' : 'Resolution may not hold';
@@ -244,9 +244,9 @@ export default function governance(svg, W) {
     { x: qx, y: py + 35, title: 'Quorum',
       text: 'The articles of subsidiary 47 require three directors to be present for the board to act. Swiss law itself requires a majority of the votes cast and sets no attendance quorum, so a quorum like this one comes from the articles or the organisational regulations. With two directors in office, it could not be met.',
       cite: 'Articles of subsidiary 47 (assumed terms) · Art. 713 para. 1 OR (Switzerland)' },
-    { x: vx, y: vY - 4, title: 'Does ratification cure it?',
-      text: 'Whether a properly constituted board can ratify a resolution passed without a quorum depends on the governing law, and on whether the defect makes the resolution void or only open to challenge. In Switzerland the grounds that make a shareholders’ resolution void apply to board resolutions by analogy.',
-      cite: 'Art. 714 and 706b OR (Switzerland); other laws differ' },
+    { x: vx, y: vY - 4, title: 'Curing a void resolution',
+      text: 'In Switzerland the grounds that void a general-meeting resolution apply by analogy to board resolutions, and a void resolution is adopted again, not ratified. A good-faith third party may still rely on the signatory. Other laws differ: a Delaware director holds over until a successor qualifies, and in the UK acts of a person who had ceased to hold office stay valid.',
+      cite: 'Art. 714, 706b and 718a OR (Switzerland); 8 Del. C. § 141(b); Companies Act 2006, s. 161' },
   ];
 
   return {
@@ -259,10 +259,10 @@ export default function governance(svg, W) {
         say: 'Every board is checked for lapsed mandates, resident-director rules, signatories and resolutions, which finds 10 issues in 9 subsidiaries.' },
       { a: 5.6, b: 9.2, label: 'A board short of its quorum',
         say: 'At subsidiary 47 the articles require three directors, but Director 3’s term ended at the AGM on 18 June 2025, so the guarantee approved on 9 September was passed by two.' },
-      { a: 9.2, b: 11.6, label: 'Re-elected and ratified',
-        say: 'Director 3 is re-elected on 14 January 2026 and the full board ratifies the guarantee on 20 January; whether that cures the defect depends on the governing law.' },
+      { a: 9.2, b: 11.6, label: 'Re-elected, then adopted again',
+        say: 'Director 3 is re-elected on 14 January 2026 and the full board adopts the guarantee again on 20 January. Under Swiss law a void resolution is not cured by ratification; other laws differ.' },
       { a: 11.6, b: 14, label: 'Each decision shown valid',
-        say: 'All 10 findings are fixed before the lender reads the records in March, so each decision can be shown to have been validly made.' },
+        say: 'Ruth confirms all 10 findings are fixed before the lender reads the records in March, so the company secretary can show each decision was validly made.' },
     ],
     result: {
       value: v => findings(v), decimals: 0, before: '', after: '', at: 11.8,
@@ -276,7 +276,7 @@ export default function governance(svg, W) {
       marks: [{ v: AGM_D, label: 'AGM, term ends' }],
       format: v => dateOf(v),
       say: v => (lapsedAt(v) > .5
-        ? `A resolution on ${dateOf(v)} comes after Director 3’s term ended at the AGM on 18 June 2025, so two directors face a quorum of three and the resolution may not hold until it is ratified.`
+        ? `A resolution on ${dateOf(v)} comes after Director 3’s term ended at the AGM on 18 June 2025, so two directors face a quorum of three and the resolution may not hold until the board adopts it again.`
         : `A resolution on ${dateOf(v)} comes before the AGM of 18 June 2025, while all three directors held office, so the quorum is met and the resolution stands.`),
     },
     notes,

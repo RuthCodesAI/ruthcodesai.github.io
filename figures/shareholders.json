@@ -1,19 +1,34 @@
 {
   "title": "Four documents, one share sale",
-  "desc": "Family A has an offer of CHF 48m for its 50% stake. Four documents bear on the sale: the articles of association, which bind the company and every shareholder, a shareholders’ agreement between the two families, and side letters of 2019 and 2022. On consent, the board must approve the transfer and Family B must consent: both apply. On pre-emption, the agreement’s 30-day right of first refusal is extended to 60 days by the 2019 letter. On price, the articles and the 2022 letter point to net asset value from audited accounts, CHF 36m, while the agreement matches the buyer’s offer, CHF 48m. CHF 12m is in dispute. The process: notice on day 0, the window closes on day 60, then the sale with both consents. Illustrative figures.",
+  "for": [
+    "family"
+  ],
+  "desc": "Family A has an offer of CHF 48m for its 50% stake. Four documents bear on the sale: the articles of association, which bind the company and every shareholder, a shareholders’ agreement between the two families, and side letters of 2019 and 2022. On consent, the board must approve the transfer and Family B must consent: both apply. On pre-emption, the agreement’s 30-day right of first refusal is extended to 60 days by the 2019 letter. On price, the agreement matches the buyer’s offer, CHF 48m, while the articles and the 2022 letter point to net asset value from audited accounts, CHF 36m, for a takeover by the company. CHF 12m is in dispute, and a court would fix the real value, which need not equal either figure. The process: notice on day 0, the window closes on day 60, then the sale with both consents. Illustrative figures.",
   "sources": {
-    "note": "An illustrative case. Amounts in CHF m. The clauses of the articles, the shareholders' agreement and the side letters are assumed for the example; which rules apply to a transfer restriction depends on the company's law and its articles.",
+    "note": "An illustrative case. Amounts in CHF m. The clauses of the articles, the shareholders’ agreement and the side letters are assumed for the example, including that the 2022 letter fixes net asset value for a takeover by the company and does not amend the agreement’s price. The Swiss rules shown apply to registered shares with restricted transfer in a company limited by shares; a GmbH, listed shares or a foreign company follow other rules, and which rules apply depends on the company’s law and its articles.",
     "items": [
       {
-        "text": "Switzerland: Art. 685b para. 1 OR. Where the articles make the transfer of registered shares subject to approval, the company may refuse it for an important reason stated in the articles, or by offering to take over the shares for its own account, for other shareholders or for third parties at their real value at the time of the request.",
+        "text": "Switzerland: Art. 685b para. 1 and 5 OR. Where the articles make the transfer of registered shares subject to approval, the company may refuse it for an important reason stated in the articles, or by offering to take over the shares for its own account, for other shareholders or for third parties at their real value at the time of the request. The acquirer can ask the court at the company’s seat to determine the real value; the company bears the cost.",
         "url": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_685b"
       },
       {
-        "text": "Switzerland: Art. 685b para. 5 OR. The court at the company's seat can be asked to determine the real value; the company bears the cost of the valuation.",
-        "url": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_685b"
+        "text": "Switzerland: Art. 685c para. 3 OR. If the company does not refuse the request within three months of receiving it, or refuses without proper ground, consent is deemed given.",
+        "url": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_685c"
       },
       {
-        "text": "The shareholders' agreement (consent of Family B, a 30-day right of first refusal, a price matching the buyer's offer) and the side letters of 2019 (window extended to 60 days) and 2022 (net asset value from audited accounts)."
+        "text": "Switzerland: BGE 120 II 259. Real value is an objective value of the going concern, not net asset value alone.",
+        "url": "https://mcp.opencaselaw.ch/entscheid/bge_120%20II%20259"
+      },
+      {
+        "text": "Switzerland: BGE 145 III 351 (4A_623/2018, 31 July 2019). A company invoking the real-value takeover offer need not give reasons, but the decision must still respect equal treatment of shareholders and must not be abusive.",
+        "url": "https://mcp.opencaselaw.ch/entscheid/bge_145%20III%20351"
+      },
+      {
+        "text": "Switzerland: BGE 143 III 480 (4A_45/2017, 27 June 2017). A party excessively bound under Art. 27 para. 2 ZGB has the right to refuse performance of the contract, without needing to terminate it.",
+        "url": "https://mcp.opencaselaw.ch/entscheid/bge_143%20III%20480"
+      },
+      {
+        "text": "The shareholders’ agreement (consent of Family B, a 30-day right of first refusal, a price matching the buyer’s offer) and the side letters of 2019 (window extended to 60 days) and 2022 (net asset value from audited accounts for a takeover by the company). Assumed terms."
       }
     ],
     "asof": "1 December 2026"

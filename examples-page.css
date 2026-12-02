@@ -678,6 +678,69 @@
 .fig-marker:is(:hover, :focus-visible, .is-open) .fig-marker-num { fill: var(--ground); }
 .fig-marker:focus-visible .fig-marker-hit { stroke: var(--ink); stroke-width: 1; stroke-dasharray: 2 2; }
 
+/* How Ruth works here: five lines under each figure, from goal to control. */
+.case-how {
+  margin-top: clamp(1.5rem, 2.6vw, 2.25rem);
+  padding-top: .9rem;
+  border-top: 1px solid var(--line);
+}
+
+.reading-page .case-how-title {
+  margin: 0;
+  color: var(--quiet);
+  font: 500 .72rem/1.5 var(--mono);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.case-how dl {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1.25rem clamp(1rem, 2vw, 1.75rem);
+  margin: 1rem 0 0;
+}
+
+.case-how dl > div {
+  min-width: 0;
+  padding-top: .7rem;
+  border-top: 1px solid var(--line);
+}
+
+.case-how dt {
+  color: var(--ink);
+  font: 500 .72rem/1.3 var(--mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.case-how-k { color: var(--quiet); }
+
+.case-how dd {
+  margin: .45rem 0 0;
+  color: var(--ink);
+  font: 400 1rem/1.45 var(--serif);
+  text-wrap: pretty;
+}
+
+/* Narrower screens: one row per line, the label beside its text. */
+@media (max-width: 64rem) {
+  .case-how dl { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: .6rem; }
+  .case-how dl > div {
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 62ch);
+    gap: 0 1rem;
+    padding: .75rem 0 .8rem;
+  }
+  .case-how dl > div:first-child { border-top: 0; }
+  .case-how dt { padding-top: .3rem; }
+  .case-how dd { margin: 0; }
+}
+
+@media (max-width: 30rem) {
+  .case-how dl > div { grid-template-columns: minmax(0, 1fr); }
+  .case-how dd { margin-top: .35rem; }
+}
+
 /* Under each case: the previous example, back to the index, the next one. */
 #examples-index { scroll-margin-top: 1.5rem; }
 
@@ -736,4 +799,160 @@
 
 @media (prefers-reduced-motion: reduce) {
   .case-nav svg { transition: none; }
+}
+
+/* One case at a time (examples-nav.js). The index opens the page; a case shows
+   alone under a bar that stays on screen. Without the script, or with ?all,
+   every case shows in sequence. */
+[data-case-view] .examples-page section.case { display: none; }
+[data-case-view="case"] .examples-page section.case.is-current,
+[data-case-view="case"]:not([data-nav-ready]) .examples-page section.case:target { display: grid; }
+[data-case-view="case"] .examples-intro { display: none; }
+[data-case-view="index"] .examples-intro .fig-key { display: none; }
+[data-case-view="case"] .examples-page section.case {
+  margin-top: clamp(1.6rem, 3.2vw, 2.75rem);
+  padding-top: 0;
+  border-top: 0;
+}
+[data-case-view="case"] .case .fig-key { margin: 1.5rem 0 0; }
+[data-case-view="case"] .reading-edition main.examples-page,
+[data-case-view="case"] main.examples-page { padding-top: clamp(.75rem, 1.8vw, 1.5rem); }
+
+/* Filter: who the cases are for. */
+.case-filter {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 clamp(1rem, 2.2vw, 1.75rem);
+  margin-top: clamp(2.25rem, 4vw, 3.5rem);
+  padding-top: .35rem;
+  border-top: 1px solid var(--line);
+}
+.case-filter[hidden], .case-filter-count[hidden] { display: none; }
+.case-filter-label {
+  color: var(--quiet);
+  font: 500 .7rem/1 var(--mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.case-filter button {
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--quiet);
+  font: 500 .72rem/1 var(--mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 2px;
+  text-underline-offset: .55em;
+  cursor: pointer;
+  transition: color .15s ease, text-decoration-color .15s ease;
+}
+.case-filter button:hover { color: var(--ink); }
+.case-filter button[aria-pressed="true"] { color: var(--ink); text-decoration-color: var(--ink); }
+.case-filter button:focus-visible { outline: 1px solid var(--ink); outline-offset: 3px; }
+.reading-page .case-filter-count {
+  margin: .35rem 0 0;
+  color: var(--quiet);
+  font: 500 .7rem/1.4 var(--mono);
+  letter-spacing: .06em;
+}
+.case-filter-count + .case-index { margin-top: 1.5rem; padding-top: 0; border-top: 0; }
+
+/* The bar over an open case. */
+.case-bar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: none;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 0 clamp(1rem, 2.4vw, 2.25rem);
+  min-height: 3.25rem;
+  border-bottom: 1px solid var(--line);
+  background: rgb(var(--ground-rgb) / .94);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  font: 500 .72rem/1.3 var(--mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+[data-case-view="case"] .case-bar { display: grid; }
+.reading-edition main .case-bar a {
+  display: inline-flex;
+  align-items: center;
+  gap: .6em;
+  min-height: 2.75rem;
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.reading-edition main .case-bar a:is(:hover, :focus-visible) .case-bar-label,
+.reading-edition main .case-bar a:is(:hover, :focus-visible) > span:not([class]) {
+  text-decoration: underline;
+  text-underline-offset: .3em;
+}
+.case-bar a[hidden] { visibility: hidden; display: inline-flex; }
+.reading-page .case-bar-now {
+  display: flex;
+  gap: .8em;
+  min-width: 0;
+  margin: 0;
+}
+.case-bar-pos { flex: none; color: var(--quiet); }
+.case-bar-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.case-bar svg {
+  flex: none;
+  width: 17px;
+  height: 12px;
+  fill: none;
+  stroke: var(--quiet);
+  stroke-width: 1.35;
+  transition: transform .18s ease, stroke .18s ease;
+}
+.case-bar-all svg { width: 13px; height: 13px; stroke-width: 1.2; }
+.case-bar-prev svg { transform: scaleX(-1); }
+.case-bar-prev:is(:hover, :focus-visible) svg { transform: scaleX(-1) translateX(3px); stroke: var(--ink); }
+.case-bar-next:is(:hover, :focus-visible) svg { transform: translateX(3px); stroke: var(--ink); }
+.case-bar-all:is(:hover, :focus-visible) svg { stroke: var(--ink); }
+
+/* Below laptop widths the bar keeps its words for where you are; arrows and the
+   grid stand alone, each a full tap target. */
+@media (max-width: 64rem) {
+  .case-bar { grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 0 .75rem; }
+  .case-bar .case-bar-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .reading-edition main .case-bar :is(.case-bar-prev, .case-bar-next) { justify-content: center; min-width: 2.75rem; }
+}
+@media (max-width: 40rem) {
+  .case-bar-for { display: none; }
+  /* One row of choices that scrolls sideways, instead of three loose rows. */
+  .case-filter {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    padding-right: 2.5rem;
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
+  }
+  .case-filter[data-scrolled] {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 2rem, #000 calc(100% - 2.5rem), transparent);
+    mask-image: linear-gradient(to right, transparent, #000 2rem, #000 calc(100% - 2.5rem), transparent);
+  }
+  .case-filter::-webkit-scrollbar { display: none; }
+  .case-filter > * { flex: none; white-space: nowrap; }
+  .case-bar-all > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .reading-edition main .case-bar .case-bar-all { justify-content: center; min-width: 2.75rem; margin-left: -.85rem; }
+  .reading-edition main .case-bar .case-bar-next { margin-right: -.85rem; }
+  .case-bar { gap: 0 .25rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .case-bar svg, .case-filter button { transition: none; }
+}
+@media print {
+  .case-bar, .case-filter, .case-filter-count { display: none !important; }
 }

@@ -139,22 +139,22 @@ export default function sanctions(svg, W, opts = {}) {
   // Notes sit in the name column (wide) or at the end of each verdict line (compact).
   const mark = row => (compact ? { x: W - 10, y: row.y + 36 } : { x: nameW - 16, y: row.by + 6 });
   const notes = [
-    { ...mark(rows[0]), title: 'EU: listed holdings are added',
-      text: 'EU guidance treats an entity as owned by listed persons when they hold 50% or more of it, and adds together the holdings of different listed persons. Its own example is one listed person with 30% and another with 25%: the entity should in principle be treated as owned. The Best Practices are Council guidance, not binding law; the freeze itself comes from each regime’s regulation.',
-      cite: 'Council of the EU, Update of the EU Best Practices for the effective implementation of restrictive measures, doc 11623/24 (3 July 2024), paras 63 and 64' },
+    { ...mark(rows[0]), title: 'EU: 50% or more, holdings added',
+      text: 'Since 23 October 2025 Regulation 269/2014 itself treats a person as owning an entity at 50% or more of its proprietary rights. Adding different listed persons’ holdings together is still guidance: the Council’s Best Practices give 30% plus 25% as their example. They also flag share transfers shortly before or after a listing as a sign of retained control. Some transaction bans in Regulation 833/2014 say “more than 50%” instead.',
+      cite: 'Council Regulation (EU) 2025/2037 of 23 October 2025, Art. 1; Council of the EU, Best Practices, doc 11623/24 (3 July 2024), paras 63 and 67(c); Regulation (EU) No 833/2014, Art. 5aa(1)(b)' },
     { ...mark(rows[1]), title: 'UK: each holding on its own',
-      text: 'Ownership in UK financial sanctions means holding more than 50% of the shares or voting rights. OFSI does not add together different designated persons’ holdings unless, for example, they are subject to a joint arrangement or one controls the other’s rights. Control is a separate test. In 2026 HM Treasury sought evidence on adopting aggregation and a 50% or more threshold; no outcome has been published.',
-      cite: 'OFSI, UK Financial Sanctions FAQs, Russia FAQ 4; HM Treasury, Ownership and Control Test in UK Financial Sanctions Regulations, call for evidence (2026), paras 1.5 and 1.13' },
+      text: 'Ownership in UK financial sanctions means holding more than 50% of the shares or voting rights. OFSI does not add together different designated persons’ holdings unless, for example, they are subject to a joint arrangement. Control is a separate test. HM Treasury’s 2026 call for evidence concerned the control test; aggregation and a 50% or more ownership threshold remain under active exploration, with no change announced by 1 December 2026.',
+      cite: 'OFSI, UK Financial Sanctions FAQs, Russia FAQ 4; HM Treasury, Ownership and Control Test in UK Financial Sanctions Regulations, call for evidence (2026), paras 1.5 and 1.13; OFSI insights bulletin (30 June 2026)' },
     { ...mark(rows[2]), title: 'US: the 50 Percent Rule',
-      text: 'OFAC treats an entity as blocked when one or more blocked persons own 50% or more of it, directly or indirectly, individually or in the aggregate. The rule turns on ownership: an entity that blocked persons only control is not blocked by the rule, though OFAC urges caution in dealing with it.',
-      cite: 'OFAC, Revised Guidance on Entities Owned by Persons Whose Property and Interests in Property Are Blocked (13 August 2014); OFAC FAQs 398, 399 and 401' },
+      text: 'OFAC treats an entity as blocked when blocked persons own 50% or more of it, individually or in the aggregate. Indirect holdings count only through a chain of blocked entities. The rule turns on ownership: an entity that blocked persons only control is not blocked by the rule, though OFAC urges caution. Licences issued on a listing day can carry their own wind-down end dates.',
+      cite: 'OFAC, Revised Guidance on Entities Owned by Persons Whose Property and Interests in Property Are Blocked (13 August 2014); OFAC FAQs 398, 399 and 401; OFAC, recent actions, 22 October 2025' },
   ];
 
   return {
     H,
     duration: 12,
     steps: [
-      { a: 0, b: 2.4, label: 'Two listed shareholders',
+      { a: 0, b: 2.4, label: 'C has two listed shareholders',
         say: 'Counterparty C is owned 30% by Listed person A, 25% by Listed person B and 45% by others, with no joint arrangement between A and B.' },
       { a: 2.4, b: 5, label: 'EU adds the holdings together',
         say: 'EU guidance adds the two listed holdings together: at 55% C counts as owned by listed persons, so its assets are frozen.' },
@@ -162,8 +162,8 @@ export default function sanctions(svg, W, opts = {}) {
         say: 'The UK tests each designated person’s holding on its own: neither 30% nor 25% is more than half, so C is not owned, though control is still tested.' },
       { a: 7.6, b: 10, label: 'US applies its 50 percent rule',
         say: 'The US 50 Percent Rule adds blocked persons’ holdings together: at 55% C is itself blocked.' },
-      { a: 10, b: 12, label: 'Three tests, two answers',
-        say: 'Two of the three regimes treat C as owned, so a payment to C is barred in the EU and the US but, on ownership alone, not in the UK.' },
+      { a: 10, b: 12, label: 'Ruth reruns it on listing day',
+        say: 'C counts as owned in the EU and the US, not in the UK on ownership alone. Ruth reruns this for every counterparty, vessel and contract on listing day, so each cargo is cleared, licensed or stopped before the cut-off.' },
     ],
     result: {
       value: v => owned(v), decimals: 0, before: '', after: ' of 3', at: 10.4,

@@ -189,13 +189,13 @@ export default function mergerControl(svg, W, opts = {}) {
     if (compact) {
       d1 = `Expected close: month ${fmt(close)}`;
       d2 = z === 0 ? `${fmt(gap)} months before the outside date.` : z === 1 ? `In the extension, ${fmt(gap)} past month 12.` : 'Past the extended date of month 15.';
-      d3 = z === 2 ? 'The reverse termination fee is due.' : 'Fee due if not closed by month 15.';
+      d3 = z === 2 ? 'The fee clause decides what is owed.' : 'Fee depends on closing by month 15.';
     } else {
       d1 = wide ? `Desk view · expected close month ${fmt(close)} · ${rel}` : `Expected close month ${fmt(close)} · ${rel}`;
       const parts = [
-        ['If only approvals remain at month 12, the date extends to 15;', 'after that the reverse termination fee is due.'],
-        ['Only approvals remain at month 12, so the date extends to 15;', 'closing falls inside the extension, before the fee is due.'],
-        ['The date extends to 15, but closing comes later:', 'the reverse termination fee is due.'],
+        ['If only approvals remain at month 12, the date extends to 15;', 'after that either side can terminate and the fee clause decides.'],
+        ['Only approvals remain at month 12, so the date extends to 15;', 'closing falls inside the extension, before termination rights arise.'],
+        ['The date extends to 15, but closing comes later:', 'either side can terminate, and the fee clause decides what is owed.'],
       ][z];
       if (wide) d2 = `${parts[0]} ${parts[1]}`;
       else [d2, d3] = parts;
@@ -216,11 +216,11 @@ export default function mergerControl(svg, W, opts = {}) {
       text: 'Under the HSR Act the parties may not close until a waiting period ends: 30 days after filing, or 15 for a cash tender offer. A second request extends it until 30 days (10 for a cash tender offer) after the parties substantially comply, so its end turns on how fast they produce what is asked.',
       cite: '15 U.S.C. § 18a(b)(1) and (e)(2)' },
     { x: nx, y: rowY(1) - 4, title: 'EU Phase 1 and Phase 2',
-      text: 'The Commission has 25 working days to clear a notified deal or open proceedings, 35 if a member state asks for a referral or the parties offer commitments. Once proceedings are open it has 90 working days to decide, and that period can be extended.',
-      cite: 'Regulation (EC) No 139/2004, Art. 10(1) and 10(3)' },
+      text: 'The Commission has 25 working days from a complete notification to clear a deal or open proceedings, 35 if a member state asks for a referral or the parties offer commitments. Proceedings then run 90 working days; late commitments add 15, and the parties’ request or agreement adds up to 20 more. The clock stops where the parties are responsible for delay. Pre-notification is outside these periods.',
+      cite: 'Regulation (EC) No 139/2004, Art. 10(1), (3) and (4)' },
     { x: nx, y: (rowY(3) + rowY(4)) / 2 + 4, title: 'Outside date and fee',
-      text: 'The outside date, its extension and the reverse termination fee come from the merger agreement, not from any statute. Here the date moves from month 12 to month 15 if only approvals are outstanding, and the buyer pays the fee if the deal has not closed by then.',
-      cite: 'Merger agreement, termination and fee clauses (assumed terms)' },
+      text: 'The outside date, its extension, the reverse termination fee and any ticking fee come from the merger agreement, not from any statute. Here the date moves from month 12 to month 15 if only approvals are outstanding. Whether the buyer then pays the fee depends on the termination right used and the agreement’s trigger. Regulatory fees are typically 3% to 7% of the target’s equity value.',
+      cite: 'Merger agreement, termination and fee clauses (assumed terms) · Wachtell, Takeover Law and Practice 2026 (market range)' },
   ];
 
   return {
@@ -230,20 +230,20 @@ export default function mergerControl(svg, W, opts = {}) {
       { a: 0, b: 2.5, label: 'Filings in five places',
         say: 'After signing, the deal is filed for review in five places: US and EU antitrust, the UK CMA, China SAMR and a foreign-investment screening.' },
       { a: 2.5, b: 5, label: 'Each review on its own clock',
-        say: 'Each review runs on its own statutory clock and the deal cannot close until the last one clears, which at first points to month 6, inside an outside date of month 12.' },
+        say: 'Each statutory clock starts only once the authority accepts the filing, and the deal cannot close until the last review clears. At first this points to month 6, inside an outside date of month 12.' },
       { a: 5, b: 7.5, label: 'A second request in Washington',
         say: 'In month 1.5 the US agencies issue a second request, which holds the waiting period open until 30 days after the parties substantially comply, so expected closing moves to month 9.' },
       { a: 7.5, b: 10.5, label: 'Brussels opens Phase 2',
-        say: 'In month 4.2 the Commission opens Phase 2, which runs 90 working days and can be extended, and expected closing moves to month 10.5.' },
+        say: 'In month 4.2 the Commission opens Phase 2, which runs 90 working days, extendable by up to 35 more, and expected closing moves to month 10.5.' },
       { a: 10.5, b: 13, label: 'The latest view of closing',
-        say: 'The UK, China and the screening clear, so closing in month 10.5 leaves 1.5 months before the outside date, which extends to month 15 if only approvals remain; after that the reverse termination fee is due.' },
+        say: 'The UK, China and the screening clear, so closing in month 10.5 leaves 1.5 months before the outside date, with an extension to month 15 if only approvals remain. Ruth recomputes this margin each time a clock moves.' },
     ],
     result: {
       value: v => closeAt(v), decimals: 1, before: 'Month ', after: '', at: 10.8,
       label: v => [
         'expected closing, inside the outside date of month 12',
         'expected closing, after month 12 but inside the extension to month 15',
-        'expected closing, past the extended date: the reverse termination fee is due',
+        'expected closing, past the extended date: the agreement’s fee clause decides what the buyer owes',
       ][zone(closeAt(v))],
     },
     control: {
@@ -255,7 +255,7 @@ export default function mergerControl(svg, W, opts = {}) {
         const c = closeAt(v), z = zone(c);
         if (z === 0) return `If the Commission decides in month ${fmt(v)}, the deal closes in month ${fmt(c)}, ${fmt(OUTSIDE - c)} months before the outside date of month 12.`;
         if (z === 1) return `If the Commission decides in month ${fmt(v)}, closing misses the outside date of month 12, but only approvals remain, so the date extends to month 15 and the deal closes inside it.`;
-        return `If the Commission decides in month ${fmt(v)}, closing falls after the extended date of month 15, and the buyer owes the reverse termination fee.`;
+        return `If the Commission decides in month ${fmt(v)}, closing falls after the extended date of month 15. Either side can terminate, and the agreement’s fee clause decides whether the buyer owes the reverse termination fee.`;
       },
     },
     notes,

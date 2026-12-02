@@ -1,16 +1,35 @@
 {
   "title": "The 90-day time bar on a demurrage claim",
+  "for": [
+    "trading"
+  ],
   "desc": "Many tanker charters require a demurrage claim to be presented, with its supporting documents, within 90 days of completion of discharge. Here the claim is USD 312,000: 6.5 days at USD 48,000 a day. Checked as documents arrive, missing pumping records are flagged and chased on day 30, received on day 41, and the claim is presented complete on day 48, with 42 days to spare. Assembled only at the end, the same gap surfaces on day 80: the records arrive on day 91, and the claim, presented on day 98, is time-barred.",
   "sources": {
-    "note": "A stylised case. The 90-day period follows common tanker charter forms. The day rate, the USD 312,000 claim, and the 11 days it takes to obtain missing records and the further week for the laytime calculation and invoice are assumed for the example. The time bar is a term of the charter, not a statute, and its exact wording decides each case.",
+    "note": "A stylised case. The 90-day period follows the tanker charter forms cited; other forms and riders differ, and some add a separate notice period of 30 or 60 days. The day rate, the USD 312,000 claim, and the 11 days it takes to obtain missing records and the further week for the laytime calculation and invoice are assumed for the example. The time bar is a term of the charter, not a statute, and its exact wording decides each case.",
     "items": [
       {
         "text": "The Abqaiq [2011] EWCA Civ 1127 (Court of Appeal): BPVOY4 cl. 20.1 releases the charterers unless a claim in writing is presented with all supporting documentation within 90 days of completion of discharge. The purpose is to let the charterers check the claim while the facts are fresh (para 54, citing The Oltenia); the court looks at the substance of what was presented, not too mechanistically (paras 63 to 64).",
         "url": "https://caselaw.nationalarchives.gov.uk/ewca/civ/2011/1127"
       },
       {
-        "text": "The Eagle Valencia [2010] EWCA Civ 713 (Court of Appeal): under Shellvoy 5 cl. 15(3) a demurrage claim not fully and correctly documented within 90 days is extinguished; the notice of readiness is an essential supporting document, and the owners' alternative claim was extinguished (paras 29 to 31).",
+        "text": "The Eagle Valencia [2010] EWCA Civ 713 (Court of Appeal): under Shellvoy 5 cl. 15(3) a demurrage claim not fully and correctly documented within 90 days is extinguished; the notice of readiness is an essential supporting document, and the owners’ alternative claim was extinguished (paras 29 to 31).",
         "url": "https://caselaw.nationalarchives.gov.uk/ewca/civ/2010/713"
+      },
+      {
+        "text": "Kassiopi Maritime v Fal Shipping (The Adventure) [2015] EWHC 318 (Comm), 19 February 2015: amended BPVoy4 cl. 20.1 is not limited to essential supporting documents (para 46); USD 364,847.78 barred.",
+        "url": "https://caselaw.nationalarchives.gov.uk/ewhc/comm/2015/318"
+      },
+      {
+        "text": "Tricon Energy v MTM Trading [2020] EWHC 700 (Comm), 23 March 2020: under an amended Asbatankvoy time bar (paras 6, 8) the failure to produce bills of lading barred the entire claim of USD 56,049.36 (paras 32 to 35).",
+        "url": "https://caselaw.nationalarchives.gov.uk/ewhc/comm/2020/700"
+      },
+      {
+        "text": "The Amalie Essberger [2019] EWHC 3402 (Comm), 11 December 2019: documents listed in the rider must be supplied even if irrelevant (paras 34 to 36); documents need only be received within the 90 days, not with the claim (paras 49 to 50).",
+        "url": "https://caselaw.nationalarchives.gov.uk/ewhc/comm/2019/3402"
+      },
+      {
+        "text": "Euronav v Repsol Trading (The Maria) [2021] EWHC 2565 (Comm), 24 September 2021: under Shellvoy 6 cl. 15(3) the date of completion of discharge is fixed by local time at the discharge port.",
+        "url": "https://egalegal.squarespace.com/case-summaries/euronav-v-repsol-trading"
       },
       {
         "text": "The charter party: the demurrage rate, the laytime terms and the 90-day claims clause."

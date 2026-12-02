@@ -60,7 +60,7 @@ export default function succession(svg, W) {
   const x0s = compact ? [0, 0] : [0, W - colW];
   const courts = [
     { key: 'CH', head: 'Swiss court', side: wide ? 'Last domicile · Art. 86 IPRG' : 'last domicile',
-      law: [wide ? 'Swiss law · Art. 90 IPRG' : 'Swiss law · Art. 90 IPRG',
+      law: [wide ? 'Swiss law · Art. 90 para. 1 IPRG' : 'Swiss law · Art. 90 para. 1 IPRG',
         wide ? 'English law, chosen · Art. 91 IPRG' : 'English law · Art. 91 IPRG'],
       mark: [compact ? 'Reserved 20.0' : 'Reserved share 20.0', 'No reserved share'] },
     { key: 'DE', head: 'German court', side: wide ? 'German national, German assets' : 'German assets',
@@ -208,10 +208,10 @@ export default function succession(svg, W) {
   const [ch, de] = courts;
   const notes = [
     { x: ch.x0 + cw(ch.law[1]) + 16, y: ch.y0 + 12, title: 'Choosing a national law',
-      text: 'A person domiciled in Switzerland may submit the estate by will to the law of a state of nationality; a Swiss citizen cannot use the choice to escape the Swiss reserved shares. The EU Succession Regulation allows the same choice and otherwise applies the law of the last habitual residence. English law has no reserved share, and its 1975 Act helps a child only where the deceased died domiciled in England and Wales.',
-      cite: 'Art. 90, 91 IPRG (as revised, in force since 1 January 2025) · Art. 21, 22 Regulation (EU) No 650/2012 · s. 1(1) Inheritance (Provision for Family and Dependants) Act 1975' },
+      text: 'A person may submit the estate by will or inheritance contract to the law of a state of nationality held when the choice is made or at death; a Swiss citizen cannot use the choice to escape the Swiss reserved shares. The EU Succession Regulation allows the same choice and otherwise applies the law of the last habitual residence. English law has no reserved share; its 1975 Act helps a child only if the deceased died domiciled there.',
+      cite: 'Art. 91 para. 1 IPRG (in force in this form since 1 January 2025) · Art. 21, 22 Regulation (EU) No 650/2012 · s. 1(1) Inheritance (Provision for Family and Dependants) Act 1975' },
     { x: de.x0 + Math.max(cw(de.law[1]), cw(de.law[2])) + 16, y: de.y0 + 12, title: 'A German court and public policy',
-      text: 'Where the last habitual residence is outside the EU, the courts of a member state where assets lie can rule on the whole succession if the deceased was its national. The Federal Court of Justice held that applying chosen English law breaches German public policy at least where it leaves a child no compulsory share independent of need, in a case with a sufficiently strong connection to Germany. Whether this case is connected strongly enough is for the court.',
+      text: 'Where the last habitual residence is outside the EU, a member state where assets lie can rule on the whole succession if the deceased was its national. Germany’s highest court has held that applying chosen English law breaches public policy at least where it leaves a child no compulsory share independent of need, given a sufficiently strong German connection. Whether partial bequests also qualify is for the court.',
       cite: 'Art. 10(1)(a), 35 Regulation (EU) No 650/2012 · BGH, 29 June 2022, IV ZR 110/21' },
     { x: de.xv(RESERVED) + 14, y: de.y0 + 34, title: 'The reserved share',
       text: 'Children inherit in equal shares, so with no spouse each statutory share is a third, 40.0. Since 2023 Swiss law reserves half of it, as German law does, so each child is entitled to 20.0. A child left less can claim the difference: by an action for reduction in Switzerland, or in Germany as a money claim against the other heirs.',
@@ -227,11 +227,11 @@ export default function succession(svg, W) {
       { a: T.will, b: T.law, label: 'The will',
         say: 'The will leaves 96.0 to A, who runs the business in Switzerland, and 12.0 each to B in Germany and C in the United Kingdom. It chooses the law of England and Wales, the law of one of the founder’s nationalities.' },
       { a: T.law, b: T.choice, label: 'Without a choice of law',
-        say: 'Without the choice, a Swiss court applies Swiss law as the law of the last domicile, and so does a German court, because the last habitual residence was in Switzerland. Each child’s reserved share is half of a third, 20.0, so B and C are each 8.0 short.' },
+        say: 'Without the choice, both Swiss and German courts apply Swiss law, as the law of the last domicile and last habitual residence. Each child’s reserved share, half of a third, is 20.0: B and C are each 8.0 short.' },
       { a: T.choice, b: T.award, label: 'With English law chosen',
-        say: 'A Swiss court applies the chosen English law, which has no reserved share. A German court can also rule on the whole estate, and Germany’s highest civil court has refused chosen English law that left a child no compulsory share where the case was closely tied to Germany. There the 16.0 stays open.' },
+        say: 'A Swiss court applies the chosen English law: no reserved share applies. A German court can also rule on the estate; its highest court refuses English law that disinherits a child, not yet a 12.0 bequest. Ruth tracks the open question in both courts.' },
       { a: T.award, b: T.end, label: 'What each court awards',
-        say: 'If B and C sue in Germany and the court finds the connection strong enough, each recovers the 8.0 missing to the Pflichtteil and A keeps 80.0. A Swiss court leaves A 96.0. Leaving each child 20.0 gives the same result in either court.' },
+        say: 'If B and C sue in Germany under public policy, each is owed the missing 8.0, and A keeps 80.0 on paper if enforced in Switzerland. A Swiss court leaves A 96.0; leaving each child 20.0 gives the same result either way.' },
     ],
     result: {
       value: v => openClaims(v), decimals: 1, before: 'CHF ', after: 'm', at: T.choice + 2,

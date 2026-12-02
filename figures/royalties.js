@@ -264,11 +264,11 @@ export default function royalties(svg, W, opts = {}) {
       text: 'The extension restores part of the time spent in regulatory review, but the patent may not run more than 14 years after approval. Approved in July 2017, the product keeps its patent to July 2031. Its 5-year new chemical entity exclusivity ended in July 2022.',
       cite: '35 U.S.C. 156(c)(3) · 21 U.S.C. 355(j)(5)(F)(ii)' },
     { x: X((PATENT + SPC_END) / 2), y: it.barC, title: 'SPC term',
-      text: 'The basic patent was filed in July 2009 and the first EU authorisation came in July 2018. The SPC runs for that 9-year gap less 5 years: 4 years, to July 2033, 15 years after authorisation and within the 5-year maximum. A completed paediatric investigation plan adds 6 months.',
-      cite: 'Reg. (EC) No 469/2009, Art. 13(1) to (3) · Reg. (EC) No 1901/2006, Art. 36(1)' },
+      text: 'The basic patent was filed in July 2009 and the first EU authorisation came in July 2018. The SPC runs for that 9-year gap less 5 years: 4 years, to July 2033, within the 5-year maximum. Six more months follow a completed paediatric plan, applied for by July 2031 and authorised in every Member State.',
+      cite: 'Reg. (EC) No 469/2009, Art. 7(4) and Art. 13(1) to (3) · Reg. (EC) No 1901/2006, Art. 36(1) and (3)' },
     { x: X((PATENT + EU_END) / 2 + .6), y: de.barC, title: 'An SPC at risk',
-      text: 'An SPC is invalid if it was granted although the product is not protected by a basic patent in force. A generic maker has brought a nullity action against the German SPC on that ground. If it succeeds, the SPC is no longer a valid claim under the license, and German royalties end with the patent in July 2029.',
-      cite: 'Reg. (EC) No 469/2009, Arts. 3(a) and 15(1)(a) · license, definition of Valid Claim' },
+      text: 'An SPC is invalid if granted although the product is not protected by a basic patent in force. A generic maker has brought a nullity action against the German SPC, before the Federal Patent Court, appealable to the Federal Court of Justice. The license treats a claim as invalid only once a decision is final, so royalties stop in July 2029 only if the SPC finally falls.',
+      cite: 'Reg. (EC) No 469/2009, Arts. 3(a) and 15(1)(a) · Patentgesetz §§ 16a(2) and 22 · license, definition of Valid Claim' },
   ];
 
   return {
@@ -278,13 +278,13 @@ export default function royalties(svg, W, opts = {}) {
       { a: T.license, b: T.ext, label: 'The royalty term',
         say: 'The license pays royalties country by country until the later of the last valid patent claim covering the product, SPCs included, and the end of regulatory exclusivity. The basic patent expires in July 2029.' },
       { a: T.ext, b: T.reg, label: 'Patents extended',
-        say: 'A US term extension runs to July 2031, 14 years after approval. EU SPCs run to July 2033, and a completed paediatric plan adds 6 months, to January 2034.' },
+        say: 'A US term extension runs to July 2031, 14 years after approval. EU SPCs run to July 2033, and a paediatric extension, if applied for in time, adds 6 months, to January 2034.' },
       { a: T.reg, b: T.term, label: 'Exclusivity ends first',
         say: 'Regulatory exclusivity ended first: US new chemical entity exclusivity in July 2022, EU data and market protection in July 2028. The patents set the royalty term in every market.' },
       { a: T.term, b: T.fix, label: 'Royalties by country',
-        say: 'From January 2027 the fund receives royalties to July 2031 in the US and January 2034 in Germany, France and Italy: USD 606m on the seller’s model.' },
+        say: 'From January 2027 the fund receives royalties to July 2031 in the US and January 2034 in Germany, France and Italy: USD 606m on the seller’s model, which assumes every extension is granted.' },
       { a: T.fix, b: T.end, label: 'The German SPC at risk',
-        say: 'Ruth finds a pending nullity action against the German SPC. If it succeeds, German royalties stop at patent expiry in July 2029, and the fund receives USD 498m, not 606m.' },
+        say: 'Ruth finds a pending nullity action against the German SPC and reads the license’s valid-claim definition. If a final decision ends the SPC, royalties stop at patent expiry in July 2029: USD 498m, not 606m.' },
     ],
     result: {
       value: v => total(v), decimals: 0, before: 'USD ', after: 'm', at: T.fix + .6,
@@ -295,7 +295,7 @@ export default function royalties(svg, W, opts = {}) {
     control: {
       label: 'What if generics enter Germany in',
       min: PATENT, max: EU_END, step: .5, value: FALLS,
-      marks: [{ v: PATENT, label: 'SPC falls' }, { v: EU_END, label: 'SPC upheld' }],
+      marks: [{ v: PATENT, label: 'SPC falls' }, { v: SPC_END, label: 'No extension' }, { v: EU_END, label: 'Extension granted' }],
       format: v => month(half(v)),
       say: v => (deEnd(v) >= EU_END - .25
         ? 'The German SPC is upheld. Royalties run to January 2034 in Germany, France and Italy, and the fund receives USD 606m.'

@@ -29,9 +29,9 @@
   <link rel="stylesheet" href="/ruth-base.css?v=2026-nav1">
   <link rel="stylesheet" href="/site-pages.css?v=2026-fig1">
   <script type="module" src="/waitlist.js?v=2026-nav2"></script>
-  <link rel="stylesheet" href="/examples-page.css?v=2026-fig7">
-  <script>document.documentElement.classList.add('fig-js')</script>
-  <script type="module" src="/examples-figures.js?v=2026-fig13"></script>
+  <link rel="stylesheet" href="/examples-page.css?v=2026-uc6">
+  <script>(()=>{const d=document.documentElement;d.classList.add('fig-js');if(new URLSearchParams(location.search).has('all'))return;const h=location.hash.slice(1).replace(/-\d$/,'');d.dataset.caseView=h&&h!=='examples-index'&&h!=='main'?'case':'index';setTimeout(()=>{if(!d.dataset.navReady)delete d.dataset.caseView},4000)})()</script>
+  <script type="module" src="/examples-figures.js?v=2026-uc6"></script>
 </head>
 <body class="reading-page reading-edition">
 <a class="skip" href="#main">Skip to content</a>
@@ -54,57 +54,79 @@
       <li><svg viewBox="0 0 26 12" aria-hidden="true"><rect y="2" width="26" height="8" fill="var(--fig-accent)"/></svg>What Ruth found</li>
       <li><svg viewBox="0 0 26 12" aria-hidden="true"><circle cx="13" cy="6" r="5.5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>Tap a number for the rule</li>
     </ul>
+    <div class="case-filter" role="group" aria-label="Show use cases for" hidden>
+      <span class="case-filter-label" aria-hidden="true">For</span>
+      <button type="button" data-for="" aria-pressed="true">All</button>
+      <button type="button" data-for="trading" aria-pressed="false">Trading firms</button>
+      <button type="button" data-for="banks" aria-pressed="false">Banks</button>
+      <button type="button" data-for="funds" aria-pressed="false">Funds</button>
+      <button type="button" data-for="insurers" aria-pressed="false">Insurers</button>
+      <button type="button" data-for="industrial" aria-pressed="false">Industrial groups</button>
+      <button type="button" data-for="family" aria-pressed="false">Family offices</button>
+    </div>
+    <p class="case-filter-count" aria-live="polite" hidden></p>
     <nav class="case-index" id="examples-index" aria-label="Use cases">
       <ol>
-        <li><a href="#insolvency-claims"><span class="case-index-num">01</span> Insolvency claims</a></li>
-        <li><a href="#sanctions"><span class="case-index-num">02</span> Sanctions</a></li>
-        <li><a href="#derivatives"><span class="case-index-num">03</span> Derivatives</a></li>
-        <li><a href="#recalls"><span class="case-index-num">04</span> Recalls</a></li>
-        <li><a href="#telecoms"><span class="case-index-num">05</span> Telecoms</a></li>
-        <li><a href="#cyber-exposure"><span class="case-index-num">06</span> Cyber exposure</a></li>
-        <li><a href="#merger-control"><span class="case-index-num">07</span> Merger control</a></li>
-        <li><a href="#humanitarian-aid"><span class="case-index-num">08</span> Humanitarian aid</a></li>
-        <li><a href="#demurrage"><span class="case-index-num">09</span> Demurrage</a></li>
-        <li><a href="#trade-finance"><span class="case-index-num">10</span> Trade finance</a></li>
-        <li><a href="#disputes"><span class="case-index-num">11</span> Disputes</a></li>
-        <li><a href="#governance"><span class="case-index-num">12</span> Governance</a></li>
-        <li><a href="#shareholders"><span class="case-index-num">13</span> Shareholders</a></li>
-        <li><a href="#covenants"><span class="case-index-num">14</span> Covenants</a></li>
-        <li><a href="#force-majeure"><span class="case-index-num">15</span> Force majeure</a></li>
-        <li><a href="#succession"><span class="case-index-num">16</span> Succession</a></li>
-        <li><a href="#royalties"><span class="case-index-num">17</span> Royalties</a></li>
-        <li><a href="#outsourcing"><span class="case-index-num">18</span> Outsourcing</a></li>
+        <li data-for="funds"><a href="#insolvency-claims"><span class="case-index-num">01</span> Insolvency claims</a></li>
+        <li data-for="trading banks"><a href="#sanctions"><span class="case-index-num">02</span> Sanctions</a></li>
+        <li data-for="banks funds"><a href="#derivatives"><span class="case-index-num">03</span> Derivatives</a></li>
+        <li data-for="industrial insurers"><a href="#recalls"><span class="case-index-num">04</span> Recalls</a></li>
+        <li data-for="industrial funds"><a href="#telecoms"><span class="case-index-num">05</span> Telecoms</a></li>
+        <li data-for="insurers"><a href="#cyber-exposure"><span class="case-index-num">06</span> Cyber exposure</a></li>
+        <li data-for="funds"><a href="#merger-control"><span class="case-index-num">07</span> Merger control</a></li>
+        <li data-for="banks"><a href="#humanitarian-aid"><span class="case-index-num">08</span> Humanitarian aid</a></li>
+        <li data-for="trading"><a href="#demurrage"><span class="case-index-num">09</span> Demurrage</a></li>
+        <li data-for="banks trading"><a href="#trade-finance"><span class="case-index-num">10</span> Trade finance</a></li>
+        <li data-for="industrial"><a href="#disputes"><span class="case-index-num">11</span> Disputes</a></li>
+        <li data-for="industrial family"><a href="#governance"><span class="case-index-num">12</span> Governance</a></li>
+        <li data-for="family"><a href="#shareholders"><span class="case-index-num">13</span> Shareholders</a></li>
+        <li data-for="funds banks"><a href="#covenants"><span class="case-index-num">14</span> Covenants</a></li>
+        <li data-for="industrial trading"><a href="#force-majeure"><span class="case-index-num">15</span> Force majeure</a></li>
+        <li data-for="family"><a href="#succession"><span class="case-index-num">16</span> Succession</a></li>
+        <li data-for="funds"><a href="#royalties"><span class="case-index-num">17</span> Royalties</a></li>
+        <li data-for="banks insurers"><a href="#outsourcing"><span class="case-index-num">18</span> Outsourcing</a></li>
       </ol>
     </nav>
   </header>
 
-    <section class="case" id="insolvency-claims" aria-labelledby="case-insolvency-claims">
+    <section class="case" id="insolvency-claims" data-for="funds" aria-labelledby="case-insolvency-claims">
       <p class="case-num" aria-hidden="true">01</p>
       <div class="case-body">
         <h2 id="case-insolvency-claims">Insolvency claims</h2>
-        <p class="case-text">A fund wants to buy trade claims against an insolvent group. Each claim can lose value through set-off, subordination, or a break in the chain of title, and in some courts a preference paid to an earlier holder can still defeat it. Ruth tests every claim for each of these risks under its governing law and keeps the analysis current as the case moves, so the desk prices each claim on its own merits.</p>
+        <p class="case-text">A fund wants to buy trade claims against an insolvent group. The costliest risk does not show in the claim itself: a payment of 1.1 to an earlier holder shortly before the filing can freeze the whole 3.0 claim until it is repaid, and the evidence sits in the debtor’s own list of payments. Set-off, rank and gaps in the chain of title cut value too. Ruth reads every claim against the debtor’s filings and the claims register, watches the dockets, and reprices a claim the day the administrator sues.</p>
         <figure class="case-figure" data-figure="insolvency-claims">
           <div class="fig-plate"><svg class="fig-art" role="img" aria-labelledby="fig-insolvency-claims-title fig-insolvency-claims-desc" xmlns="http://www.w3.org/2000/svg"></svg></div>
           <figcaption>
             <p class="fig-title" id="fig-insolvency-claims-title">Eight claims, four ways to lose value</p>
-            <p class="fig-desc" id="fig-insolvency-claims-desc">A ledger of eight trade claims against an insolvent group, EUR 24.0m at face value. Each claim is tested in turn for set-off, rank, chain of title and preference exposure. The freight claim loses 0.9 because the seller also owes the debtor that amount. The affiliate supplier is also a shareholder, and its 3.6, long deferred, is treated like a shareholder loan and ranks last. The energy claim is at risk because one assignment in its chain of title is missing, and the chemicals claim is exposed for 1.1 that an earlier holder was paid before the filing. Then the case moves: the missing assignment is found, restoring the energy claim. The administrator sues the earlier holder and, as some courts allow, the chemicals claim is disallowed until the 1.1 is repaid. Of 24.0 at face, 16.5 survives the tests, and each claim is priced on its own merits.</p>
+            <p class="fig-desc" id="fig-insolvency-claims-desc">A ledger of eight trade claims against an insolvent group, EUR 24.0m at face value. Each claim is tested in turn for set-off, rank, chain of title and preference exposure. The freight claim loses 0.9 because the seller also owes the debtor that amount. The affiliate supplier is also a shareholder, and its 3.6, deferred for months, is treated like a shareholder loan and ranks last. The energy claim is at risk because one assignment in its chain of title is missing, and the chemicals claim is exposed because an earlier holder was paid 1.1 before the filing. Then the case moves: the missing assignment is found, restoring the energy claim. The administrator sues the earlier holder and, as some courts allow, the whole chemicals claim becomes exposed to disallowance until the 1.1 is repaid. Of 24.0 at face, 16.5 survives the tests, and each claim is priced on its own merits.</p>
             <ol class="fig-steps" aria-label="Steps"></ol>
           </figcaption>
           <details class="fig-sources">
             <summary>Sources and assumptions</summary>
             <div class="fig-sources-body">
-              <p>A stylised case. Amounts in EUR m. The claims, the seller's 0.9 counterclaim, the affiliate's shareholding and the 1.1 payment are assumed for the example; the group's entities are taken to sit in German, Swiss and US proceedings, each claim under the law of its own proceeding.</p>
+              <p>A stylised case. Amounts in EUR m. The claims, the seller’s 0.9 counterclaim, the affiliate’s shareholding and the 1.1 payment are assumed for the example; the group’s entities are taken to sit in German, Swiss and US proceedings, each claim under the law of its own proceeding.</p>
               <ul>
                 <li>Germany: § 406 BGB. The debtor may set off a claim against the old creditor against the new one, unless it acquired the claim knowing of the assignment, or it fell due after that knowledge and later than the assigned claim. <a href="https://www.gesetze-im-internet.de/bgb/__406.html" rel="noopener">Source</a></li>
-                <li>Switzerland: Art. 169 OR. The debtor may raise against the assignee the defences it had against the assignor when it learned of the assignment, including set-off of a counterclaim that falls due no later than the assigned claim. <a href="https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_169" rel="noopener">Source</a></li>
-                <li>Germany: § 39(1) no. 5 InsO. Claims to repay a shareholder loan, or from acts economically equivalent to one, rank after other insolvency claims; § 39(5) exempts a non-managing shareholder holding 10% or less. <a href="https://www.gesetze-im-internet.de/inso/__39.html" rel="noopener">Source</a></li>
+                <li>Switzerland: Art. 169 OR. The debtor may raise against the assignee the defences it had against the assignor when it learned of the assignment; a counterclaim that falls due later can be set off only if it is not due later than the assigned claim. <a href="https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_169" rel="noopener">Source</a></li>
+                <li>Germany: § 39(1) no. 5 InsO. Claims to repay a shareholder loan, or from acts economically equivalent to one, rank behind the claims listed in nos. 1 to 4; § 39(5) exempts a non-managing shareholder holding 10% or less. <a href="https://www.gesetze-im-internet.de/inso/__39.html" rel="noopener">Source</a></li>
                 <li>United States: 11 U.S.C. § 502(d). The court disallows any claim of an entity that is a transferee of a transfer avoidable under, among others, § 547 (preferences), unless the amount has been paid. <a href="https://www.govinfo.gov/content/pkg/USCODE-2023-title11/html/USCODE-2023-title11-chap5-subchapI-sec502.htm" rel="noopener">Source</a></li>
-                <li>In re KB Toys Inc., 736 F.3d 247 (3d Cir. 2013). A trade claim disallowable under § 502(d) in the original claimant's hands stays disallowable in a purchaser's hands. The opinion notes that the district court in the Enron case took a different view, turning on whether the claim was sold or assigned; the point is contested between courts. <a href="https://www2.ca3.uscourts.gov/opinarch/131197p.pdf" rel="noopener">Source</a></li>
+                <li>In re KB Toys Inc., 736 F.3d 247 (3d Cir. 2013). A trade claim disallowable under § 502(d) in the original claimant’s hands stays disallowable in a purchaser’s hands. The opinion notes that the district court in the Enron case took a different view, turning on whether the claim was sold or assigned; the point is contested between courts. <a href="https://www2.ca3.uscourts.gov/opinarch/131197p.pdf" rel="noopener">Source</a></li>
+                <li>Switzerland: Art. 291 SchKG. A person who repays what it received under an avoidable act has its claim revive. <a href="https://www.fedlex.admin.ch/eli/cc/11/529_488_529/de#art_291" rel="noopener">Source</a></li>
               </ul>
               <p class="fig-sources-asof">As of 1 December 2026. Illustrative figures; not legal advice.</p>
             </div>
           </details>
         </figure>
+        <div class="case-how" role="group" aria-labelledby="how-insolvency-claims">
+          <h3 class="case-how-title" id="how-insolvency-claims">How Ruth works here</h3>
+          <dl>
+            <div><dt>Goal</dt><dd>The portfolio manager decides which claims to buy and at what price, often within days.</dd></div>
+            <div><dt>Data</dt><dd><span class="case-how-k">Inside:</span> trade confirmations, transfer agreements, the fund’s pricing model. <span class="case-how-k">Outside:</span> the debtor’s schedules and list of payments, the claims register, court dockets.</dd></div>
+            <div><dt>System</dt><dd>Models read every claim file, trace each transfer, match payments to earlier holders and flag clawback, set-off and gaps in title, each with its source.</dd></div>
+            <div><dt>Advice</dt><dd>When the administrator sues, the chain and evidence are already assembled, so Ruth advises on the claim that day.</dd></div>
+            <div><dt>Control</dt><dd>The fund sets its pricing rules and thresholds; each flag reaches its team for sign-off in the fund’s own tools.</dd></div>
+          </dl>
+        </div>
         <div class="case-nav">
           <span class="case-prev"></span>
           <a class="case-top" href="#examples-index">All use cases</a>
@@ -112,11 +134,11 @@
         </div>
       </div>
     </section>
-    <section class="case" id="sanctions" aria-labelledby="case-sanctions">
+    <section class="case" id="sanctions" data-for="trading banks" aria-labelledby="case-sanctions">
       <p class="case-num" aria-hidden="true">02</p>
       <div class="case-body">
         <h2 id="case-sanctions">Sanctions</h2>
-        <p class="case-text">A commodity trader has cargoes at sea when new sanctions take effect. The EU, UK, and US each test differently who is owned or controlled by a listed person, so a counterparty can be cleared in London and blocked in Brussels. Ruth checks every vessel, counterparty, and route under each regime that applies, and reads the contracts’ exit rights, so the desk knows which cargoes can proceed, which need a license, and which must stop.</p>
+        <p class="case-text">A commodity trader has cargoes at sea when a new listing takes effect. A counterparty owned 30% and 25% by two listed persons counts as owned in the EU and the US, which add the holdings together, but not in the UK, which does not. The answer changes with every listing, share transfer and vessel change. On each listing Ruth reruns the tests for every counterparty, vessel and open contract, with the exit terms beside them, so the desk and compliance know before the cut-off which cargoes proceed, need a licence or stop.</p>
         <figure class="case-figure" data-figure="sanctions">
           <div class="fig-plate"><svg class="fig-art" role="img" aria-labelledby="fig-sanctions-title fig-sanctions-desc" xmlns="http://www.w3.org/2000/svg"></svg></div>
           <figcaption>
@@ -127,11 +149,13 @@
           <details class="fig-sources">
             <summary>Sources and assumptions</summary>
             <div class="fig-sources-body">
-              <p>A stylised case. Counterparty C and its shareholders are invented. The figure shows the ownership tests only; each regime also has a separate control test, and a holding subject to a joint arrangement would change the UK answer.</p>
+              <p>A stylised case. Counterparty C and its shareholders are invented. The figure shows the ownership tests only; each regime also has a separate control test, and a holding under a joint arrangement would change the UK answer. Exactly 50% is owned under the EU freeze and the US rule but not under the UK test.</p>
               <ul>
-                <li>EU: Council of the EU, Update of the EU Best Practices for the effective implementation of restrictive measures, doc 11623/24 (3 July 2024), paras 63 and 64. Ownership is 50% or more of the proprietary rights; the holdings of different listed persons are aggregated, with a worked example of 30% and 25%. Guidance, not binding law. <a href="https://data.consilium.europa.eu/doc/document/ST-11623-2024-INIT/en/pdf" rel="noopener">Source</a></li>
-                <li>UK: OFSI, UK Financial Sanctions FAQs, Russia FAQ 4. Different designated persons' holdings are not aggregated unless, for example, they are subject to a joint arrangement or one designated person controls the rights of another. <a href="https://www.gov.uk/government/publications/uk-financial-sanctions-faqs/uk-financial-sanctions-faqs" rel="noopener">Source</a></li>
-                <li>UK: HM Treasury, Ownership and Control Test in UK Financial Sanctions Regulations, call for evidence (16 February to 20 April 2026), paras 1.5 and 1.13. The current test is more than 50%; aggregation and a 50% or more threshold were under consideration. No outcome had been published by 1 December 2026. <a href="https://www.gov.uk/government/calls-for-evidence/ownership-and-control-test-in-uk-financial-sanctions-regulations" rel="noopener">Source</a></li>
+                <li>EU: Council Regulation (EU) 2025/2037 of 23 October 2025, Art. 1. Since 23 October 2025, Regulation 269/2014 itself treats a person as owning an entity at 50% or more of its proprietary rights or by a majority interest. <a href="https://eur-lex.europa.eu/eli/reg/2025/2037/oj" rel="noopener">Source</a></li>
+                <li>EU: Council of the EU, Update of the EU Best Practices for the effective implementation of restrictive measures, doc 11623/24 (3 July 2024), paras 63 and 67(c). Adding different listed persons’ holdings together is guidance, with a worked example of 30% and 25%; a share transfer shortly before or after a listing is flagged as a sign of retained control. <a href="https://data.consilium.europa.eu/doc/document/ST-11623-2024-INIT/en/pdf" rel="noopener">Source</a></li>
+                <li>EU: Council Regulation (EU) No 833/2014, Art. 5aa(1)(b) and (c). Some transaction bans use "more than 50%" rather than "50% or more". <a href="https://eur-lex.europa.eu/eli/reg/2014/833/oj" rel="noopener">Source</a></li>
+                <li>UK: OFSI, UK Financial Sanctions FAQs, Russia FAQ 4. Different designated persons’ holdings are not aggregated unless, for example, they are subject to a joint arrangement or one designated person controls the rights of another. <a href="https://www.gov.uk/government/publications/uk-financial-sanctions-faqs/uk-financial-sanctions-faqs" rel="noopener">Source</a></li>
+                <li>UK: HM Treasury, Ownership and Control Test in UK Financial Sanctions Regulations, call for evidence (16 February to 20 April 2026), paras 1.5 and 1.13. The call concerned the control test; the government said aggregation and a 50% or more ownership threshold remain under active exploration. An OFSI insights bulletin of 30 June 2026 summarised responses; no change had been announced by 1 December 2026. <a href="https://www.gov.uk/government/calls-for-evidence/ownership-and-control-test-in-uk-financial-sanctions-regulations" rel="noopener">Source</a></li>
                 <li>US: OFAC FAQ 398. The 50 Percent Rule turns on ownership, not control. <a href="https://ofac.treasury.gov/faqs/398" rel="noopener">Source</a></li>
                 <li>US: OFAC FAQ 399. Holdings of blocked persons are aggregated: an entity owned 50% or more in the aggregate by blocked persons is itself blocked. <a href="https://ofac.treasury.gov/faqs/399" rel="noopener">Source</a></li>
                 <li>US: OFAC FAQ 401. The rule also reaches indirect ownership. <a href="https://ofac.treasury.gov/faqs/401" rel="noopener">Source</a></li>
@@ -140,6 +164,16 @@
             </div>
           </details>
         </figure>
+        <div class="case-how" role="group" aria-labelledby="how-sanctions">
+          <h3 class="case-how-title" id="how-sanctions">How Ruth works here</h3>
+          <dl>
+            <div><dt>Goal</dt><dd>The desk and compliance decide, before each cut-off, which cargoes proceed, need a licence or stop.</dd></div>
+            <div><dt>Data</dt><dd><span class="case-how-k">Inside:</span> counterparty and ownership files, open contracts, vessel nominations. <span class="case-how-k">Outside:</span> EU, UK and US lists and guidance, company registers, AIS vessel data.</dd></div>
+            <div><dt>System</dt><dd>On each listing, agents rerun the ownership tests in every regime, match vessels and contracts, and rank the cargoes affected with their exit terms.</dd></div>
+            <div><dt>Advice</dt><dd>Ownership, contracts and facts already sit in one record, so Ruth advises on licences and exits on listing day.</dd></div>
+            <div><dt>Control</dt><dd>Compliance sets the thresholds and escalation rules; no cargo stops or proceeds without its sign-off.</dd></div>
+          </dl>
+        </div>
         <div class="case-nav">
           <a class="case-prev" href="#insolvency-claims"><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg><span class="case-nav-num">01</span> Insolvency claims</a>
           <a class="case-top" href="#examples-index">All use cases</a>
@@ -147,33 +181,44 @@
         </div>
       </div>
     </section>
-    <section class="case" id="derivatives" aria-labelledby="case-derivatives">
+    <section class="case" id="derivatives" data-for="banks funds" aria-labelledby="case-derivatives">
       <p class="case-num" aria-hidden="true">03</p>
       <div class="case-body">
         <h2 id="case-derivatives">Derivatives</h2>
-        <p class="case-text">A bank’s counterparty becomes insolvent with thousands of open trades under dozens of master agreements. No two agreements are quite alike: the 1992 or the 2002 form, automatic termination or not, their own set-off and collateral terms. Ruth reads every agreement, tests whether netting holds under the counterparty’s insolvency law, and shows treasury which trades to close out and what the bank can claim, while the market is still moving.</p>
+        <p class="case-text">A bank’s counterparty becomes insolvent with trades open under three master agreements. The bank is owed 24.6 under two of them and owes 9.7 under the third. Whether it can set one against the other is decided by the documents, not the trades: the 1992 or 2002 form, the Schedule, the automatic termination election, the collateral annex and the netting opinion for the counterparty’s insolvency law. Ruth maps each agreement to its opinion before any filing, watches for the filing, and drafts the close-out notices for sign-off.</p>
         <figure class="case-figure" data-figure="derivatives">
           <div class="fig-plate"><svg class="fig-art" role="img" aria-labelledby="fig-derivatives-title fig-derivatives-desc" xmlns="http://www.w3.org/2000/svg"></svg></div>
           <figcaption>
             <p class="fig-title" id="fig-derivatives-title">Close-out netting under three master agreements</p>
-            <p class="fig-desc" id="fig-derivatives-desc">Thirty-six open trades under three master agreements. When the counterparty files for insolvency, the 1992 agreement with automatic early termination ends at once, and the bank terminates the other two by notice. Each trade is valued as of its agreement’s termination date, the trades under each agreement net to a single amount, and collateral held under a credit support annex reduces the third. The bank has a claim of 24.6 million against the estate under A and C and owes 9.7 million to the estate under B. Whether those amounts can be set off against each other turns on the contracts and the insolvency law.</p>
+            <p class="fig-desc" id="fig-derivatives-desc">Thirty-six open trades under three master agreements: A and C on the 2002 form, B on the 1992 form. When the counterparty files for insolvency, agreement B, which elected automatic early termination, ends at once, and the bank terminates the other two by notice. Each trade is valued as of its agreement’s termination date, the trades under each agreement net to a single amount, and collateral held under a credit support annex reduces the third. The bank has a claim of 24.6 million against the estate under A and C and owes 9.7 million to the estate under B. Whether those amounts can be set off against each other turns on the set-off clause in A, the contracts and the insolvency law.</p>
             <ol class="fig-steps" aria-label="Steps"></ol>
           </figcaption>
           <details class="fig-sources">
             <summary>Sources and assumptions</summary>
             <div class="fig-sources-body">
-              <p>A stylised case. Amounts in USD m. The trades, the elections in each Schedule, the collateral and the day-3 notices are assumed for the example. ISDA publishes its forms to members; the clauses quoted here were read in copies filed as exhibits with the US Securities and Exchange Commission.</p>
+              <p>A stylised case. Amounts in USD m. The trades, the elections in each Schedule, the collateral, the day-3 notices and the form of each agreement (A and C 2002, B 1992) are assumed for the example. ISDA publishes its forms to members; the clauses quoted here were read in copies filed as exhibits with the US Securities and Exchange Commission.</p>
               <ul>
                 <li>ISDA Master Agreement, 1992 form, Section 6(a). If Automatic Early Termination is specified in the Schedule, an Early Termination Date occurs immediately on the listed insolvency events, and for a petition as of the time immediately preceding it. <a href="https://www.sec.gov/Archives/edgar/data/1071246/000128269510000034/exhibit_10-1.htm" rel="noopener">Source</a></li>
-                <li>ISDA Master Agreement, 2002 form, Sections 6(a) and 6(f). Termination by notice of not more than 20 days, or automatically if elected; the non-defaulting party may reduce an Early Termination Amount by setting off Other Amounts payable to the other party, whether or not arising under the agreement. <a href="https://www.sec.gov/Archives/edgar/data/927003/000155837020003790/ex-10d2.htm" rel="noopener">Source</a></li>
+                <li>ISDA Master Agreement, 2002 form, Sections 6(a) and 6(f). Termination by notice of not more than 20 days, or automatically if elected; the non-defaulting party may reduce an Early Termination Amount by setting off Other Amounts payable to the other party, whether or not arising under the agreement. The 1992 form has no Section 6(f). <a href="https://www.sec.gov/Archives/edgar/data/927003/000155837020003790/ex-10d2.htm" rel="noopener">Source</a></li>
                 <li>United States: 11 U.S.C. § 560. The exercise of a contractual right to terminate swap agreements on insolvency, or to offset or net out termination values under one or more of them, is not stayed, avoided or otherwise limited by the Bankruptcy Code or a court order. <a href="https://www.govinfo.gov/content/pkg/USCODE-2023-title11/html/USCODE-2023-title11-chap5-subchapIII-sec560.htm" rel="noopener">Source</a></li>
-                <li>United States: 11 U.S.C. § 553(a). The Code does not affect a creditor's right to offset a mutual debt owed to the debtor against its claim, where both arose before the case, subject to listed exceptions. <a href="https://www.govinfo.gov/content/pkg/USCODE-2023-title11/html/USCODE-2023-title11-chap5-subchapIII-sec553.htm" rel="noopener">Source</a></li>
+                <li>United States: 11 U.S.C. § 561. A master netting agreement participant’s contractual right to terminate, liquidate and offset or net across the agreement’s covered contracts is protected in the same way. <a href="https://www.law.cornell.edu/uscode/text/11/561" rel="noopener">Source</a></li>
+                <li>United States: 11 U.S.C. § 553(a). The Code does not affect a creditor’s right to offset a mutual debt owed to the debtor against its claim, where both arose before the case, subject to listed exceptions. <a href="https://www.govinfo.gov/content/pkg/USCODE-2023-title11/html/USCODE-2023-title11-chap5-subchapIII-sec553.htm" rel="noopener">Source</a></li>
                 <li>Germany: § 104(3) and (4) InsO. Transactions combined under a master agreement that can only be terminated as a whole count as one transaction, and the parties may agree that termination takes effect on a filing, before proceedings open. <a href="https://www.gesetze-im-internet.de/inso/__104.html" rel="noopener">Source</a></li>
               </ul>
               <p class="fig-sources-asof">As of 1 December 2026. Illustrative figures; not legal advice.</p>
             </div>
           </details>
         </figure>
+        <div class="case-how" role="group" aria-labelledby="how-derivatives">
+          <h3 class="case-how-title" id="how-derivatives">How Ruth works here</h3>
+          <dl>
+            <div><dt>Goal</dt><dd>Credit and legal must close out and net the right trades under the right agreement within days of a default.</dd></div>
+            <div><dt>Data</dt><dd><span class="case-how-k">Inside:</span> master agreements, Schedules, collateral annexes, trade and margin data. <span class="case-how-k">Outside:</span> netting opinions, insolvency filings and dockets in the counterparty’s country.</dd></div>
+            <div><dt>System</dt><dd>Models extract each agreement’s elections and map them to the netting opinion for the counterparty’s law; agents watch the dockets for a filing.</dd></div>
+            <div><dt>Advice</dt><dd>Each agreement is mapped before any default, so Ruth advises on set-off and drafts the close-out notices the day of the filing.</dd></div>
+            <div><dt>Control</dt><dd>Credit sees one view per counterparty; no notice goes out without the bank’s sign-off.</dd></div>
+          </dl>
+        </div>
         <div class="case-nav">
           <a class="case-prev" href="#sanctions"><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg><span class="case-nav-num">02</span> Sanctions</a>
           <a class="case-top" href="#examples-index">All use cases</a>
@@ -181,31 +226,44 @@
         </div>
       </div>
     </section>
-    <section class="case" id="recalls" aria-labelledby="case-recalls">
+    <section class="case" id="recalls" data-for="industrial insurers" aria-labelledby="case-recalls">
       <p class="case-num" aria-hidden="true">04</p>
       <div class="case-body">
         <h2 id="case-recalls">Recalls</h2>
-        <p class="case-text">A carmaker recalls vehicles over a faulty part and charges the cost to the group that supplied it. Whether the group can recover from its own suppliers depends on each contract’s caps, warranty periods, and rules on reporting defects, which under German or Swiss law can require notice within days. Ruth maps every contract in the chain and the evidence each claim needs, so the group ends up paying only its own share.</p>
+        <p class="case-text">A carmaker recalls vehicles over a faulty part and charges EUR 40.0m to the group that supplied it. Most of that can be passed on to the group’s own suppliers, but each supply contract requires notice of a defect within days, and under German or Swiss law late notice can cost the claim. Reported by hand on day 12, the group carries 32.0. Notified on day 2, it pays only its own 6.0. Ruth tracks every contract’s clock from the day a defect is found and drafts each notice for sign-off.</p>
         <figure class="case-figure" data-figure="recalls">
           <div class="fig-plate"><svg class="fig-art" role="img" aria-labelledby="fig-recalls-title fig-recalls-desc" xmlns="http://www.w3.org/2000/svg"></svg></div>
           <figcaption>
             <p class="fig-title" id="fig-recalls-title">A recall cost traced back up the supply chain</p>
-            <p class="fig-desc" id="fig-recalls-desc">A carmaker charges a EUR 40.0m recall to its tier-1 supplier group. Root cause analysis splits the cost: 26.0 for a sensor from Supplier B, 8.0 for a housing from Supplier A, and 6.0 for the group's own assembly. Each supplier contract is tested: the caps of 30.0 and 10.0 cover each share, the affected vehicles are within the warranty terms, the root cause and part traceability are documented, and each contract requires notice within 5 days of discovering the defect. If the defect is found by hand and notice to Supplier B goes out on day 12, that claim is lost and the group bears 32.0. Flagged when the defect is found, notice goes out on day 2, and each party bears its own share: the group 6.0, Supplier A 8.0, Supplier B 26.0.</p>
+            <p class="fig-desc" id="fig-recalls-desc">A carmaker charges a EUR 40.0m recall to its tier-1 supplier group. Root cause analysis splits the cost: 26.0 for a sensor from Supplier B, 8.0 for a housing from Supplier A, and 6.0 for the group’s own assembly. Each supplier contract is tested: the caps of 30.0 and 10.0 cover each share, the affected vehicles are within the warranty terms, the root cause and part traceability are documented, and each contract requires notice within 5 days of discovering the defect. If the defect is found by hand and notice to Supplier B goes out on day 12, that claim is lost and the group bears 32.0. Flagged when the defect is found, notice goes out on day 2, and each party bears its own share: the group 6.0, Supplier A 8.0, Supplier B 26.0.</p>
             <ol class="fig-steps" aria-label="Steps"></ol>
           </figcaption>
           <details class="fig-sources">
             <summary>Sources and assumptions</summary>
             <div class="fig-sources-body">
-              <p>A stylised case. Amounts in EUR m. The 5-day notice period, the caps and the warranty terms are contract terms assumed for the example; statutes supply the default rule where a contract is silent.</p>
+              <p>A stylised case. Amounts in EUR m. The 5-day notice period, the caps and the warranty terms are contract terms assumed for the example, and the contracts are assumed to end a claim reported after the 5 days; statutes supply the default rule where a contract is silent. The fraud carve-outs and the need for fault or a valid cost clause mean a late notice is not the only way a recall claim can fail.</p>
               <ul>
-                <li>Germany: § 377 HGB. In a sale that is commercial for both sides, the buyer must inspect goods and report a defect without undue delay; a hidden defect must be reported without undue delay once discovered. Otherwise the goods count as approved. <a href="https://www.gesetze-im-internet.de/hgb/__377.html" rel="noopener">Source</a></li>
+                <li>Germany: § 377 HGB. In a sale that is commercial for both sides, the buyer must inspect goods and report a defect without undue delay; a hidden defect must be reported without undue delay once discovered, and sending the notice in time suffices. The approval rule does not apply to a defect the seller fraudulently concealed. <a href="https://www.gesetze-im-internet.de/hgb/__377.html" rel="noopener">Source</a></li>
                 <li>Switzerland: Art. 201 OR. The buyer must examine the goods as soon as practicable and give notice of defects immediately; a hidden defect must be notified immediately on discovery. Otherwise the goods count as accepted. <a href="https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_201" rel="noopener">Source</a></li>
+                <li>Switzerland: Art. 203 OR. The notice rule does not apply where the seller deceived the buyer intentionally. <a href="https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_203" rel="noopener">Source</a></li>
+                <li>Switzerland: Art. 100(1) OR. An advance exclusion of liability for intent or gross negligence is void. <a href="https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_100" rel="noopener">Source</a></li>
+                <li>Switzerland: BGE 133 III 335 (19 February 2007). The notice rule of Art. 201 OR applies to damages claims founded on the defect. <a href="https://mcp.opencaselaw.ch/entscheid/bge_133%20III%20335" rel="noopener">Source</a></li>
                 <li>The supply contracts: liability caps of 30.0 (sensor) and 10.0 (housing), warranty terms of 36 and 24 months, and notice within 5 days of discovering a defect.</li>
               </ul>
               <p class="fig-sources-asof">As of 1 December 2026. Illustrative figures; not legal advice.</p>
             </div>
           </details>
         </figure>
+        <div class="case-how" role="group" aria-labelledby="how-recalls">
+          <h3 class="case-how-title" id="how-recalls">How Ruth works here</h3>
+          <dl>
+            <div><dt>Goal</dt><dd>Claims and procurement must pass recall costs on to suppliers before each contract’s notice period ends.</dd></div>
+            <div><dt>Data</dt><dd><span class="case-how-k">Inside:</span> supply contracts, purchase orders, part numbers, quality reports. <span class="case-how-k">Outside:</span> the carmaker’s recall notice, authorities’ recall databases, each contract’s governing law.</dd></div>
+            <div><dt>System</dt><dd>The system links each faulty part to its supplier contracts, reads each notice term and starts every clock on the day a defect is found.</dd></div>
+            <div><dt>Advice</dt><dd>Contract, part and defect are already linked, so Ruth advises on each notice and claim within hours.</dd></div>
+            <div><dt>Control</dt><dd>Quality and legal approve each notice before it goes; the deadlines show in the group’s own tools.</dd></div>
+          </dl>
+        </div>
         <div class="case-nav">
           <a class="case-prev" href="#derivatives"><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg><span class="case-nav-num">03</span> Derivatives</a>
           <a class="case-top" href="#examples-index">All use cases</a>
@@ -213,31 +271,42 @@
         </div>
       </div>
     </section>
-    <section class="case" id="telecoms" aria-labelledby="case-telecoms">
+    <section class="case" id="telecoms" data-for="industrial funds" aria-labelledby="case-telecoms">
       <p class="case-num" aria-hidden="true">05</p>
       <div class="case-body">
         <h2 id="case-telecoms">Telecoms</h2>
-        <p class="case-text">An international telecoms group owns operators in several countries, each under its own licenses and regulator. Selling a stake or sharing a network can require a regulator’s prior consent, trigger foreign-investment reviews, and give lenders and suppliers rights on a change of control. Ruth keeps every license condition and contract term in one record and shows what a proposed deal touches in each country, so the group knows every consent it needs before it signs.</p>
+        <p class="case-text">An international telecoms group agrees to sell 60% of a sub-holding above three of its operators. No operator’s shares change hands, yet the deal needs 14 consents from regulators, foreign-investment reviews, lenders and suppliers, because each licence and contract has its own test of indirect control. Change the stake or the structure, or let a national rule change, and the count moves. Ruth holds each document’s test as a rule, runs every deal variant against it, and keeps the consents and timetable current for the group’s counsel to sign off.</p>
         <figure class="case-figure" data-figure="telecoms">
           <div class="fig-plate"><svg class="fig-art" role="img" aria-labelledby="fig-telecoms-title fig-telecoms-desc" xmlns="http://www.w3.org/2000/svg"></svg></div>
           <figcaption>
             <p class="fig-title" id="fig-telecoms-title">What one deal touches across six operators</p>
-            <p class="fig-desc" id="fig-telecoms-desc">A group structure: a listed parent, a holding company, two sub-holdings, and six operating companies, each licensed in its own country. An investor agrees to buy 60% of Sub-holding 2. Control of the three operators beneath it, in Countries C, D and E, passes indirectly, while the operators in Countries A, B and F are untouched. Reading each licence, financing and supply contract shows what the deal needs: the regulator's consent in all three countries, foreign-investment reviews in C and E, lenders' consent at C, at E and under the group facility's disposal clause, and six suppliers' change-of-control consents. In all, 14 consents to obtain before signing.</p>
+            <p class="fig-desc" id="fig-telecoms-desc">A group structure: a listed parent, a holding company, two sub-holdings, and six operating companies, each licensed in its own country. An investor agrees to buy 60% of Sub-holding 2. Control of the three operators beneath it, in Countries C, D and E, passes indirectly, while the operators in Countries A, B and F are untouched. Reading each licence, financing and supply contract against the deal shows what it needs: the regulator’s consent in all three countries, foreign-investment reviews in C and E, lenders’ consent at C, at E and under the group facility’s disposal clause, and six suppliers’ change-of-control consents. In all, 14 consents to obtain before signing, recalculated whenever the stake, the structure or a rule changes.</p>
             <ol class="fig-steps" aria-label="Steps"></ol>
           </figcaption>
           <details class="fig-sources">
             <summary>Sources and assumptions</summary>
             <div class="fig-sources-body">
-              <p>An illustrative group: no facts about any real country, regulator or operator. Which consents a deal needs turns on each licence, contract and national regime; the 25% and 50% thresholds used in the what-if are assumptions for the example.</p>
+              <p>An illustrative group: no facts about any real country, regulator or operator. Which consents a deal needs turns on each licence, contract and national regime; the 25% and 50% thresholds used in the what-if are assumptions for the example. The EU’s revised screening regulation, Regulation (EU) 2026/1386, repeals Regulation (EU) 2019/452 and applies from 17 January 2028; national regimes apply until then.</p>
               <ul>
-                <li>UK: National Security and Investment Act 2021, s. 8(2). A person gains control of a qualifying entity when their shareholding rises from 25% or less to more than 25%, from 50% or less to more than 50%, or from less than 75% to 75% or more. Cited as one example of a foreign-investment regime; others set different thresholds and sectors. <a href="https://www.legislation.gov.uk/ukpga/2021/25/section/8" rel="noopener">Source</a></li>
+                <li>UK: National Security and Investment Act 2021, s. 8(2), (5), (6) and (8). A person gains control of a qualifying entity by crossing 25%, 50% or 75% of shares or votes, by acquiring the power to secure or block resolutions, or by acquiring an interest or right that allows material influence over the entity’s policy. Cited as one example of a foreign-investment regime; others set different thresholds and sectors. <a href="https://www.legislation.gov.uk/ukpga/2021/25/section/8" rel="noopener">Source</a></li>
+                <li>EU: Regulation (EU) 2026/1386 of the European Parliament and of the Council on the screening of foreign investments in the Union, repealing Regulation (EU) 2019/452. Adopted 17 June 2026 and published in the Official Journal on 26 June 2026; member states must bring national regimes into compliance by 17 January 2028. <a href="https://eur-lex.europa.eu/eli/reg/2026/1386/oj/eng" rel="noopener">Source</a></li>
                 <li>The licences, financings and supply contracts of Opcos C, D and E: change-of-control clauses that reach control held indirectly, through Sub-holding 2.</li>
-                <li>The group facility agreement: an undertaking not to dispose of assets, including shares in subsidiaries, without the lenders' consent.</li>
+                <li>The group facility agreement: an undertaking not to dispose of assets, including shares in subsidiaries, without the lenders’ consent.</li>
               </ul>
               <p class="fig-sources-asof">As of 1 December 2026. Illustrative figures; not legal advice.</p>
             </div>
           </details>
         </figure>
+        <div class="case-how" role="group" aria-labelledby="how-telecoms">
+          <h3 class="case-how-title" id="how-telecoms">How Ruth works here</h3>
+          <dl>
+            <div><dt>Goal</dt><dd>M&amp;A and legal need the full list of consents and a reliable timetable for each deal structure.</dd></div>
+            <div><dt>Data</dt><dd><span class="case-how-k">Inside:</span> licences, financing and supply contracts, the group structure. <span class="case-how-k">Outside:</span> telecoms and foreign-investment rules in each country, regulators’ decisions and published practice.</dd></div>
+            <div><dt>System</dt><dd>Each document’s change-of-control test is held as a rule; the system runs every deal variant against all of them and counts the consents.</dd></div>
+            <div><dt>Advice</dt><dd>When the structure or a national rule changes, Ruth advises on the new consent map that day, without a fresh review.</dd></div>
+            <div><dt>Control</dt><dd>The group’s counsel signs off the consent list and filings; every rule shows its source.</dd></div>
+          </dl>
+        </div>
         <div class="case-nav">
           <a class="case-prev" href="#recalls"><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg><span class="case-nav-num">04</span> Recalls</a>
           <a class="case-top" href="#examples-index">All use cases</a>
@@ -245,31 +314,43 @@
         </div>
       </div>
     </section>
-    <section class="case" id="cyber-exposure" aria-labelledby="case-cyber-exposure">
+    <section class="case" id="cyber-exposure" data-for="insurers" aria-labelledby="case-cyber-exposure">
       <p class="case-num" aria-hidden="true">06</p>
       <div class="case-body">
         <h2 id="case-cyber-exposure">Cyber exposure</h2>
-        <p class="case-text">A major cyber attack hits thousands of an insurer’s policyholders at once. Whether claims are paid can turn on exclusions for state-backed attacks, and on who is found responsible, which may take months to establish. Ruth reads every affected policy and applies its exclusions, limits, and aggregation terms to the facts as they emerge, so claims and reserving teams see, policy by policy, what is covered, excluded, or still open.</p>
+        <p class="case-text">A ransomware attack through a shared software supplier hits 84 of an insurer’s 120 cyber policyholders. Whether each claim is paid turns on the policy’s own wording: whether state-backed attacks are excluded, whose attribution counts, when the insurer may stop waiting for it, and how related losses are counted. Months later USD 5.3m is still open, because six wordings look to a government that has said nothing. Ruth reads every wording against the facts as they emerge and watches each government that counts, so claims and reserving see each policy’s status.</p>
         <figure class="case-figure" data-figure="cyber-exposure">
           <div class="fig-plate"><svg class="fig-art" role="img" aria-labelledby="fig-cyber-exposure-title fig-cyber-exposure-desc" xmlns="http://www.w3.org/2000/svg"></svg></div>
           <figcaption>
             <p class="fig-title" id="fig-cyber-exposure-title">One attack, policy by policy</p>
-            <p class="fig-desc" id="fig-cyber-exposure-desc">An insurer holds 120 cyber policies. On day 0 ransomware spreads through a shared software supplier and hits 84 policyholders. Reading each policy: 44 cover the loss, 10 do not, and 30 exclude state-backed attacks, so they stay open. On day 20 the same malware is found in every case: one event, so each covered loss is capped by one limit. Of USD 52.4m claimed, USD 41.8m is payable and USD 10.6m lies above limits. On day 140 a government attributes the attack to a state. 24 open policies resolve to excluded; 6 stay open because their wording looks first to attribution by the government of the state where the affected systems are located, and none has been made. Result: 44 covered (USD 41.8m payable), 34 excluded (USD 27.9m), 6 open (USD 5.3m), 36 without loss. Illustrative figures.</p>
+            <p class="fig-desc" id="fig-cyber-exposure-desc">An insurer holds 120 cyber policies. On day 0 ransomware spreads through a shared software supplier and hits 84 policyholders. Reading each policy: 44 cover the loss, 10 do not, and 30 exclude state-backed attacks, so they stay open. On day 20 the same malware is found in every case, and under each policy’s own event clause, the related losses count as one event, so each covered loss is capped by that policy’s limit. Of USD 52.4m claimed, USD 41.8m is payable and USD 10.6m lies above limits. On day 140 a government attributes the attack to a state. 24 open policies resolve to excluded; 6 stay open because their wording looks first to attribution by the government of the state where the affected systems are located, and none has been made. Result: 44 covered (USD 41.8m payable), 34 excluded (USD 27.9m), 6 open (USD 5.3m), 36 without loss. Illustrative figures.</p>
             <ol class="fig-steps" aria-label="Steps"></ol>
           </figcaption>
           <details class="fig-sources">
             <summary>Sources and assumptions</summary>
             <div class="fig-sources-body">
-              <p>A stylised book of policies. The insurer, policyholders, amounts and wordings are invented. The event and limit terms are assumed policy terms; the attribution wordings follow the two LMA model clauses cited, which are market clauses and bind only where a policy adopts them.</p>
+              <p>A stylised book of policies. The insurer, policyholders, amounts and wordings are invented. The event and limit terms are assumed policy terms, and no widespread-event endorsement or reinsurance aggregation is applied. The attribution wordings follow the LMA model clauses cited, which bind only where a policy adopts them.</p>
               <ul>
                 <li>Lloyd’s Market Bulletin Y5381, State backed cyber-attack exclusions (17 August 2022). From 31 March 2023, standalone cyber-attack policies in risk codes CY and CZ must, unless Lloyd’s agrees otherwise, exclude war and state-backed cyber-attacks that significantly impair a state’s ability to function or its security capabilities, and set out a robust basis for attribution. <a href="https://assets.lloyds.com/media/e9a4058c-4c25-48d6-99d3-0c466987e099/Y5381%20Market%20Bulletin%20-%20Cyber-attack%20exclusions.pdf" rel="noopener">Source</a></li>
-                <li>LMA5567 War, Cyber War and Cyber Operation Exclusion No. 4 (25 November 2021), paras 3 to 6: the insurer bears the burden of proof; attribution by the government of the state where the affected system is located is the primary but not exclusive factor; pending it, the insurer may rely on an objectively reasonable inference and no loss is paid. <a href="https://lmalloyds.com/wp-content/uploads/2025/10/LMA5567-WarCyberWarandCyberOperationExclusionNo4.pdf" rel="noopener">Source</a></li>
+                <li>Lloyd’s Market Bulletin Y5433, State backed cyber attack wordings (14 May 2024). Updates Y5381 and sets out the clause types Lloyd’s accepts; two types are withdrawn, from 1 July 2024 and 1 January 2025. <a href="https://assets.lloyds.com/media/6715b794-2ffd-40f7-b1c5-bcc02ca2e29b/Y5433%20-%20State%20backed%20cyber%20attack%20wordings.pdf" rel="noopener">Source</a></li>
+                <li>LMA5567 War, Cyber War and Cyber Operation Exclusion No. 4 (25 November 2021), paras 3 to 6: the insurer bears the burden of proof; attribution by the government of the state where the affected system is located is the primary but not exclusive factor; pending it, the insurer may rely on an objectively reasonable inference and no loss is paid; if that government is unreasonably slow, silent or unable to attribute, the insurer may prove attribution by other evidence. <a href="https://lmalloyds.com/wp-content/uploads/2025/10/LMA5567-WarCyberWarandCyberOperationExclusionNo4.pdf" rel="noopener">Source</a></li>
                 <li>LMA5567A (18 January 2023), para 2: the insured and insurer consider the objectively reasonable evidence available to them, which may include formal attribution by the government of the state where the affected system is located; the insurer’s burden of proof is unchanged. <a href="https://lmalloyds.com/wp-content/uploads/2025/09/LMA5567A.pdf" rel="noopener">Source</a></li>
+                <li>Insurance Business, report on cyber aggregation clauses and a supplier breach (24 October 2026): supplier and customer policies are assessed separately. <a href="https://www.insurancebusinessmag.com/au/news/cyber/connectwise-breach-puts-cyber-aggregation-clauses-to-the-test-594723.aspx" rel="noopener">Source</a></li>
               </ul>
               <p class="fig-sources-asof">As of 1 December 2026. Illustrative figures; not legal advice.</p>
             </div>
           </details>
         </figure>
+        <div class="case-how" role="group" aria-labelledby="how-cyber-exposure">
+          <h3 class="case-how-title" id="how-cyber-exposure">How Ruth works here</h3>
+          <dl>
+            <div><dt>Goal</dt><dd>Claims and reserving decide, policy by policy, what is paid and what is held while attribution is open.</dd></div>
+            <div><dt>Data</dt><dd><span class="case-how-k">Inside:</span> policy wordings, endorsements, claim files, exposure data. <span class="case-how-k">Outside:</span> government attribution statements, security advisories, court decisions on war exclusions.</dd></div>
+            <div><dt>System</dt><dd>Models read each wording’s exclusion, attribution and aggregation terms; agents watch the governments that count and update each policy’s status.</dd></div>
+            <div><dt>Advice</dt><dd>The terms are already extracted, so when a government attributes the attack, Ruth advises on every affected wording at once.</dd></div>
+            <div><dt>Control</dt><dd>Claims handlers decide each claim; reserving sees the basis for each status and signs off every change.</dd></div>
+          </dl>
+        </div>
         <div class="case-nav">
           <a class="case-prev" href="#telecoms"><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg><span class="case-nav-num">05</span> Telecoms</a>
           <a class="case-top" href="#examples-index">All use cases</a>
@@ -277,33 +358,44 @@
         </div>
       </div>
     </section>
-    <section class="case" id="merger-control" aria-labelledby="case-merger-control">
+    <section class="case" id="merger-control" data-for="funds" aria-labelledby="case-merger-control">
       <p class="case-num" aria-hidden="true">07</p>
       <div class="case-body">
         <h2 id="case-merger-control">Merger control</h2>
-        <p class="case-text">An event-driven fund holds a large position in a cross-border takeover. Whether and when the deal closes depends on merger and foreign-investment reviews in several countries, each running on its own clock. Ruth tracks every review and every statement the authorities publish against the merger agreement’s conditions, outside date, and termination fees, so the desk sizes and hedges the position on the latest view of the risk.</p>
+        <p class="case-text">An event-driven fund holds a large position in a takeover under review in five places. The headline review periods are known; the real margin is not, because clocks start only once filings are accepted, a US second request has no fixed end, and EU Phase 2 can be extended. Here a 6-month timetable becomes 10.5 months against a 12-month outside date, and what is owed after that turns on the agreement’s termination and fee wording. Ruth recomputes the margin each time an authority or a party publishes a step, so the desk reprices that day.</p>
         <figure class="case-figure" data-figure="merger-control">
           <div class="fig-plate"><svg class="fig-art" role="img" aria-labelledby="fig-merger-control-title fig-merger-control-desc" xmlns="http://www.w3.org/2000/svg"></svg></div>
           <figcaption>
             <p class="fig-title" id="fig-merger-control-title">Five reviews, one outside date</p>
-            <p class="fig-desc" id="fig-merger-control-desc">A cross-border takeover is filed for review in five places, each on its own clock: US antitrust under the HSR Act (a 30-day initial waiting period), EU merger control (Phase 1 of 25 working days), the UK CMA (Phase 1 of 40 working days), China SAMR (phases of 30, 90 and 60 days), and a foreign-investment screening. At first, closing is expected in month 6, against an outside date in month 12. In month 1.5 Washington issues a second request, which has no fixed end: expected closing moves to month 9. In month 4.2 Brussels opens Phase 2 (90 working days, extendable): it moves to month 10.5. The UK, China and the screening clear. Latest view: closing in month 10.5, 1.5 months before the outside date, which extends to month 15 if only approvals remain; after that the reverse termination fee is due. Illustrative deal and dates.</p>
+            <p class="fig-desc" id="fig-merger-control-desc">A cross-border takeover is filed for review in five places, each on its own clock: US antitrust under the HSR Act (a 30-day initial waiting period), EU merger control (Phase 1 of 25 working days), the UK CMA (Phase 1 of 40 working days), China SAMR (phases of 30, 90 and 60 days), and a foreign-investment screening. Each clock starts only once the authority accepts the filing. At first, closing is expected in month 6, against an outside date in month 12. In month 1.5 Washington issues a second request, which has no fixed end: expected closing moves to month 9. In month 4.2 Brussels opens Phase 2 (90 working days, extendable): it moves to month 10.5. The UK, China and the screening clear. Latest view: closing in month 10.5, 1.5 months before the outside date, which extends to month 15 if only approvals remain; after that either side can terminate, and the agreement’s fee clause decides whether the buyer owes the reverse termination fee. Illustrative deal and dates.</p>
             <ol class="fig-steps" aria-label="Steps"></ol>
           </figcaption>
           <details class="fig-sources">
             <summary>Sources and assumptions</summary>
             <div class="fig-sources-body">
-              <p>An illustrative deal. Months are counted from signing. The outside date, its extension to month 15 and the reverse termination fee are assumed terms of the merger agreement. Review periods run in working days or calendar days as each statute says; the months shown are approximations.</p>
+              <p>An illustrative deal. Months are counted from signing. The outside date, its extension to month 15 and the reverse termination fee are assumed terms of the merger agreement. Review periods run in working days or calendar days as each statute says; the months shown are approximations, and the figure’s month 6 assumes filings accepted soon after signing.</p>
               <ul>
-                <li>EU: Regulation (EC) No 139/2004, Art. 10(1). Phase 1 decisions within 25 working days of notification, 35 where a member state requests a referral or the parties offer commitments. <a href="https://eur-lex.europa.eu/eli/reg/2004/139/oj" rel="noopener">Source</a></li>
-                <li>EU: Regulation (EC) No 139/2004, Art. 10(3). A Phase 2 decision within 90 working days of opening proceedings; the period can be extended. <a href="https://eur-lex.europa.eu/eli/reg/2004/139/oj" rel="noopener">Source</a></li>
+                <li>EU: Regulation (EC) No 139/2004, Art. 10(1). Phase 1 decisions within 25 working days of a complete notification, 35 where a member state requests a referral or the parties offer commitments. <a href="https://eur-lex.europa.eu/eli/reg/2004/139/oj" rel="noopener">Source</a></li>
+                <li>EU: Regulation (EC) No 139/2004, Art. 10(3) and (4). A Phase 2 decision within 90 working days of opening proceedings; 105 where commitments are offered 55 working days or more after opening (it stays at 90 for earlier commitments); up to 20 working days more at the parties’ request or with their agreement; the periods are suspended where the parties are responsible for delay. <a href="https://eur-lex.europa.eu/eli/reg/2004/139/oj" rel="noopener">Source</a></li>
                 <li>US: 15 U.S.C. § 18a(b)(1) and (e)(2). A 30-day initial waiting period (15 days for a cash tender offer); a request for additional information extends it until 30 days (10 for a cash tender offer) after substantial compliance. <a href="https://www.law.cornell.edu/uscode/text/15/18a" rel="noopener">Source</a></li>
-                <li>UK: Enterprise Act 2002, s. 34ZA. The CMA's Phase 1 decision within 40 working days. <a href="https://www.legislation.gov.uk/ukpga/2002/40/section/34ZA" rel="noopener">Source</a></li>
+                <li>UK: Enterprise Act 2002, s. 34ZA. The CMA’s Phase 1 decision within 40 working days. <a href="https://www.legislation.gov.uk/ukpga/2002/40/section/34ZA" rel="noopener">Source</a></li>
                 <li>China and the foreign-investment screening are shown with typical review phases; their statutory text is not cited here.</li>
+                <li>Market terms: Wachtell, Lipton, Rosen and Katz, Takeover Law and Practice 2026, on outside dates and regulatory reverse termination fees, typically 3% to 7% of the target’s equity value. <a href="https://www.wlrk.com/FirmMemos/WLRK/WLRK.29968.26.pdf" rel="noopener">Source</a></li>
               </ul>
               <p class="fig-sources-asof">As of 1 December 2026. Illustrative figures; not legal advice.</p>
             </div>
           </details>
         </figure>
+        <div class="case-how" role="group" aria-labelledby="how-merger-control">
+          <h3 class="case-how-title" id="how-merger-control">How Ruth works here</h3>
+          <dl>
+            <div><dt>Goal</dt><dd>The desk sizes and prices its position on when, and whether, the deal closes.</dd></div>
+            <div><dt>Data</dt><dd><span class="case-how-k">Inside:</span> the merger agreement, the position, the fund’s timetable model. <span class="case-how-k">Outside:</span> filings, authorities’ notices and decisions in five jurisdictions, the parties’ announcements.</dd></div>
+            <div><dt>System</dt><dd>Each published step updates the timetable; the system recomputes the margin to the outside date and flags the termination and fee terms in play.</dd></div>
+            <div><dt>Advice</dt><dd>The agreement and timetable are already in the system, so Ruth advises on the termination and fee wording the day a step lands.</dd></div>
+            <div><dt>Control</dt><dd>The desk sets the assumptions and decides the trade; every date carries its source.</dd></div>
+          </dl>
+        </div>
         <div class="case-nav">
           <a class="case-prev" href="#cyber-exposure"><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg><span class="case-nav-num">06</span> Cyber exposure</a>
           <a class="case-top" href="#examples-index">All use cases</a>
@@ -311,33 +403,47 @@
         </div>
       </div>
     </section>
-    <section class="case" id="humanitarian-aid" aria-labelledby="case-humanitarian-aid">
+    <section class="case" id="humanitarian-aid" data-for="banks" aria-labelledby="case-humanitarian-aid">
       <p class="case-num" aria-hidden="true">08</p>
       <div class="case-body">
         <h2 id="case-humanitarian-aid">Humanitarian aid</h2>
-        <p class="case-text">A humanitarian organization delivers aid in regions where armed groups are under sanctions. Each government donor attaches its own vetting, reporting, and anti-diversion terms, and banks hold back transfers they cannot clear. Ruth maps every grant’s conditions against the humanitarian exemptions in UN, EU, UK, and US sanctions, checks partners and payments before money moves, and keeps a record that satisfies donors, banks, and auditors, so aid reaches people on time.</p>
+        <p class="case-text">A humanitarian organization delivers aid in regions where armed groups are under sanctions. A payment can be lawful under a sanctions exemption and still breach a grant: each government donor sets its own screening, reporting and notice terms, some stricter than the law, and the bank wants proof. Ruth reads every grant, keeps one register of the strictest term for each obligation, sets out the basis for each payment under each regime, watches partners against new listings, and prepares the bank’s file, so aid reaches people on time.</p>
         <figure class="case-figure" data-figure="humanitarian-aid">
           <div class="fig-plate"><svg class="fig-art" role="img" aria-labelledby="fig-humanitarian-aid-title fig-humanitarian-aid-desc" xmlns="http://www.w3.org/2000/svg"></svg></div>
           <figcaption>
             <p class="fig-title" id="fig-humanitarian-aid-title">A transfer that reaches the field</p>
-            <p class="fig-desc" id="fig-humanitarian-aid-desc">A humanitarian organization sends EUR 250,000 from two government donors, through its bank and a correspondent bank, to a local partner in a region where armed groups are under sanctions. Before the money moves, it checks each donor’s terms: Donor A requires vetting of partner and staff, monthly reporting and notice of diversion within 24 hours; Donor B requires vetting of the partner only, quarterly reporting and notice within 72 hours. It then documents a basis under each regime that applies: the UN and EU humanitarian exemptions, the UK humanitarian exception and a US general licence. With that basis on file the bank clears the transfer, and it reaches the partner on day 3. Without it, the same transfer is held for 41 days. The record stays for donors, banks and auditors. Illustrative amounts and days.</p>
+            <p class="fig-desc" id="fig-humanitarian-aid-desc">A humanitarian organization sends EUR 250,000 from two government donors, through its bank and a correspondent bank, to a local partner in a region where armed groups are under sanctions. Before the money moves, it checks each donor’s terms: Donor A requires vetting of partner and staff, monthly reporting and notice of diversion within 24 hours; Donor B requires vetting of the partner only, quarterly reporting and notice within 72 hours. It then documents a basis under each regime that applies: the UN and EU humanitarian exemptions, the UK humanitarian exception or general licence, and a US general licence. With that basis on file the bank clears the transfer, and it reaches the partner on day 3. Without it, the same transfer is held for 41 days. The record stays for donors, banks and auditors. Illustrative amounts and days.</p>
             <ol class="fig-steps" aria-label="Steps"></ol>
           </figcaption>
           <details class="fig-sources">
             <summary>Sources and assumptions</summary>
             <div class="fig-sources-body">
-              <p>A stylised case. The organization, donors, partner, amounts and days are invented, and the donor terms are assumed grant conditions. Which exemption or licence applies turns on the regime, the listing and who makes the payment; the rules below are summarized, not quoted in full.</p>
+              <p>A stylised case. The organization, donors, partner, amounts and days are invented, and the donor terms are assumed grant conditions; real templates vary. Which exemption or licence applies turns on the regime, the listing and who makes the payment; the rules below are summarized, not quoted in full. The 41 days is illustrative: no published average exists.</p>
               <ul>
-                <li>UN Security Council resolution 2664 (2022), para 1: payments and goods necessary for the timely delivery of humanitarian assistance or other activities that support basic human needs, by the UN, international and humanitarian organizations, NGOs in UN response plans and their implementing partners, are permitted and do not violate UN asset freezes. <a href="https://documents.un.org/api/symbol/access?s=S/RES/2664(2022)&amp;l=en&amp;t=pdf" rel="noopener">Source</a></li>
+                <li>UN Security Council resolution 2664 (2022), paras 1 and 3: payments and goods necessary for the timely delivery of humanitarian assistance or other activities that support basic human needs, by the UN, international and humanitarian organizations, NGOs in UN response plans and their implementing partners, are permitted and do not violate UN asset freezes; providers are asked to use reasonable efforts to minimise benefit to listed persons. <a href="https://documents.un.org/api/symbol/access?s=S/RES/2664(2022)&amp;l=en&amp;t=pdf" rel="noopener">Source</a></li>
+                <li>UN Security Council resolution 2761 (2024): the carve-out was made indefinite for the ISIL (Da’esh) and Al-Qaida sanctions regime. <a href="https://digitallibrary.un.org/record/4068993/files/S_RES_2761_%282024%29-EN.pdf" rel="noopener">Source</a></li>
                 <li>EU: Council Regulation (EU) 2023/331 of 14 February 2023 inserts the humanitarian exemption into EU regulations implementing UN asset freezes. <a href="https://eur-lex.europa.eu/eli/reg/2023/331/oj/eng" rel="noopener">Source</a></li>
-                <li>EU: Council Regulation (EU) 2023/2694 of 27 November 2023 inserts humanitarian exceptions into certain autonomous EU regimes. <a href="https://eur-lex.europa.eu/eli/reg/2023/2694/oj/eng" rel="noopener">Source</a></li>
-                <li>UK: The Sanctions (Humanitarian Exception) (Amendment) Regulations 2023, SI 2023/121, in force 9 February 2023: an asset-freeze exception for activity necessary for humanitarian assistance or basic human needs, carried out by the same categories of actor, in UK regimes that implement UN sanctions. <a href="https://www.legislation.gov.uk/uksi/2023/121/made" rel="noopener">Source</a></li>
-                <li>US: OFAC, Addition of General Licenses to OFAC Sanctions Regulations, 87 Fed. Reg. 78484 (21 December 2022): general licences across many programs for transactions incident to non-commercial NGO activities that directly benefit the civilian population, for example 31 CFR 536.514. <a href="https://www.federalregister.gov/documents/2022/12/21/2022-27639/addition-of-general-licenses-to-ofac-sanctions-regulations-for-certain-transactions-of" rel="noopener">Source</a></li>
+                <li>EU: Council Regulation (EU) 2023/720 of 31 March 2023 does the same for further regulations implementing UN asset freezes. <a href="https://eur-lex.europa.eu/eli/reg/2023/720/oj/eng" rel="noopener">Source</a></li>
+                <li>EU: Council Regulation (EU) 2023/2694 of 27 November 2023 inserts humanitarian exceptions, with an authorisation route, into certain autonomous EU regimes; it does not cover the Russia regime, which has its own derogation. <a href="https://eur-lex.europa.eu/eli/reg/2023/2694/oj/eng" rel="noopener">Source</a></li>
+                <li>European Commission, guidance note on humanitarian aid and EU sanctions, C(2022) 4486 (30 June 2022): persons in need need not be vetted; sets out how partners and banks can document the basis. <a href="https://commission.europa.eu/system/files/2022-06/220630-humanitarian-aid-guidance-note_en.pdf" rel="noopener">Source</a></li>
+                <li>UK: The Sanctions (Humanitarian Exception) (Amendment) Regulations 2023, SI 2023/121, in force 9 February 2023: an asset-freeze exception for activity necessary for humanitarian assistance or basic human needs, carried out by the same categories of actor, in UK regimes that implement UN sanctions. Autonomous UK regimes rely instead on OFSI general licences. <a href="https://www.legislation.gov.uk/uksi/2023/121/made" rel="noopener">Source</a></li>
+                <li>UK: FCDO, Accountable Grant Arrangement template (version 3.5): a donor’s own screening, reporting and notice terms can be stricter than any sanctions exemption. <a href="https://assets.publishing.service.gov.uk/media/6a182e4c59fb7a60f827f452/Accountable_Grant_Arrangement_Template_V3.5.odt" rel="noopener">Source</a></li>
+                <li>US: OFAC, Addition of General Licenses to OFAC Sanctions Regulations, 87 Fed. Reg. 78484 (21 December 2022): general licences across many programs for transactions incident to non-commercial NGO activities that directly benefit the civilian population, for example 31 CFR 536.514; the licences do not cover transfers to known blocked beneficiaries. <a href="https://www.federalregister.gov/documents/2022/12/21/2022-27639/addition-of-general-licenses-to-ofac-sanctions-regulations-for-certain-transactions-of" rel="noopener">Source</a></li>
               </ul>
               <p class="fig-sources-asof">As of 1 December 2026. Illustrative figures; not legal advice.</p>
             </div>
           </details>
         </figure>
+        <div class="case-how" role="group" aria-labelledby="how-humanitarian-aid">
+          <h3 class="case-how-title" id="how-humanitarian-aid">How Ruth works here</h3>
+          <dl>
+            <div><dt>Goal</dt><dd>The organization must pay its partners on time, and its bank must be able to show each payment is lawful.</dd></div>
+            <div><dt>Data</dt><dd><span class="case-how-k">Inside:</span> grant agreements, partner files, payment instructions. <span class="case-how-k">Outside:</span> sanctions lists, exemptions and licences in each regime, donor guidance.</dd></div>
+            <div><dt>System</dt><dd>Models read every grant into one register of the strictest term for each obligation; agents screen partners and payments against new listings.</dd></div>
+            <div><dt>Advice</dt><dd>The basis for each payment is already set out, so Ruth advises the day a question arises and aid is not held for weeks.</dd></div>
+            <div><dt>Control</dt><dd>The organization and its bank approve each payment basis; the register and the file stay in their hands.</dd></div>
+          </dl>
+        </div>
         <div class="case-nav">
           <a class="case-prev" href="#merger-control"><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg><span class="case-nav-num">07</span> Merger control</a>
           <a class="case-top" href="#examples-index">All use cases</a>
@@ -345,11 +451,11 @@
         </div>
       </div>
     </section>
-    <section class="case" id="demurrage" aria-labelledby="case-demurrage">
+    <section class="case" id="demurrage" data-for="trading" aria-labelledby="case-demurrage">
       <p class="case-num" aria-hidden="true">09</p>
       <div class="case-body">
         <h2 id="case-demurrage">Demurrage</h2>
-        <p class="case-text">A trader runs hundreds of voyages a year. Most charters allow about 90 days to present a demurrage claim with every supporting document, and a claim that misses the deadline or lacks a document is lost, however strong it was. Ruth builds each claim from the voyage records as the voyage ends, tracks every deadline, and flags missing documents while there is still time, so money already earned is collected.</p>
+        <p class="case-text">A trader runs hundreds of voyages a year. Demurrage claims are rarely lost on the merits but on the calendar: many charters allow 90 days from discharge to present a claim with every document the charter lists, some add a shorter notice deadline, and a claim that misses either is lost whole. A missing pumping record found on day 80 instead of day 30 costs the full USD 312,000. Ruth checks each voyage’s documents against the charter as they arrive and keeps every deadline, so money already earned is collected.</p>
         <figure class="case-figure" data-figure="demurrage">
           <div class="fig-plate"><svg class="fig-art" role="img" aria-labelledby="fig-demurrage-title fig-demurrage-desc" xmlns="http://www.w3.org/2000/svg"></svg></div>
           <figcaption>
@@ -360,16 +466,30 @@
           <details class="fig-sources">
             <summary>Sources and assumptions</summary>
             <div class="fig-sources-body">
-              <p>A stylised case. The 90-day period follows common tanker charter forms. The day rate, the USD 312,000 claim, and the 11 days it takes to obtain missing records and the further week for the laytime calculation and invoice are assumed for the example. The time bar is a term of the charter, not a statute, and its exact wording decides each case.</p>
+              <p>A stylised case. The 90-day period follows the tanker charter forms cited; other forms and riders differ, and some add a separate notice period of 30 or 60 days. The day rate, the USD 312,000 claim, and the 11 days it takes to obtain missing records and the further week for the laytime calculation and invoice are assumed for the example. The time bar is a term of the charter, not a statute, and its exact wording decides each case.</p>
               <ul>
                 <li>The Abqaiq [2011] EWCA Civ 1127 (Court of Appeal): BPVOY4 cl. 20.1 releases the charterers unless a claim in writing is presented with all supporting documentation within 90 days of completion of discharge. The purpose is to let the charterers check the claim while the facts are fresh (para 54, citing The Oltenia); the court looks at the substance of what was presented, not too mechanistically (paras 63 to 64). <a href="https://caselaw.nationalarchives.gov.uk/ewca/civ/2011/1127" rel="noopener">Source</a></li>
-                <li>The Eagle Valencia [2010] EWCA Civ 713 (Court of Appeal): under Shellvoy 5 cl. 15(3) a demurrage claim not fully and correctly documented within 90 days is extinguished; the notice of readiness is an essential supporting document, and the owners' alternative claim was extinguished (paras 29 to 31). <a href="https://caselaw.nationalarchives.gov.uk/ewca/civ/2010/713" rel="noopener">Source</a></li>
+                <li>The Eagle Valencia [2010] EWCA Civ 713 (Court of Appeal): under Shellvoy 5 cl. 15(3) a demurrage claim not fully and correctly documented within 90 days is extinguished; the notice of readiness is an essential supporting document, and the owners’ alternative claim was extinguished (paras 29 to 31). <a href="https://caselaw.nationalarchives.gov.uk/ewca/civ/2010/713" rel="noopener">Source</a></li>
+                <li>Kassiopi Maritime v Fal Shipping (The Adventure) [2015] EWHC 318 (Comm), 19 February 2015: amended BPVoy4 cl. 20.1 is not limited to essential supporting documents (para 46); USD 364,847.78 barred. <a href="https://caselaw.nationalarchives.gov.uk/ewhc/comm/2015/318" rel="noopener">Source</a></li>
+                <li>Tricon Energy v MTM Trading [2020] EWHC 700 (Comm), 23 March 2020: under an amended Asbatankvoy time bar (paras 6, 8) the failure to produce bills of lading barred the entire claim of USD 56,049.36 (paras 32 to 35). <a href="https://caselaw.nationalarchives.gov.uk/ewhc/comm/2020/700" rel="noopener">Source</a></li>
+                <li>The Amalie Essberger [2019] EWHC 3402 (Comm), 11 December 2019: documents listed in the rider must be supplied even if irrelevant (paras 34 to 36); documents need only be received within the 90 days, not with the claim (paras 49 to 50). <a href="https://caselaw.nationalarchives.gov.uk/ewhc/comm/2019/3402" rel="noopener">Source</a></li>
+                <li>Euronav v Repsol Trading (The Maria) [2021] EWHC 2565 (Comm), 24 September 2021: under Shellvoy 6 cl. 15(3) the date of completion of discharge is fixed by local time at the discharge port. <a href="https://egalegal.squarespace.com/case-summaries/euronav-v-repsol-trading" rel="noopener">Source</a></li>
                 <li>The charter party: the demurrage rate, the laytime terms and the 90-day claims clause.</li>
               </ul>
               <p class="fig-sources-asof">As of 1 December 2026. Illustrative figures; not legal advice.</p>
             </div>
           </details>
         </figure>
+        <div class="case-how" role="group" aria-labelledby="how-demurrage">
+          <h3 class="case-how-title" id="how-demurrage">How Ruth works here</h3>
+          <dl>
+            <div><dt>Goal</dt><dd>Claims and operations must present every demurrage claim, complete, inside the charter’s time bar.</dd></div>
+            <div><dt>Data</dt><dd><span class="case-how-k">Inside:</span> charter parties, laytime statements, voyage documents, email. <span class="case-how-k">Outside:</span> AIS port calls, agents’ and terminals’ records.</dd></div>
+            <div><dt>System</dt><dd>Models read each charter’s claims clause, list the documents it requires, check them as they arrive and track every voyage’s deadline.</dd></div>
+            <div><dt>Advice</dt><dd>When the other side rejects a claim, Ruth advises on it at once, with the charter and every document already linked.</dd></div>
+            <div><dt>Control</dt><dd>The claims team presents each claim; deadlines and missing documents show in its own tools.</dd></div>
+          </dl>
+        </div>
         <div class="case-nav">
           <a class="case-prev" href="#humanitarian-aid"><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg><span class="case-nav-num">08</span> Humanitarian aid</a>
           <a class="case-top" href="#examples-index">All use cases</a>
@@ -377,32 +497,46 @@
         </div>
       </div>
     </section>
-    <section class="case" id="trade-finance" aria-labelledby="case-trade-finance">
+    <section class="case" id="trade-finance" data-for="banks trading" aria-labelledby="case-trade-finance">
       <p class="case-num" aria-hidden="true">10</p>
       <div class="case-body">
         <h2 id="case-trade-finance">Trade finance</h2>
-        <p class="case-text">A bank finances cargoes for dozens of commodity traders. Documents that look compliant can describe cargo that has been pledged to another bank or never existed, as several large trading collapses have shown. Ruth checks each bill of lading, warehouse receipt, and invoice against vessel movements, storage records, and earlier drawings, so the bank sees the problem when the documents are presented, not after the borrower fails.</p>
+        <p class="case-text">A bank finances cargoes for dozens of commodity traders. A drawing can look compliant on paper while the vessel was elsewhere on the loading date, the tank is already pledged to other lenders, or the cargo was financed before, and one bank cannot see another lender’s pledge from its own file. Ruth checks each bill of lading, warehouse receipt and invoice at presentation against the vessel’s track, the operator’s register and the bank’s earlier drawings, and ties each finding to the clause that lets the credit officer hold the drawing.</p>
         <figure class="case-figure" data-figure="trade-finance">
           <div class="fig-plate"><svg class="fig-art" role="img" aria-labelledby="fig-trade-finance-title fig-trade-finance-desc" xmlns="http://www.w3.org/2000/svg"></svg></div>
           <figcaption>
             <p class="fig-title" id="fig-trade-finance-title">Three documents checked against the record</p>
-            <p class="fig-desc" id="fig-trade-finance-desc">A trader presents three documents for a drawing of USD 31.5m. The bill of lading says Vessel 1 loaded 50,000 t at Port A on 14 March, but the vessel’s position track shows it 620 nautical miles from Port A that day; it arrived on 19 March. The warehouse receipt is for 50,000 t in Tank 4, which holds 80,000 t, yet receipts for 50,000 t in the same tank are already pledged to other banks, so this one claims 20,000 t more than the tank can hold. The invoice, INV-2207 for 50,000 t at USD 630, was already financed in a drawing on 2 February. All three findings are flagged when the documents are presented, and the drawing is held before the bank pays.</p>
+            <p class="fig-desc" id="fig-trade-finance-desc">A trader presents three documents for a drawing of USD 31.5m. The bill of lading says Vessel 1 loaded 50,000 t at Port A on 14 March, but the vessel’s position track shows it 620 nautical miles from Port A that day; it arrived on 19 March. The warehouse receipt is for 50,000 t in Tank 4, which holds 80,000 t, yet the operator’s register shows receipts for 50,000 t in the same tank already outstanding and pledged, so this one claims 20,000 t more than the tank can hold. The invoice, INV-2207 for 50,000 t at USD 630, was already financed in a drawing on 2 February. All three findings are flagged when the documents are presented, and the drawing is held before the bank pays.</p>
             <ol class="fig-steps" aria-label="Steps"></ol>
           </figcaption>
           <details class="fig-sources">
             <summary>Sources and assumptions</summary>
             <div class="fig-sources-body">
-              <p>The rules the notes rely on, read at these official sources. The facility terms are assumed for the example.</p>
+              <p>The rules the notes rely on, read at these official sources. The facility terms are assumed for the example, and the tank and pledge records are assumed to come from the tank operator or a collateral manager. Which law governs a bill of lading or a pledge depends on the contract and on where the goods lie.</p>
               <ul>
                 <li>Carriage of Goods by Sea Act 1971, Schedule (Hague-Visby Rules), Art. III r. 3, 4 and 7 (United Kingdom) <a href="https://www.legislation.gov.uk/ukpga/1971/19/schedule" rel="noopener">Source</a></li>
                 <li>Swiss Civil Code (ZGB), Art. 902: pledge of goods represented by a document of title <a href="https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_902" rel="noopener">Source</a></li>
                 <li>Swiss Civil Code (ZGB), Art. 925: transfer of a document of title as transfer of the goods; a good-faith acquirer of the goods prevails <a href="https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_925" rel="noopener">Source</a></li>
-                <li>Facility agreement: representations on presented documents and events of default (terms assumed for the example)</li>
+                <li>Federal Act on Private International Law (IPRG), Art. 100, 101 and 106: the law applicable to goods and to goods documents <a href="https://www.fedlex.admin.ch/eli/cc/1988/1776_1776_1776/de" rel="noopener">Source</a></li>
+                <li>Code of Obligations (OR), Art. 482: a licensed warehouse keeper’s goods documents <a href="https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_482" rel="noopener">Source</a></li>
+                <li>ICC, UCP 600, Art. 14 and 16: examination of documents on their face, within five banking days, with a refusal notice listing every discrepancy</li>
+                <li>Association of Banks in Singapore, Trade Finance Registry: a shared registry that matches financings across banks and validates bills of lading <a href="https://www.abs.org.sg/industry-guidelines/compliance-and-risk-management/trade-finance-registry" rel="noopener">Source</a></li>
+                <li>Facility agreement: conditions to drawing and representations on presented documents (terms assumed for the example)</li>
               </ul>
               <p class="fig-sources-asof">As of 1 December 2026. Illustrative figures; not legal advice.</p>
             </div>
           </details>
         </figure>
+        <div class="case-how" role="group" aria-labelledby="how-trade-finance">
+          <h3 class="case-how-title" id="how-trade-finance">How Ruth works here</h3>
+          <dl>
+            <div><dt>Goal</dt><dd>The credit officer decides whether to honour each drawing, often on the day it is presented.</dd></div>
+            <div><dt>Data</dt><dd><span class="case-how-k">Inside:</span> bills of lading, warehouse receipts, invoices, the bank’s earlier drawings. <span class="case-how-k">Outside:</span> AIS vessel tracks, warehouse operators’ registers, inspection reports.</dd></div>
+            <div><dt>System</dt><dd>At presentation, the system matches each document to the vessel’s track, the register and earlier drawings, and flags each conflict with the clause it engages.</dd></div>
+            <div><dt>Advice</dt><dd>The facts and clauses are already joined, so Ruth advises on holding or refusing a drawing within the examination period.</dd></div>
+            <div><dt>Control</dt><dd>The credit officer decides; each flag carries its evidence and the bank’s own limits.</dd></div>
+          </dl>
+        </div>
         <div class="case-nav">
           <a class="case-prev" href="#demurrage"><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg><span class="case-nav-num">09</span> Demurrage</a>
           <a class="case-top" href="#examples-index">All use cases</a>
@@ -410,31 +544,43 @@
         </div>
       </div>
     </section>
-    <section class="case" id="disputes" aria-labelledby="case-disputes">
+    <section class="case" id="disputes" data-for="industrial" aria-labelledby="case-disputes">
       <p class="case-num" aria-hidden="true">11</p>
       <div class="case-body">
         <h2 id="case-disputes">Disputes</h2>
-        <p class="case-text">An industrial group has hundreds of disputes in dozens of countries. Every quarter, finance must decide which to provision and which to disclose, on assessments that vary from one law firm to the next. Ruth assesses every case on one consistent basis, updates the assessment with each filing and ruling, and gives the finance team and the auditors a reasoned view of each exposure that they can rely on and test.</p>
+        <p class="case-text">An industrial group has hundreds of disputes in dozens of countries, each assessed by its law firm in its own words. A ruling that comes after the year end but before the accounts are signed can belong to the year just closed: here one ruling moves the provision from €43.0m to €61.0m. Ruth puts every case on one basis with the group’s counsel, watches the courts for rulings, and keeps the reasons and sources for each position, so management signs off an estimate the auditors can test.</p>
         <figure class="case-figure" data-figure="disputes">
           <div class="fig-plate"><svg class="fig-art" role="img" aria-labelledby="fig-disputes-title fig-disputes-desc" xmlns="http://www.w3.org/2000/svg"></svg></div>
           <figcaption>
             <p class="fig-title" id="fig-disputes-title">Forty disputes on one basis</p>
-            <p class="fig-desc" id="fig-disputes-desc">Forty disputes worth €203.5m in total are plotted by the likelihood of an outflow and the amount at stake. At first each sits where its own law firm put it, as a wide range or a phrase such as “likely”, “good prospects”, or “cannot predict”. Assessed on one consistent basis, each case resolves to a single position and falls into one of three treatments: provide where an outflow is probable, meaning more likely than not; disclose a contingent liability where it is possible; neither where it is remote. Totals are €43.0m to provide, €120.2m to disclose, and €40.3m neither. A ruling on liability on 12 March moves an €18.0m case to probable, and a withdrawn claim moves €6.5m to remote, giving €61.0m, €95.7m, and €46.8m. Each case keeps its reasons, sources, and date of last change.</p>
+            <p class="fig-desc" id="fig-disputes-desc">Forty disputes worth €203.5m in total are plotted by the likelihood of an outflow and the amount at stake. At first each sits where its own law firm put it, as a wide range or a phrase such as “likely”, “good prospects”, or “cannot predict”. Assessed on one consistent basis, each case resolves to a single position and falls into one of three treatments: provide where an outflow is probable, meaning more likely than not; disclose a contingent liability where it is possible; neither where it is remote. Totals are €43.0m to provide, €120.2m to disclose, and €40.3m neither. A ruling on liability on 12 March moves an €18.0m case to probable, and a withdrawn claim moves €6.5m to remote, giving €61.0m, €95.7m, and €46.8m. A ruling after the period end but before the accounts are authorised can move the provision into the period just closed. Each case keeps its reasons, sources, and date of last change.</p>
             <ol class="fig-steps" aria-label="Steps"></ol>
           </figcaption>
           <details class="fig-sources">
             <summary>Sources and assumptions</summary>
             <div class="fig-sources-body">
-              <p>A stylised portfolio. The cases, firms and amounts are invented. IAS 37 gives no number for remote; the 20% line is a convention assumed for the example, and assessments of likelihood are judgements that auditors review.</p>
+              <p>A stylised portfolio. The cases, firms and amounts are invented. IAS 37 gives no number for remote; the 20% line is a convention assumed for the example, and assessments of likelihood are judgements that management owns and auditors review.</p>
               <ul>
-                <li>IAS 37 Provisions, Contingent Liabilities and Contingent Assets, paras 14, 15, 16 and 23: recognise a provision when an outflow is probable, meaning more likely than not; in a lawsuit, decide on all available evidence, including expert opinion and events after the reporting period. As adopted in the EU by Commission Regulation (EU) 2023/1803. <a href="https://eur-lex.europa.eu/eli/reg/2023/1803/oj/eng" rel="noopener">Source</a></li>
+                <li>IAS 37 Provisions, Contingent Liabilities and Contingent Assets, paras 14, 15, 16 and 23: recognise a provision when an outflow is probable, meaning more likely than not; in a lawsuit, decide on all available evidence, including expert opinion and events after the reporting period. As adopted in the EU by Commission Regulation (EU) 2023/1803. <a href="https://www.ifrs.org/content/dam/ifrs/publications/html-standards/english/2026/issued/ias37.html" rel="noopener">Source</a></li>
                 <li>IAS 37, paras 27, 28 and 86: a contingent liability is not recognised but disclosed, unless the possibility of an outflow is remote. <a href="https://eur-lex.europa.eu/eli/reg/2023/1803/oj/eng" rel="noopener">Source</a></li>
                 <li>IAS 37, para 30: contingent liabilities are assessed continually; when an outflow becomes probable, a provision is recognised in the period in which the change in probability occurs. <a href="https://eur-lex.europa.eu/eli/reg/2023/1803/oj/eng" rel="noopener">Source</a></li>
+                <li>IAS 10 Events after the Reporting Period, paras 3 and 9(a): a court case settled after the period end that confirms an obligation existing at the period end is an adjusting event. <a href="https://www.ifrs.org/issued-standards/list-of-standards/ias-10-events-after-the-reporting-period/" rel="noopener">Source</a></li>
+                <li>American Bar Association Statement of Policy on audit response letters: lawyers generally comment on the likelihood of an outcome only where it is probable or remote, so management needs its own documented basis for the middle ground. <a href="https://www.wilmerhale.com/en/insights/publications/20200701-the-aba-statement-on-audit-responses-a-framework-that-has-stood-the-test-of-time" rel="noopener">Source</a></li>
               </ul>
               <p class="fig-sources-asof">As of 1 December 2026. Illustrative figures; not legal advice.</p>
             </div>
           </details>
         </figure>
+        <div class="case-how" role="group" aria-labelledby="how-disputes">
+          <h3 class="case-how-title" id="how-disputes">How Ruth works here</h3>
+          <dl>
+            <div><dt>Goal</dt><dd>Finance and legal must sign off a provision for every dispute that the auditors can test.</dd></div>
+            <div><dt>Data</dt><dd><span class="case-how-k">Inside:</span> pleadings, outside counsel’s assessments, budgets, settlement history. <span class="case-how-k">Outside:</span> dockets and rulings in each country.</dd></div>
+            <div><dt>System</dt><dd>Models put each assessment on one basis of probability, amount and timing, with its source; agents watch the courts for rulings that move a case.</dd></div>
+            <div><dt>Advice</dt><dd>When a ruling lands before the accounts are signed, Ruth advises with group counsel on its effect on the provision at once.</dd></div>
+            <div><dt>Control</dt><dd>Management decides each provision; every number links to its reasoning for the auditors.</dd></div>
+          </dl>
+        </div>
         <div class="case-nav">
           <a class="case-prev" href="#trade-finance"><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg><span class="case-nav-num">10</span> Trade finance</a>
           <a class="case-top" href="#examples-index">All use cases</a>
@@ -442,32 +588,45 @@
         </div>
       </div>
     </section>
-    <section class="case" id="governance" aria-labelledby="case-governance">
+    <section class="case" id="governance" data-for="industrial family" aria-labelledby="case-governance">
       <p class="case-num" aria-hidden="true">12</p>
       <div class="case-body">
         <h2 id="case-governance">Governance</h2>
-        <p class="case-text">A multinational group runs more than a hundred subsidiaries, each with its own articles, board, and signatories. Mandates lapse, rules on resident directors and signing powers differ, and a resolution passed by a wrongly constituted board may not hold, a defect that usually surfaces when a buyer or lender reads the records. Ruth checks every board, signatory, and resolution against the articles and local law, so the group can show each decision was validly made.</p>
+        <p class="case-text">A group runs 120 subsidiaries, each with its own board, mandates and signatories. The same lapsed mandate has different effects from one country to the next. In Switzerland a director whose term has ended no longer counts toward the quorum, so a guarantee passed by the rest of the board can be void and must be adopted again; Delaware and UK law treat the lapse differently. Ruth checks every board, mandate and resolution against each entity’s articles and law, flags mandates before they lapse, and confirms fixes before a lender reads the records.</p>
         <figure class="case-figure" data-figure="governance">
           <div class="fig-plate"><svg class="fig-art" role="img" aria-labelledby="fig-governance-title fig-governance-desc" xmlns="http://www.w3.org/2000/svg"></svg></div>
           <figcaption>
             <p class="fig-title" id="fig-governance-title">One hundred and twenty boards, one invalid resolution</p>
-            <p class="fig-desc" id="fig-governance-desc">A group’s 120 subsidiaries are checked board by board for lapsed mandates, resident-director rules, signatories, and resolutions. The check finds 10 issues in 9 subsidiaries: 4 lapsed mandates, 2 boards without a required resident director, 3 signatories who have left the group, and 1 resolution in doubt. At subsidiary 47 the articles require a quorum of three directors. Director 3’s term ended at the AGM on 18 June 2025 without re-election, so when the board approved a guarantee on 9 September only two directors validly held office and the resolution may not hold. Director 3 is re-elected on 14 January 2026 and the full board ratifies the resolution on 20 January, before a lender reviews the records in March. All 10 findings are fixed.</p>
+            <p class="fig-desc" id="fig-governance-desc">A group’s 120 subsidiaries are checked board by board for lapsed mandates, resident-director rules, signatories, and resolutions, each against its own articles and law. The check finds 10 issues in 9 subsidiaries: 4 lapsed mandates, 2 boards without a required resident director, 3 signatories who have left the group, and 1 resolution in doubt. At subsidiary 47, a Swiss company, the articles require a quorum of three directors. Director 3’s term ended at the AGM on 18 June 2025 without re-election, and a Swiss board mandate does not continue after its term, so when the board approved a guarantee on 9 September only two directors validly held office and the resolution may not hold. Director 3 is re-elected on 14 January 2026 and the full board adopts the resolution again on 20 January, before a lender reviews the records in March. All 10 findings are fixed.</p>
             <ol class="fig-steps" aria-label="Steps"></ol>
           </figcaption>
           <details class="fig-sources">
             <summary>Sources and assumptions</summary>
             <div class="fig-sources-body">
-              <p>An illustrative group. The quorum of three is a term of subsidiary 47's articles. Swiss provisions are cited as one example of the rules on terms of office, board decisions and void resolutions; whether ratification cures a resolution passed without a quorum depends on the governing law, and the answer differs between jurisdictions.</p>
+              <p>An illustrative group. The quorum of three is a term of subsidiary 47’s articles, a Swiss company. Swiss provisions are cited for terms of office, board decisions, void resolutions and third-party protection; Delaware and UK provisions are cited to show that the same lapse has a different effect there. Whether a quorum shortfall voids a resolution, and whether a lender is protected, turns on the facts and on local counsel’s view.</p>
               <ul>
-                <li>Switzerland: Art. 710 para. 2 and 3 OR. In a company whose shares are not listed, a director's term is three years unless the articles provide otherwise, and no more than six; re-election is possible. <a href="https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_710" rel="noopener">Source</a></li>
+                <li>Switzerland: Art. 710 para. 2 and 3 OR. In a company whose shares are not listed, a director’s term is three years unless the articles provide otherwise, and no more than six; re-election is possible. <a href="https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_710" rel="noopener">Source</a></li>
                 <li>Switzerland: Art. 713 para. 1 OR. Board decisions are taken by a majority of the votes cast; the statute sets no attendance quorum, so a quorum comes from the articles or the organisational regulations. <a href="https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_713" rel="noopener">Source</a></li>
                 <li>Switzerland: Art. 714 OR. The grounds that make a resolution of the general meeting void apply by analogy to board resolutions. <a href="https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_714" rel="noopener">Source</a></li>
-                <li>Switzerland: Art. 706b OR. Grounds on which resolutions of the general meeting are void, including disregard of the company's basic structures. <a href="https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_706b" rel="noopener">Source</a></li>
+                <li>Switzerland: Art. 706b OR. Grounds on which resolutions of the general meeting are void, including disregard of the company’s basic structures. <a href="https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_706b" rel="noopener">Source</a></li>
+                <li>Switzerland: Art. 718a para. 2 OR. A limit on the authority of persons entitled to represent the company has no effect against good-faith third parties. <a href="https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_718a" rel="noopener">Source</a></li>
+                <li>Delaware: 8 Del. C. § 141(b). A director holds office until a successor is elected and qualified, or earlier resignation or removal. <a href="https://delcode.delaware.gov/title8/c001/sc04/index.html" rel="noopener">Source</a></li>
+                <li>UK: Companies Act 2006, s. 161. Acts of a person acting as a director are valid despite a defect in appointment or disqualification, or the person having ceased to hold office. <a href="https://www.legislation.gov.uk/ukpga/2006/46/section/161" rel="noopener">Source</a></li>
               </ul>
               <p class="fig-sources-asof">As of 1 December 2026. Illustrative figures; not legal advice.</p>
             </div>
           </details>
         </figure>
+        <div class="case-how" role="group" aria-labelledby="how-governance">
+          <h3 class="case-how-title" id="how-governance">How Ruth works here</h3>
+          <dl>
+            <div><dt>Goal</dt><dd>Group legal must keep 120 boards valid, so that every guarantee, signature and filing holds.</dd></div>
+            <div><dt>Data</dt><dd><span class="case-how-k">Inside:</span> articles, minutes, resolutions, mandates, signatory lists. <span class="case-how-k">Outside:</span> commercial registers and the corporate law of each entity’s country.</dd></div>
+            <div><dt>System</dt><dd>The system checks every mandate, quorum and resolution against each entity’s articles and law, and compares the records with the registers.</dd></div>
+            <div><dt>Advice</dt><dd>Records and rules are already in one place, so Ruth advises on the fix under each entity’s law as soon as a defect appears.</dd></div>
+            <div><dt>Control</dt><dd>Each fix is adopted by the entity’s own board; group legal sees the status of every entity.</dd></div>
+          </dl>
+        </div>
         <div class="case-nav">
           <a class="case-prev" href="#disputes"><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg><span class="case-nav-num">11</span> Disputes</a>
           <a class="case-top" href="#examples-index">All use cases</a>
@@ -475,31 +634,44 @@
         </div>
       </div>
     </section>
-    <section class="case" id="shareholders" aria-labelledby="case-shareholders">
+    <section class="case" id="shareholders" data-for="family" aria-labelledby="case-shareholders">
       <p class="case-num" aria-hidden="true">13</p>
       <div class="case-body">
         <h2 id="case-shareholders">Shareholders</h2>
-        <p class="case-text">Two families control a private company, and one wants to sell its shares to an outside buyer. Whether it can, and at what price, depends on pre-emption rights, transfer restrictions, and valuation clauses spread across the articles, a shareholders’ agreement, and side letters that often conflict. Ruth reconciles every document and notice into one record and tests each side’s position under the governing law, so the family knows its case before the first letter is sent.</p>
+        <p class="case-text">Two families control a private company, and Family A has an offer of CHF 48m for its half. Family B points to the articles, which price the shares at net asset value, CHF 36m. Under Swiss law neither figure may be the price: if the company takes the shares over, it pays their real value, which a court can fix. Several deadlines run at once, and missing one can mean damages or deemed consent. Ruth keeps one dated record of every document and clock, and advises on what each missed date costs.</p>
         <figure class="case-figure" data-figure="shareholders">
           <div class="fig-plate"><svg class="fig-art" role="img" aria-labelledby="fig-shareholders-title fig-shareholders-desc" xmlns="http://www.w3.org/2000/svg"></svg></div>
           <figcaption>
             <p class="fig-title" id="fig-shareholders-title">Four documents, one share sale</p>
-            <p class="fig-desc" id="fig-shareholders-desc">Family A has an offer of CHF 48m for its 50% stake. Four documents bear on the sale: the articles of association, which bind the company and every shareholder, a shareholders’ agreement between the two families, and side letters of 2019 and 2022. On consent, the board must approve the transfer and Family B must consent: both apply. On pre-emption, the agreement’s 30-day right of first refusal is extended to 60 days by the 2019 letter. On price, the articles and the 2022 letter point to net asset value from audited accounts, CHF 36m, while the agreement matches the buyer’s offer, CHF 48m. CHF 12m is in dispute. The process: notice on day 0, the window closes on day 60, then the sale with both consents. Illustrative figures.</p>
+            <p class="fig-desc" id="fig-shareholders-desc">Family A has an offer of CHF 48m for its 50% stake. Four documents bear on the sale: the articles of association, which bind the company and every shareholder, a shareholders’ agreement between the two families, and side letters of 2019 and 2022. On consent, the board must approve the transfer and Family B must consent: both apply. On pre-emption, the agreement’s 30-day right of first refusal is extended to 60 days by the 2019 letter. On price, the agreement matches the buyer’s offer, CHF 48m, while the articles and the 2022 letter point to net asset value from audited accounts, CHF 36m, for a takeover by the company. CHF 12m is in dispute, and a court would fix the real value, which need not equal either figure. The process: notice on day 0, the window closes on day 60, then the sale with both consents. Illustrative figures.</p>
             <ol class="fig-steps" aria-label="Steps"></ol>
           </figcaption>
           <details class="fig-sources">
             <summary>Sources and assumptions</summary>
             <div class="fig-sources-body">
-              <p>An illustrative case. Amounts in CHF m. The clauses of the articles, the shareholders' agreement and the side letters are assumed for the example; which rules apply to a transfer restriction depends on the company's law and its articles.</p>
+              <p>An illustrative case. Amounts in CHF m. The clauses of the articles, the shareholders’ agreement and the side letters are assumed for the example, including that the 2022 letter fixes net asset value for a takeover by the company and does not amend the agreement’s price. The Swiss rules shown apply to registered shares with restricted transfer in a company limited by shares; a GmbH, listed shares or a foreign company follow other rules, and which rules apply depends on the company’s law and its articles.</p>
               <ul>
-                <li>Switzerland: Art. 685b para. 1 OR. Where the articles make the transfer of registered shares subject to approval, the company may refuse it for an important reason stated in the articles, or by offering to take over the shares for its own account, for other shareholders or for third parties at their real value at the time of the request. <a href="https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_685b" rel="noopener">Source</a></li>
-                <li>Switzerland: Art. 685b para. 5 OR. The court at the company's seat can be asked to determine the real value; the company bears the cost of the valuation. <a href="https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_685b" rel="noopener">Source</a></li>
-                <li>The shareholders' agreement (consent of Family B, a 30-day right of first refusal, a price matching the buyer's offer) and the side letters of 2019 (window extended to 60 days) and 2022 (net asset value from audited accounts).</li>
+                <li>Switzerland: Art. 685b para. 1 and 5 OR. Where the articles make the transfer of registered shares subject to approval, the company may refuse it for an important reason stated in the articles, or by offering to take over the shares for its own account, for other shareholders or for third parties at their real value at the time of the request. The acquirer can ask the court at the company’s seat to determine the real value; the company bears the cost. <a href="https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_685b" rel="noopener">Source</a></li>
+                <li>Switzerland: Art. 685c para. 3 OR. If the company does not refuse the request within three months of receiving it, or refuses without proper ground, consent is deemed given. <a href="https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_685c" rel="noopener">Source</a></li>
+                <li>Switzerland: BGE 120 II 259. Real value is an objective value of the going concern, not net asset value alone. <a href="https://mcp.opencaselaw.ch/entscheid/bge_120%20II%20259" rel="noopener">Source</a></li>
+                <li>Switzerland: BGE 145 III 351 (4A_623/2018, 31 July 2019). A company invoking the real-value takeover offer need not give reasons, but the decision must still respect equal treatment of shareholders and must not be abusive. <a href="https://mcp.opencaselaw.ch/entscheid/bge_145%20III%20351" rel="noopener">Source</a></li>
+                <li>Switzerland: BGE 143 III 480 (4A_45/2017, 27 June 2017). A party excessively bound under Art. 27 para. 2 ZGB has the right to refuse performance of the contract, without needing to terminate it. <a href="https://mcp.opencaselaw.ch/entscheid/bge_143%20III%20480" rel="noopener">Source</a></li>
+                <li>The shareholders’ agreement (consent of Family B, a 30-day right of first refusal, a price matching the buyer’s offer) and the side letters of 2019 (window extended to 60 days) and 2022 (net asset value from audited accounts for a takeover by the company). Assumed terms.</li>
               </ul>
               <p class="fig-sources-asof">As of 1 December 2026. Illustrative figures; not legal advice.</p>
             </div>
           </details>
         </figure>
+        <div class="case-how" role="group" aria-labelledby="how-shareholders">
+          <h3 class="case-how-title" id="how-shareholders">How Ruth works here</h3>
+          <dl>
+            <div><dt>Goal</dt><dd>The family office decides whether to sell, buy or contest, before each deadline runs.</dd></div>
+            <div><dt>Data</dt><dd><span class="case-how-k">Inside:</span> articles, shareholder agreement, correspondence, valuations. <span class="case-how-k">Outside:</span> the commercial register and Swiss court practice on real value.</dd></div>
+            <div><dt>System</dt><dd>The system keeps one dated record of every document and clock, and recomputes the deadlines when a notice arrives.</dd></div>
+            <div><dt>Advice</dt><dd>Ruth advises on each option and what a missed date costs from that record, so the family can act within days.</dd></div>
+            <div><dt>Control</dt><dd>The families decide; records and drafts stay in the family office’s own systems.</dd></div>
+          </dl>
+        </div>
         <div class="case-nav">
           <a class="case-prev" href="#governance"><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg><span class="case-nav-num">12</span> Governance</a>
           <a class="case-top" href="#examples-index">All use cases</a>
@@ -507,11 +679,11 @@
         </div>
       </div>
     </section>
-    <section class="case" id="covenants" aria-labelledby="case-covenants">
+    <section class="case" id="covenants" data-for="funds banks" aria-labelledby="case-covenants">
       <p class="case-num" aria-hidden="true">14</p>
       <div class="case-body">
         <h2 id="case-covenants">Covenants</h2>
-        <p class="case-text">A private credit fund lends to two hundred companies, and each loan defines EBITDA, debt, and permitted adjustments in its own way. Compliance certificates are checked by hand, so a breach or a generous add-back can pass unnoticed for quarters. Ruth recalculates every covenant from each borrower’s figures under that loan’s own definitions and flags breaches and shrinking headroom early, while the fund can still negotiate from strength.</p>
+        <p class="case-text">A private credit fund lends to two hundred companies, each under its own definitions of EBITDA, debt and add-backs. A certificate can show leverage of 4.55x, inside a 5.00x limit, when the loan’s own definition gives 6.25x, a breach. Nothing has defaulted, so no default rate shows it: it exists only in the gap between the certificate and the loan. Ruth recalculates each certificate under that loan’s definitions as it arrives and sends each flag for sign-off while the fund can still reserve its rights, reprice or require a cure.</p>
         <figure class="case-figure" data-figure="covenants">
           <div class="fig-plate"><svg class="fig-art" role="img" aria-labelledby="fig-covenants-title fig-covenants-desc" xmlns="http://www.w3.org/2000/svg"></svg></div>
           <figcaption>
@@ -522,15 +694,27 @@
           <details class="fig-sources">
             <summary>Sources and assumptions</summary>
             <div class="fig-sources-body">
-              <p>Illustrative figures. The certificate, the loan's definitions and the 200 loans are assumed for the example; the covenant test, the add-back cap and the treatment of acquisitions are terms of each facility agreement, which governs over the borrower's own presentation.</p>
+              <p>Illustrative figures. The certificate, the loan’s definitions and the 200 loans are assumed for the example; the covenant test, the add-back cap, the treatment of acquisitions and any cure period are terms of each facility agreement, which governs over the borrower’s own presentation. The ECB guidance is addressed to credit institutions and is shown as a benchmark, not as a rule that binds a fund.</p>
               <ul>
                 <li>The facility agreement (assumed terms): leverage, total debt to EBITDA, may not exceed 5.00x on each test date; EBITDA may add back synergies and restructuring costs up to 20% of reported EBITDA together, and includes acquired businesses only for acquisitions closed within the test period.</li>
                 <li>ECB, Guidance on leveraged transactions (May 2017), Section 3 n. 7: any enhancements to EBITDA should be duly justified and reviewed by a function independent of the front office. Section 5: for most industries, leverage above 6.0 times total debt to EBITDA raises concerns. Section 6: systems should flag weak covenant features, including significant headroom, and track any covenant breach; a breach of a material financial covenant triggers an assessment of financial difficulty and an impairment test. <a href="https://www.bankingsupervision.europa.eu/ecb/pub/pdf/ssm.leveraged_transactions_guidance_201705.en.pdf" rel="noopener">Source</a></li>
+                <li>ECB Banking Supervision, Supervisory priorities for 2027-29 (November 2026): targeted follow-up on banks’ risk management for fund financing, and an on-site inspection campaign on fund financing, asset-based lending and non-bank exposures. <a href="https://www.bankingsupervision.europa.eu/ecb/pub/pdf/ssm.supervisory_priorities202611.en.pdf" rel="noopener">Source</a></li>
+                <li>Financial Stability Board, Report on Vulnerabilities in Private Credit (6 May 2026): growing use of EBITDA adjustments may understate headline leverage; typical leverage is reported at 5 to 6 times debt to EBITDA, possibly closer to 7 times without adjustments. <a href="https://www.fsb.org/uploads/P060526.pdf" rel="noopener">Source</a></li>
               </ul>
               <p class="fig-sources-asof">As of 1 December 2026. Illustrative figures; not legal advice.</p>
             </div>
           </details>
         </figure>
+        <div class="case-how" role="group" aria-labelledby="how-covenants">
+          <h3 class="case-how-title" id="how-covenants">How Ruth works here</h3>
+          <dl>
+            <div><dt>Goal</dt><dd>Portfolio managers must know which borrowers are in breach while the fund can still act.</dd></div>
+            <div><dt>Data</dt><dd><span class="case-how-k">Inside:</span> credit agreements and amendments, compliance certificates, financial statements. <span class="case-how-k">Outside:</span> borrowers’ public filings and registers.</dd></div>
+            <div><dt>System</dt><dd>Models extract each loan’s definitions and recalculate every certificate under them as it arrives, flagging the gap.</dd></div>
+            <div><dt>Advice</dt><dd>Definitions and numbers are already reconciled, so Ruth advises on reserving rights, repricing or a cure before the window closes.</dd></div>
+            <div><dt>Control</dt><dd>The fund sets the thresholds and decides each response; every recalculation shows its inputs.</dd></div>
+          </dl>
+        </div>
         <div class="case-nav">
           <a class="case-prev" href="#shareholders"><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg><span class="case-nav-num">13</span> Shareholders</a>
           <a class="case-top" href="#examples-index">All use cases</a>
@@ -538,35 +722,47 @@
         </div>
       </div>
     </section>
-    <section class="case" id="force-majeure" aria-labelledby="case-force-majeure">
+    <section class="case" id="force-majeure" data-for="industrial trading" aria-labelledby="case-force-majeure">
       <p class="case-num" aria-hidden="true">15</p>
       <div class="case-body">
         <h2 id="case-force-majeure">Force majeure</h2>
-        <p class="case-text">A key supplier declares force majeure to an industrial group’s plants in several countries. Whether the supplier is excused depends on each contract’s wording, its notice rules, and the law that governs it. Ruth tests every notice against its contract and governing law and works out what the supplier must still do, so procurement knows which deliveries it can enforce, where to buy elsewhere, and which claims to preserve.</p>
+        <p class="case-text">A supplier declares force majeure on all 1,800 t a month it delivers to an industrial group’s plants in several countries. Read contract by contract, the notice excuses only 590 t: one plant’s clause covers only fire at the seller’s own site, and another plant’s notice arrived two days late. The clause and the notice date matter more than any general doctrine. Ruth reads every contract against the notice, records when it reached each plant, and links each reservation of rights to its clause, so procurement enforces what is still owed.</p>
         <figure class="case-figure" data-figure="force-majeure">
           <div class="fig-plate"><svg class="fig-art" role="img" aria-labelledby="fig-force-majeure-title fig-force-majeure-desc" xmlns="http://www.w3.org/2000/svg"></svg></div>
           <figcaption>
             <p class="fig-title" id="fig-force-majeure-title">One force majeure notice, five supply contracts</p>
-            <p class="fig-desc" id="fig-force-majeure-desc">A supplier declares force majeure after a fire at a sub-supplier’s plant. The buyer holds five contracts, 1,800 t a month, each under its own wording and law. Plant 1 (Swiss law): covered and notified in time, but supply must be allocated pro rata, so 240 of 400 t owed. Plant 2 (German law): covered, but notice came on day 12, not day 10, and relief runs only from the notice date, so the deliveries due before it stay owed: 120 of 300 t. Plant 3 (English law): the clause lists fire at the seller’s own site only, and no general doctrine applies: all 500 t owed. Plant 4 (French law): excused while the event lasts. Plant 5 (New York law): a catch-all, read narrowly: all 350 t owed. In total 1,210 t are owed and 590 t excused; rights are reserved under all five. Illustrative figures.</p>
+            <p class="fig-desc" id="fig-force-majeure-desc">A supplier declares force majeure after a fire at a sub-supplier’s plant. The buyer holds five contracts, 1,800 t a month, each under its own wording and law. Plant 1 (Swiss law): covered and notified in time, but supply must be allocated pro rata, so 240 of 400 t owed. Plant 2 (German law): covered, but notice came on day 12, not day 10, and relief runs only from the notice date, so the deliveries due before it stay owed: 120 of 300 t. Plant 3 (English law): the clause lists fire at the seller’s own site only, and the narrow doctrine of frustration does not help: all 500 t owed. Plant 4 (French law): excused while the event lasts. Plant 5 (New York law): a catch-all, read narrowly: all 350 t owed. In total 1,210 t are owed and 590 t excused; rights are reserved under all five. Illustrative figures.</p>
             <ol class="fig-steps" aria-label="Steps"></ol>
           </figcaption>
           <details class="fig-sources">
             <summary>Sources and assumptions</summary>
             <div class="fig-sources-body">
-              <p>A stylised case with illustrative figures. The clauses are assumed for the example: Plant 1 requires pro rata allocation of available supply, Plant 2 requires notice within 10 days and otherwise gives relief only from the notice date, Plant 3 lists fire at the seller's own site, Plant 4 lists sub-supplier failure, and Plant 5 has only a catch-all. The statutes and cases supply the background rule where a clause is silent.</p>
+              <p>A stylised case with illustrative figures. The clauses are assumed for the example: Plant 1 requires pro rata allocation of available supply, Plant 2 requires notice within 10 days and otherwise gives relief only from the notice date, Plant 3 lists fire at the seller’s own site, Plant 4 lists sub-supplier failure, and Plant 5 has only a catch-all, read narrowly. Where a contract has its own clause, the clause governs; the statutes, the CISG and the cases supply the background rule where it is silent. Whether each contract excludes the CISG is not assumed.</p>
               <ul>
-                <li>Switzerland: Art. 119 OR. Where performance becomes impossible through circumstances the obligor is not responsible for, the claim is extinguished; in a bilateral contract the freed obligor loses its own claim to counter-performance. <a href="https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_119" rel="noopener">Source</a></li>
-                <li>Germany: § 275 BGB. Performance is excluded where it is impossible, and may be refused where it requires effort grossly disproportionate to the creditor's interest. <a href="https://www.gesetze-im-internet.de/bgb/__275.html" rel="noopener">Source</a></li>
+                <li>Switzerland: Art. 119 OR. Where performance becomes impossible through circumstances the obligor is not responsible for, the claim is extinguished; in a bilateral contract the freed obligor loses its own claim to counter-performance. For goods defined only by kind, loss of one source is generally not impossibility, because the obligor can buy elsewhere; pro rata allocation is a term of the contract. <a href="https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_119" rel="noopener">Source</a></li>
+                <li>Germany: § 275 BGB. Performance is excluded where it is impossible, and may be refused where it requires effort grossly disproportionate to the creditor’s interest. <a href="https://www.gesetze-im-internet.de/bgb/__275.html" rel="noopener">Source</a></li>
                 <li>Germany: § 276(1) BGB. Stricter liability may follow from the terms of the obligation, in particular from taking on a guarantee or a procurement risk. <a href="https://www.gesetze-im-internet.de/bgb/__276.html" rel="noopener">Source</a></li>
-                <li>France: art. 1218 Code civil. A temporary impediment suspends performance unless the resulting delay justifies terminating the contract; a permanent impediment terminates it by operation of law. Official text on Légifrance.</li>
-                <li>England: RTI Ltd v MUR Shipping BV [2024] UKSC 18. Freedom of contract governs what a force majeure clause covers (para 41); frustration, the default rule, applies only in a narrow range of changed circumstances and terminates the contract automatically (para 92). <a href="https://caselaw.nationalarchives.gov.uk/uksc/2024/18" rel="noopener">Source</a></li>
-                <li>New York: Kel Kim Corp. v Central Markets, Inc., 70 N.Y.2d 900 (1987). Force majeure clauses are a narrow defence: ordinarily a party is excused only if the clause specifically includes the event, and catch-all words are confined to things of the same kind as those listed. <a href="https://case.law/caselaw/?reporter=ny-2d&amp;volume=70&amp;case=0900-01" rel="noopener">Source</a></li>
+                <li>France: art. 1218 Code civil. A temporary impediment suspends performance unless the resulting delay justifies terminating the contract; a permanent impediment terminates it by operation of law. Official text on Légifrance. <a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000032041431" rel="noopener">Source</a></li>
+                <li>England: RTI Ltd v MUR Shipping BV [2024] UKSC 18 (15 May 2024). Frustration, the default rule of law, applies only in a narrow range of changed circumstances and terminates the contract automatically; force majeure clauses are contractual and can cover wider events with more flexible consequences (para 92). <a href="https://caselaw.nationalarchives.gov.uk/uksc/2024/18" rel="noopener">Source</a></li>
+                <li>New York: Kel Kim Corp. v Central Markets, Inc., 70 N.Y.2d 900 (1987). Force majeure clauses are a narrow defence: ordinarily a party is excused only if the clause specifically includes the event, and catch-all words are confined to things of the same kind as those listed.</li>
+                <li>UN Sales Convention (CISG), Art. 79. A party is exempt from liability for a failure to perform only if it proves the failure was due to an impediment beyond its control that it could not reasonably have avoided or overcome; a failure by a third party it has engaged is treated the same way only if that party would itself be exempt. <a href="https://www.fedlex.admin.ch/eli/cc/1991/307_307_307/de#art_79" rel="noopener">Source</a></li>
+                <li>CISG Advisory Council Opinion No. 7, Exemption of Liability for Damages under Article 79 of the CISG (12 October 2007). A seller is not normally exempt for its own supplier’s failure, with narrow exceptions; a non-advisory, scholarly reading of Art. 79. <a href="https://cisgac.com/wp-content/uploads/2023/02/CISG_Advisory_Council_Opinion_No_7.pdf" rel="noopener">Source</a></li>
                 <li>The five supply contracts: volumes, notice periods and force majeure wording as assumed above.</li>
               </ul>
               <p class="fig-sources-asof">As of 1 December 2026. Illustrative figures; not legal advice.</p>
             </div>
           </details>
         </figure>
+        <div class="case-how" role="group" aria-labelledby="how-force-majeure">
+          <h3 class="case-how-title" id="how-force-majeure">How Ruth works here</h3>
+          <dl>
+            <div><dt>Goal</dt><dd>Procurement must know, plant by plant, what the supplier still owes.</dd></div>
+            <div><dt>Data</dt><dd><span class="case-how-k">Inside:</span> supply contracts, the notice, delivery records. <span class="case-how-k">Outside:</span> authorities’ reports and news on the event, each contract’s governing law.</dd></div>
+            <div><dt>System</dt><dd>Models read each clause against the notice, record when it reached each plant and compute the volume excused and the volume owed.</dd></div>
+            <div><dt>Advice</dt><dd>Each contract is already read, so Ruth advises on every reservation of rights in the days after the notice arrives.</dd></div>
+            <div><dt>Control</dt><dd>Procurement decides what to enforce; each position links to its clause.</dd></div>
+          </dl>
+        </div>
         <div class="case-nav">
           <a class="case-prev" href="#covenants"><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg><span class="case-nav-num">14</span> Covenants</a>
           <a class="case-top" href="#examples-index">All use cases</a>
@@ -575,26 +771,27 @@
       </div>
     </section>
 
-    <section class="case" id="succession" aria-labelledby="case-succession">
+    <section class="case" id="succession" data-for="family" aria-labelledby="case-succession">
       <p class="case-num" aria-hidden="true">16</p>
       <div class="case-body">
         <h2 id="case-succession">Succession</h2>
-        <p class="case-text">A family office manages the wealth of a founder whose children live in three countries and whose assets sit in Switzerland, Germany, the United Kingdom, and the United States. Each country may apply its own succession rules, and some give children a share of the estate that no will can take away. Ruth tests the will and the holding structure against every law that could apply, so the family knows what each heir will receive and where the plan could be challenged.</p>
+        <p class="case-text">A founder domiciled in Switzerland leaves CHF 120m across four countries under a will choosing English law, which reserves nothing for children. A Swiss court applies that choice. A German court can also rule on the whole estate, and Germany’s highest court has refused a chosen law that disinherits a child outright; whether a smaller bequest has the same result is open. If it does, two children are each owed 8.0 more, if the judgment can be enforced. Ruth maps every court, law and enforcement route in one sourced record and advises where the plan holds.</p>
         <figure class="case-figure" data-figure="succession">
           <div class="fig-plate"><svg class="fig-art" role="img" aria-labelledby="fig-succession-title fig-succession-desc" xmlns="http://www.w3.org/2000/svg"></svg></div>
           <figcaption>
             <p class="fig-title" id="fig-succession-title">A will tested against every court that could hear the estate</p>
-            <p class="fig-desc" id="fig-succession-desc">A founder dies domiciled in Switzerland, a German and British national, widowed with three children. The CHF 120.0m estate sits in four countries: a Swiss holding company 60.0, German real estate 24.0, a UK portfolio 18.0 and US securities 18.0. The will leaves 96.0 to A and 12.0 each to B and C, and chooses the law of England and Wales. Without that choice, Swiss and German courts both apply Swiss law, and each child's reserved share is 20.0, so B and C are each 8.0 short. With the choice, a Swiss court applies English law, which has no reserved share. A German court can also rule on the whole estate and may keep the Pflichtteil on public policy grounds, so 16.0 in claims stays open there and A could keep 80.0 instead of 96.0. Leaving each child 20.0 gives the same result in either court.</p>
+            <p class="fig-desc" id="fig-succession-desc">A founder dies domiciled in Switzerland, a German and British national, widowed with three children. The CHF 120.0m estate sits in four countries: a Swiss holding company 60.0, German real estate 24.0, a UK portfolio 18.0 and US securities 18.0. The will leaves 96.0 to A and 12.0 each to B and C, and chooses the law of England and Wales. Without that choice, Swiss and German courts both apply Swiss law, and each child’s reserved share is 20.0, so B and C are each 8.0 short. With the choice, a Swiss court applies English law, which has no reserved share. A German court can also rule on the whole estate and may keep the Pflichtteil on public policy grounds, so 16.0 in claims stays open there and A could keep 80.0 instead of 96.0, if the judgment can be enforced. Leaving each child 20.0 gives the same result in either court.</p>
             <ol class="fig-steps" aria-label="Steps"></ol>
           </figcaption>
           <details class="fig-sources">
             <summary>Sources and assumptions</summary>
             <div class="fig-sources-body">
-              <p>A stylised case. Amounts in CHF m. The founder is widowed, made no lifetime gifts and leaves no debts; tax is left out. Whether a German court finds the case closely enough connected to Germany to refuse the chosen law is for that court to decide on the facts; the figure shows the claims that would then be open.</p>
+              <p>A stylised case. Amounts in CHF m. The founder is widowed, made no lifetime gifts and leaves no debts. Tax is left out of the figure, but it does not depend on the law chosen: UK inheritance tax can apply to UK assets and, for a long-term UK resident, to assets worldwide, and US estate tax can apply to US-situs assets of a non-resident. Whether a German court finds the case closely enough connected to Germany to refuse the chosen law is for that court; the figure shows the claims that would then be open. Recognition of a German judgment in Switzerland is limited by Art. 96 IPRG.</p>
               <ul>
                 <li>Switzerland: Art. 86 IPRG. The courts of the last domicile have jurisdiction over the estate. <a href="https://www.fedlex.admin.ch/eli/cc/1988/1776_1776_1776/de#art_86" rel="noopener">Source</a></li>
-                <li>Switzerland: Art. 90 IPRG (in force since 1 January 2025). The estate of a person last domiciled in Switzerland is governed by Swiss law. <a href="https://www.fedlex.admin.ch/eli/cc/1988/1776_1776_1776/de#art_90" rel="noopener">Source</a></li>
-                <li>Switzerland: Art. 91 para. 1 IPRG (in force since 1 January 2025). A person may submit the estate by will to the law of one of the states of nationality; Swiss citizens cannot set aside the Swiss rules on the freedom to dispose. <a href="https://www.fedlex.admin.ch/eli/cc/1988/1776_1776_1776/de#art_91" rel="noopener">Source</a></li>
+                <li>Switzerland: Art. 90 para. 1 IPRG. The estate of a person last domiciled in Switzerland is governed by Swiss law. <a href="https://www.fedlex.admin.ch/eli/cc/1988/1776_1776_1776/de#art_90" rel="noopener">Source</a></li>
+                <li>Switzerland: Art. 91 para. 1 IPRG (in force in this form since 1 January 2025). A person may submit the estate by will or inheritance contract to the law of one of the states of nationality, held at the time of the disposition or at death; Swiss citizens cannot set aside the Swiss rules on the freedom to dispose. <a href="https://www.fedlex.admin.ch/eli/cc/1988/1776_1776_1776/de#art_91" rel="noopener">Source</a></li>
+                <li>Switzerland: Art. 96 IPRG (in force in this form since 1 January 2025). Foreign decisions on the estate are recognised in Switzerland only in the cases listed, including decisions on land made where it lies. <a href="https://www.fedlex.admin.ch/eli/cc/1988/1776_1776_1776/de#art_96" rel="noopener">Source</a></li>
                 <li>Switzerland: Art. 457 ZGB. Descendants are the nearest heirs; children inherit in equal shares. <a href="https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_457" rel="noopener">Source</a></li>
                 <li>Switzerland: Art. 471 ZGB (since 1 January 2023). The reserved share is half the statutory share. <a href="https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_471" rel="noopener">Source</a></li>
                 <li>Switzerland: Art. 522 ZGB. Heirs who receive less than their reserved share can bring an action for reduction until it is restored. <a href="https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_522" rel="noopener">Source</a></li>
@@ -605,11 +802,23 @@
                 <li>Germany: BGH, judgment of 29 June 2022, IV ZR 110/21. Applying chosen English law breaches German public policy at least where it leaves a child no compulsory share independent of need, in a case with a sufficiently strong connection to Germany. <a href="https://www.rechtsprechung-im-internet.de/jportal/?quelle=jlink&amp;docid=KORE307132022&amp;psml=bsjrsprod.psml&amp;max=true" rel="noopener">Source</a></li>
                 <li>England and Wales: Inheritance (Provision for Family and Dependants) Act 1975, s. 1(1). An application lies only where the deceased died domiciled in England and Wales. <a href="https://www.legislation.gov.uk/ukpga/1975/63/section/1" rel="noopener">Source</a></li>
                 <li>New York: EPTL § 3-5.1(b)(2). The effect of a will on personal property is determined by the law of the jurisdiction where the testator was domiciled at death; § 3-5.1(h) lets a non-domiciliary elect New York law for property in New York. <a href="https://www.nysenate.gov/legislation/laws/EPT/3-5.1" rel="noopener">Source</a></li>
+                <li>United Kingdom: HM Government guidance, Inheritance Tax if you are a long-term UK resident (published 6 April 2025). A person who was UK resident for 10 of the previous 20 tax years is a long-term resident; after leaving, that status continues on a sliding scale, up to 10 tax years for the longest residents. <a href="https://www.gov.uk/guidance/inheritance-tax-if-youre-a-long-term-uk-resident" rel="noopener">Source</a></li>
+                <li>United States: IRS, Estate tax for nonresidents not citizens of the United States (updated 28 June 2026). Filing threshold of USD 60,000 of US-situated assets, not indexed for inflation. <a href="https://www.irs.gov/businesses/small-businesses-self-employed/estate-tax-for-nonresidents-not-citizens-of-the-united-states" rel="noopener">Source</a></li>
               </ul>
               <p class="fig-sources-asof">As of 1 December 2026. Illustrative figures; not legal advice.</p>
             </div>
           </details>
         </figure>
+        <div class="case-how" role="group" aria-labelledby="how-succession">
+          <h3 class="case-how-title" id="how-succession">How Ruth works here</h3>
+          <dl>
+            <div><dt>Goal</dt><dd>The founder and the family office need an estate plan that holds in every court that could hear it.</dd></div>
+            <div><dt>Data</dt><dd><span class="case-how-k">Inside:</span> the will, holdings, structures, residence history. <span class="case-how-k">Outside:</span> the law and case law of each country, the rules on jurisdiction and enforcement.</dd></div>
+            <div><dt>System</dt><dd>The system maps each asset to the courts that could rule and the law each would apply, with the source for every step.</dd></div>
+            <div><dt>Advice</dt><dd>Ruth advises where the plan holds and where it does not, and updates that advice as courts rule.</dd></div>
+            <div><dt>Control</dt><dd>The family decides; the record stays in the family office’s own systems.</dd></div>
+          </dl>
+        </div>
         <div class="case-nav">
           <a class="case-prev" href="#force-majeure"><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg><span class="case-nav-num">15</span> Force majeure</a>
           <a class="case-top" href="#examples-index">All use cases</a>
@@ -618,36 +827,48 @@
       </div>
     </section>
 
-    <section class="case" id="royalties" aria-labelledby="case-royalties">
+    <section class="case" id="royalties" data-for="funds" aria-labelledby="case-royalties">
       <p class="case-num" aria-hidden="true">17</p>
       <div class="case-body">
         <h2 id="case-royalties">Royalties</h2>
-        <p class="case-text">A royalty fund is buying a share of the sales of a marketed drug. The license pays royalties country by country until the last patent or period of regulatory exclusivity ends, and each country protects the drug for a different length of time. Ruth maps every patent, supplementary protection certificate, and exclusivity period against the license’s own definition of the royalty term, so the fund prices the royalties it will actually receive.</p>
+        <p class="case-text">A royalty fund is buying a share of a drug’s sales. The royalty term is not one date but a tree of patents, protection certificates and exclusivity periods that differs by country, and the seller’s model assumes every branch holds. Here USD 108m of USD 606m rests on one German certificate that is already the subject of a nullity action. Ruth maps each protection against the license’s own definition of the royalty term, watches the registers and courts, and shows the fund what it is pricing before it signs.</p>
         <figure class="case-figure" data-figure="royalties">
           <div class="fig-plate"><svg class="fig-art" role="img" aria-labelledby="fig-royalties-title fig-royalties-desc" xmlns="http://www.w3.org/2000/svg"></svg></div>
           <figcaption>
             <p class="fig-title" id="fig-royalties-title">Royalty term mapped country by country</p>
-            <p class="fig-desc" id="fig-royalties-desc">A royalty fund buys royalties on a drug's sales in the US, Germany, France and Italy from January 2027. The license pays in each country until the later of the last valid patent claim covering the product, SPCs included, and the end of regulatory exclusivity. The basic patent expires in July 2029. A US term extension runs to July 2031, 14 years after approval; EU SPCs run to July 2033 and, with 6 months for a completed paediatric plan, to January 2034. Regulatory exclusivity ended earlier: July 2022 in the US, July 2028 in the EU. On the seller's model the fund receives USD 606m: US 270, Germany 168, France 98, Italy 70. A nullity action is pending against the German SPC. If it succeeds, German royalties end with the patent in July 2029: Germany 60, and USD 498m in all.</p>
+            <p class="fig-desc" id="fig-royalties-desc">A royalty fund buys royalties on a drug’s sales in the US, Germany, France and Italy from January 2027. The license pays in each country until the later of the last valid patent claim covering the product, SPCs included, and the end of regulatory exclusivity. The basic patent expires in July 2029. A US term extension runs to July 2031, 14 years after approval; EU SPCs run to July 2033 and, if a 6-month paediatric extension is granted in time, to January 2034. Regulatory exclusivity ended earlier: July 2022 in the US, July 2028 in the EU. On the seller’s model, which assumes the paediatric extension, the fund receives USD 606m: US 270, Germany 168, France 98, Italy 70. A nullity action is pending against the German SPC. If it ends in a final decision against the SPC, German royalties end with the patent in July 2029: Germany 60, and USD 498m in all.</p>
             <ol class="fig-steps" aria-label="Steps"></ol>
           </figcaption>
           <details class="fig-sources">
             <summary>Sources and assumptions</summary>
             <div class="fig-sources-body">
-              <p>A stylised case: the product, dates and amounts are fictional. Royalties in USD m, undiscounted. The license's definitions of the royalty term and of a valid claim are assumed for the example. The EU pharmaceutical reform (procedure 2023/0132(COD)) was adopted by the Council on 28 September 2026 and by Parliament on 25 November 2026 and awaits publication in the Official Journal. It sets new protection periods for medicines authorised under it; even its longest, 12 years, would end before this product's SPCs.</p>
+              <p>A stylised case: the product, dates and amounts are fictional. Royalties in USD m, undiscounted. The license’s definitions of the royalty term and of a valid claim, including that invalidity requires a final decision, are assumed for the example; many real licenses also reduce royalties by a step-down when generics enter or a valid claim ends, and offset third-party royalties, and this one is assumed to do neither. The EU pharmaceutical reform (procedure 2023/0132(COD)) was adopted by the Council on 28 September 2026 and by Parliament on 25 November 2026 and awaits publication in the Official Journal. It sets new protection periods for medicines authorised under it, not for this product’s 2018 authorisation; even its longest, 11 years, would end before this product’s SPCs. The proposed unitary SPC reform is not adopted.</p>
               <ul>
                 <li>EU: Regulation (EC) No 469/2009 on supplementary protection certificates for medicinal products. Art. 3 (conditions, including a basic patent in force protecting the product), Art. 13(1) to (3) (duration: the period from patent application to first EU authorisation, less 5 years, at most 5 years, plus 6 months under the paediatric regulation), Art. 15(1)(a) (invalidity where granted contrary to Art. 3). <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02009R0469-20190701" rel="noopener">Source</a></li>
-                <li>EU: Regulation (EC) No 1901/2006 on medicinal products for paediatric use, Art. 36(1): a six-month extension of the SPC where the application includes the results of all studies under an agreed paediatric investigation plan. <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32006R1901" rel="noopener">Source</a></li>
-                <li>EU: Directive 2001/83/EC, Art. 10(1): a generic may rely on the reference product's data after 8 years and reach the market after 10 years from the initial authorisation, 11 years with a significant new indication in the first 8 years. <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02001L0083-20250101" rel="noopener">Source</a></li>
-                <li>EU pharmaceutical reform: Legislative Observatory, procedure 2023/0132(COD), status and dates of adoption. <a href="https://oeil.secure.europarl.europa.eu/oeil/en/procedure-file?reference=2023/0132(COD)" rel="noopener">Source</a></li>
+                <li>EU: Regulation (EC) No 469/2009, Art. 7(4): an application to extend the duration of an existing certificate must be lodged not later than two years before it expires. <a href="https://www.wipo.int/wipolex/en/text/473823" rel="noopener">Source</a></li>
+                <li>EU: Regulation (EC) No 1901/2006 on medicinal products for paediatric use, Art. 36: a six-month extension of the SPC where the application includes the results of all studies under an agreed paediatric investigation plan, applied only if the product is authorised in all Member States. <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32006R1901" rel="noopener">Source</a></li>
+                <li>EU: Directive 2001/83/EC, Art. 10(1): a generic may rely on the reference product’s data after 8 years and reach the market after 10 years from the initial authorisation, 11 years with a significant new indication in the first 8 years. <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02001L0083-20250101" rel="noopener">Source</a></li>
+                <li>EU pharmaceutical reform: Legislative Observatory, procedure 2023/0132(COD): Council position published 1 October 2026; Parliament second-reading decision and signature of the final act 25 November 2026; awaiting Official Journal publication. <a href="https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2023/0132(COD)" rel="noopener">Source</a></li>
                 <li>EU pharmaceutical reform: Council of the EU, press release of 28 September 2026 on the adoption of the pharma package and its protection periods. <a href="https://www.consilium.europa.eu/en/press/press-releases/2026/09/28/pharma-package-council-adopts-new-rules-for-a-fairer-and-more-competitive-eu-pharmaceutical-sector/" rel="noopener">Source</a></li>
+                <li>Germany: Patentgesetz § 16a, supplementary protection certificate (nullity under § 16a(2) with § 22). <a href="https://www.gesetze-im-internet.de/patg/__16a.html" rel="noopener">Source</a></li>
                 <li>US: 35 U.S.C. 156(c)(3). Patent term extension: the remaining term after approval plus the extension may not exceed 14 years. <a href="https://www.govinfo.gov/content/pkg/USCODE-2023-title35/html/USCODE-2023-title35-partII-chap14-sec156.htm" rel="noopener">Source</a></li>
                 <li>US: 21 U.S.C. 355(j)(5)(F)(ii). New chemical entity exclusivity: no abbreviated application for 5 years from approval, or 4 years with a certification of patent invalidity or non-infringement. <a href="https://www.govinfo.gov/content/pkg/USCODE-2023-title21/html/USCODE-2023-title21-chap9-subchapV-partA-sec355.htm" rel="noopener">Source</a></li>
-                <li>The license: royalties in each country until the later of the expiry of the last valid claim of a licensed patent covering the product there, SPCs and patent term extensions included, and the end of regulatory exclusivity there. A claim held invalid by a final decision is no longer a valid claim.</li>
+                <li>The license: royalties in each country until the later of the expiry of the last valid claim of a licensed patent covering the product there, SPCs and patent term extensions included, and the end of regulatory exclusivity there. A claim is no longer valid only once a decision holding it invalid is final and no longer open to appeal.</li>
               </ul>
               <p class="fig-sources-asof">As of 1 December 2026. Illustrative figures; not legal advice.</p>
             </div>
           </details>
         </figure>
+        <div class="case-how" role="group" aria-labelledby="how-royalties">
+          <h3 class="case-how-title" id="how-royalties">How Ruth works here</h3>
+          <dl>
+            <div><dt>Goal</dt><dd>The fund prices a royalty stream and decides whether to sign.</dd></div>
+            <div><dt>Data</dt><dd><span class="case-how-k">Inside:</span> the license, the seller’s model, the data room. <span class="case-how-k">Outside:</span> patent and certificate registers, court and patent office dockets, regulatory exclusivity data.</dd></div>
+            <div><dt>System</dt><dd>The system builds each country’s tree of protections, applies the license’s definition of the royalty term and ties each cash flow to its protection.</dd></div>
+            <div><dt>Advice</dt><dd>Each protection is already tied to cash flows, so when a challenge is filed, Ruth advises on its effect on value at once.</dd></div>
+            <div><dt>Control</dt><dd>The fund sets the assumptions and decides the price; every branch shows its source.</dd></div>
+          </dl>
+        </div>
         <div class="case-nav">
           <a class="case-prev" href="#succession"><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg><span class="case-nav-num">16</span> Succession</a>
           <a class="case-top" href="#examples-index">All use cases</a>
@@ -656,32 +877,43 @@
       </div>
     </section>
 
-    <section class="case" id="outsourcing" aria-labelledby="case-outsourcing">
+    <section class="case" id="outsourcing" data-for="banks insurers" aria-labelledby="case-outsourcing">
       <p class="case-num" aria-hidden="true">18</p>
       <div class="case-body">
         <h2 id="case-outsourcing">Outsourcing</h2>
-        <p class="case-text">A bank’s European entities rely on hundreds of technology providers. Under the EU’s Digital Operational Resilience Act, each of those contracts must contain specific terms, and contracts that support critical or important functions must contain more. Ruth reads every contract against the terms the regulation requires and the function it supports, so the bank closes the gaps that matter most before its supervisor reviews them.</p>
+        <p class="case-text">A bank’s EU entities hold 300 contracts for technology services. Under DORA each must contain set terms, and contracts for critical or important functions must contain more. The same contracts sit in a register of information that supervisors use as their own data, including to designate critical providers. Ruth reads every contract against the required terms and its register entry, so a gap in the text and an error in the register are found together, and the 23 critical contracts without an exit strategy or full audit rights are fixed first.</p>
         <figure class="case-figure" data-figure="outsourcing">
           <div class="fig-plate"><svg class="fig-art" role="img" aria-labelledby="fig-outsourcing-title fig-outsourcing-desc" xmlns="http://www.w3.org/2000/svg"></svg></div>
           <figcaption>
             <p class="fig-title" id="fig-outsourcing-title">Three hundred contracts, read against the terms DORA requires</p>
-            <p class="fig-desc" id="fig-outsourcing-desc">A bank’s EU entities hold 300 contracts for ICT services, 64 of them supporting critical or important functions as marked in the register of information. A sample of ten is read clause by clause: nine terms every contract needs under Art. 30(2) DORA, and six more under Art. 30(3) where the function is critical or important. Across all 300, each contract is placed by its worst gap: 9 critical contracts have no exit strategy, 14 have limited audit rights, 6 lack other critical terms, 76 lack a term every contract needs, and 195 meet every term. Ruth puts the 23 critical contracts without an exit strategy or full audit rights first. If 120 contracts counted as critical or important, 56 more would owe the Art. 30(3) terms and the count would rise to 65.</p>
+            <p class="fig-desc" id="fig-outsourcing-desc">A bank’s EU entities hold 300 contracts for ICT services, 64 of them supporting critical or important functions as marked in the register of information. A sample of ten is read clause by clause: nine terms every contract needs under Art. 30(2) DORA, and six more under Art. 30(3) where the function is critical or important. Across all 300, each contract is placed by its worst gap: 9 critical contracts have no exit strategy, 14 have limited audit rights and no agreed alternative, 6 lack other critical terms, 76 lack a term every contract needs, and 195 meet every term. Ruth puts the 23 critical contracts without an exit strategy or full audit rights first. If 120 contracts counted as critical or important, 56 more would owe the Art. 30(3) terms and the count would rise to 65.</p>
             <ol class="fig-steps" aria-label="Steps"></ol>
           </figcaption>
           <details class="fig-sources">
             <summary>Sources and assumptions</summary>
             <div class="fig-sources-body">
-              <p>A stylised case. The contracts, the counts and the gaps are assumed for the example. DORA sets the terms and the register; ranking gaps by consequence, with exit and audit terms first, is a judgment about supervisory priorities, not a rule in the text. The register’s reporting dates are set by the supervisors and are not shown.</p>
+              <p>A stylised case. The contracts, the counts and the gaps are assumed for the example. DORA sets the terms and the register; ranking gaps by consequence, with exit and audit terms first, is a judgment about supervisory priorities, not a rule in the text. The register’s reporting dates are set by the national supervisors and are not shown: in Luxembourg, for example, the 2026 deadline was 31 March, with quality checks by the European authorities in April.</p>
               <ul>
-                <li>DORA, Regulation (EU) 2022/2554. Art. 30(2): the terms every contract for ICT services must contain. Art. 30(3): the further terms for contracts supporting critical or important functions, among them unrestricted access, inspection and audit rights (e) and exit strategies with a mandatory transition period (f). Art. 3(22): what makes a function critical or important. Art. 28(3): the register of information. Art. 28(8): exit strategies. Applies from 17 January 2025 (Art. 64). <a href="https://eur-lex.europa.eu/eli/reg/2022/2554/oj/eng" rel="noopener">Source</a></li>
+                <li>DORA, Regulation (EU) 2022/2554. Art. 30(2): the terms every contract for ICT services must contain. Art. 30(3): the further terms for contracts supporting critical or important functions, among them unrestricted access, inspection and audit rights, with alternative assurance levels where other clients’ rights are affected (e), and exit strategies with a mandatory transition period (f). Art. 3(22): what makes a function critical or important. Art. 28(3): the register of information. Art. 28(8): exit strategies. Applies from 17 January 2025 (Art. 64). <a href="https://eur-lex.europa.eu/eli/reg/2022/2554/oj/eng" rel="noopener">Source</a></li>
                 <li>Commission Implementing Regulation (EU) 2024/2956: standard templates for the register of information. <a href="https://eur-lex.europa.eu/eli/reg_impl/2024/2956/oj/eng" rel="noopener">Source</a></li>
                 <li>Commission Delegated Regulation (EU) 2024/1773: the policy on contracts for ICT services supporting critical or important functions. <a href="https://eur-lex.europa.eu/eli/reg_del/2024/1773/oj/eng" rel="noopener">Source</a></li>
                 <li>Commission Delegated Regulation (EU) 2025/532: subcontracting of ICT services supporting critical or important functions. <a href="https://eur-lex.europa.eu/eli/reg_del/2025/532/oj/eng" rel="noopener">Source</a></li>
+                <li>European supervisory authorities, designation of critical ICT third-party providers using data from the register of information, 18 November 2025. <a href="https://www.esma.europa.eu/press-news/esma-news/european-supervisory-authorities-designate-critical-ict-third-party-providers" rel="noopener">Source</a></li>
               </ul>
               <p class="fig-sources-asof">As of 1 December 2026. Illustrative figures; not legal advice.</p>
             </div>
           </details>
         </figure>
+        <div class="case-how" role="group" aria-labelledby="how-outsourcing">
+          <h3 class="case-how-title" id="how-outsourcing">How Ruth works here</h3>
+          <dl>
+            <div><dt>Goal</dt><dd>The bank must give supervisors compliant contracts and a correct register, and fix the gaps that matter first.</dd></div>
+            <div><dt>Data</dt><dd><span class="case-how-k">Inside:</span> 300 contracts, the register of information, vendor files. <span class="case-how-k">Outside:</span> DORA, its technical standards, supervisors’ designations of critical providers.</dd></div>
+            <div><dt>System</dt><dd>Models read each contract against the required terms and its register entry, and rank the gaps by the criticality of the function.</dd></div>
+            <div><dt>Advice</dt><dd>Ruth advises on each gap and drafts the amendment from the same record, for the bank’s sign-off.</dd></div>
+            <div><dt>Control</dt><dd>The bank approves each amendment and register change; the work runs inside its perimeter.</dd></div>
+          </dl>
+        </div>
         <div class="case-nav">
           <a class="case-prev" href="#royalties"><svg viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11 1l5 5-5 5"/></svg><span class="case-nav-num">17</span> Royalties</a>
           <a class="case-top" href="#examples-index">All use cases</a>

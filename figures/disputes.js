@@ -243,8 +243,8 @@ export default function disputes(svg, W, opts = {}) {
       text: 'A contingent liability is never recognised, but it is disclosed with a brief description and, where practicable, an estimate of its financial effect, unless the possibility of an outflow is remote. IAS 37 gives no number for remote: the 20% line here is the group’s own convention, set out in its policy.',
       cite: 'IAS 37, paras 27, 28 and 86, as adopted in the EU by Regulation (EU) 2023/1803' },
     { x: W - 10, y: dy - 4, title: 'A ruling changes the treatment',
-      text: 'Contingent liabilities are assessed continually. If an outflow becomes probable for an item previously treated as a contingent liability, a provision is recognised in the period in which the change in probability occurs.',
-      cite: 'IAS 37, para 30, as adopted in the EU by Regulation (EU) 2023/1803' },
+      text: 'Contingent liabilities are assessed continually. If an outflow becomes probable for an item previously treated as a contingent liability, a provision is recognised in the period in which the probability changes. A ruling after the period end that confirms an obligation existing at that date is an adjusting event.',
+      cite: 'IAS 37, para 30 · IAS 10, paras 3 and 9(a)' },
   ];
 
   return {
@@ -256,11 +256,11 @@ export default function disputes(svg, W, opts = {}) {
       { a: 2.8, b: 6, label: 'One consistent basis',
         say: 'Assessed on one basis, each case gets a single position: €43.0m sits where an outflow is more likely than not, €120.2m where it is possible, €40.3m where it is remote.' },
       { a: 6, b: 9.4, label: 'A ruling moves a case',
-        say: 'A ruling on liability on 12 March makes an outflow on an €18.0m case more likely than not, and a withdrawn claim takes €6.5m to remote.' },
+        say: 'Ruth picks up a ruling on liability on 12 March, which makes an outflow on an €18.0m case more likely than not; a withdrawn claim takes €6.5m to remote.' },
       { a: 9.4, b: 11.6, label: 'Provide, disclose, or neither',
-        say: 'IAS 37 sorts the cases: a provision of €61.0m where an outflow is probable, €95.7m disclosed as contingent liabilities, and €46.8m that is remote and needs neither.' },
+        say: 'IAS 37 sorts the cases: €61.0m provided where an outflow is probable, €95.7m disclosed as contingent liabilities, €46.8m remote. A ruling before sign-off can belong to the period just closed.' },
       { a: 11.6, b: 14, label: 'A view the auditors can test',
-        say: 'Each case keeps its reasons, its sources and the date of its last change, so the auditors can test every position.' },
+        say: 'Each case keeps its reasons, its sources and the date of its last change, so management can document its estimate and the auditors can test every position.' },
     ],
     result: {
       value: v => totals(c => endX(c, v))[0], decimals: 1, before: '€', after: 'm', at: 9.8,
@@ -280,8 +280,8 @@ export default function disputes(svg, W, opts = {}) {
         const pc = Math.round(v * 100);
         const [p, d, r] = totals(c => endX(c, v)).map(x => x.toFixed(1));
         if (pc > 50) return `At ${pc}%, an outflow on the €18.0m case is more likely than not, so it is provided for: €${p}m to provide, €${d}m to disclose, €${r}m neither.`;
-        if (pc > 20) return `At ${pc}%, an outflow is possible but not more likely than not, so the €18.0m case stays a disclosed contingent liability: €${p}m to provide, €${d}m to disclose.`;
-        return `At ${pc}%, the €18.0m case falls within the group’s remote line and needs neither a provision nor disclosure: €${p}m to provide, €${r}m neither.`;
+        if (pc > 20) return `At ${pc}%, an outflow is possible but not more likely than not, so the €18.0m case stays a disclosed contingent liability: €${p}m to provide, €${d}m to disclose, €${r}m neither.`;
+        return `At ${pc}%, the €18.0m case falls within the group’s remote line and needs neither a provision nor disclosure: €${p}m to provide, €${d}m to disclose, €${r}m neither.`;
       },
     },
     notes,

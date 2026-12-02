@@ -3,6 +3,7 @@ from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Thread
+import json
 import re
 import unittest
 
@@ -281,7 +282,8 @@ class Pages(unittest.TestCase):
         self.assertNotIn('\u2014', page.locator('main').inner_text())
 
     def test_examples_figures_settle_and_step_with_reduced_motion(self):
-        page = self.visit('/examples/', 200, js=True)
+        # ?all keeps every case on one page, as without JavaScript.
+        page = self.visit('/examples/?all', 200, js=True)
         errors = []
         page.on('pageerror', lambda e: errors.append(str(e)))
         page.reload()
@@ -351,7 +353,7 @@ class Pages(unittest.TestCase):
     }"""
 
     def test_examples_figures_fit_every_screen(self):
-        page = self.visit('/examples/', 200, js=True)
+        page = self.visit('/examples/?all', 200, js=True)
         errors = []
         page.on('pageerror', lambda e: errors.append(str(e)))
         page.reload()
@@ -395,7 +397,7 @@ class Pages(unittest.TestCase):
     }"""
 
     def test_examples_every_step_and_what_if_is_legible(self):
-        page = self.visit('/examples/', 200, js=True)
+        page = self.visit('/examples/?all', 200, js=True)
         errors = []
         page.on('pageerror', lambda e: errors.append(str(e)))
         page.reload()
@@ -419,7 +421,7 @@ class Pages(unittest.TestCase):
         self.assertEqual(errors, [])
 
     def test_examples_figures_meet_the_scene_contract_and_add_up(self):
-        page = self.visit('/examples/', 200, js=True)
+        page = self.visit('/examples/?all', 200, js=True)
         report = page.evaluate("""async slugs => {
           const out = {};
           for (const slug of slugs) {
@@ -470,7 +472,7 @@ class Pages(unittest.TestCase):
         errors = []
         page.on('pageerror', lambda e: errors.append(str(e)))
         page.goto(self.origin + '/examples/#covenants-3')
-        page.wait_for_function("document.querySelectorAll('.case-figure.is-live').length === document.querySelectorAll('[data-figure]').length")
+        page.wait_for_function("document.querySelector('[data-figure=covenants]').closest('.case-figure').classList.contains('is-live')")
         fig = page.locator('[data-figure="covenants"]')
         page.wait_for_function("document.querySelector('[data-figure=covenants] .fig-step[aria-current]')")
         self.assertEqual(fig.locator('.fig-step').nth(2).get_attribute('aria-current'), 'step')
@@ -499,6 +501,124 @@ class Pages(unittest.TestCase):
         self.assertEqual(thumbs.count(), len(self.FIGURES))
         self.assertEqual(errors, [])
 
+    def test_examples_show_one_case_at_a_time(self):
+        page = self.browser.new_page(reduced_motion='reduce', viewport={'width': 1280, 'height': 900})
+        self.addCleanup(page.close)
+        errors = []
+        page.on('pageerror', lambda e: errors.append(str(e)))
+        page.goto(self.origin + '/examples/')
+        page.wait_for_function("document.documentElement.dataset.navReady")
+        shown = "[...document.querySelectorAll('section.case')].filter(s => s.offsetHeight).map(s => s.id)"
+        order = [a.get_attribute('href')[1:] for a in page.locator('#examples-index a').all()]
+        self.assertEqual(page.evaluate(shown), [])
+        self.assertTrue(page.locator('#examples-index').is_visible())
+        page.locator(f'#examples-index a[href="#{order[3]}"]').click()
+        self.assertEqual(page.evaluate(shown), [order[3]])
+        self.assertTrue(page.url.endswith('#' + order[3]))
+        self.assertEqual(page.evaluate('scrollY'), 0)
+        bar = page.get_by_role('navigation', name='Use case', exact=True)
+        self.assertTrue(bar.is_visible())
+        self.assertEqual(bar.locator('.case-bar-pos').inner_text().strip(), f'04 / {len(order):02d}')
+        self.assertIn(page.locator(f'#{order[3]} h2').inner_text(), page.title())
+        bar.locator('.case-bar-next').click()
+        self.assertEqual(page.evaluate(shown), [order[4]])
+        bar.locator('.case-bar-prev').click()
+        self.assertEqual(page.evaluate(shown), [order[3]])
+        page.go_back()
+        self.assertEqual(page.evaluate(shown), [order[4]])
+        bar.locator('.case-bar-all').click()
+        self.assertEqual(page.evaluate(shown), [])
+        self.assertTrue(page.locator('#examples-index').is_visible())
+        self.assertEqual(page.evaluate('document.activeElement.getAttribute("href")'), '#' + order[4])
+        # The first case has no previous; the last case leads on to About.
+        page.goto(self.origin + f'/examples/#{order[-1]}')
+        page.wait_for_function("document.documentElement.dataset.navReady")
+        self.assertTrue(bar.locator('.case-bar-next').is_hidden() or page.evaluate("getComputedStyle(document.querySelector('.case-bar-next')).visibility") == 'hidden')
+        self.assertEqual(page.locator(f'#{order[-1]} .case-nav .case-next').get_attribute('href'), '/about/')
+        # An unknown fragment leaves the view alone; ?all shows everything.
+        page.goto(self.origin + '/examples/?all')
+        page.wait_for_function("document.querySelectorAll('.case-figure.is-live').length === document.querySelectorAll('[data-figure]').length")
+        self.assertEqual(len(page.evaluate(shown)), len(order))
+        self.assertEqual(page.locator('.case-bar').count(), 0)
+        self.assertEqual(errors, [])
+
+    def test_every_case_says_how_ruth_works_here(self):
+        # Five lines per case, from the client's goal to the control it keeps.
+        page_html = (ROOT / 'examples/index.html').read_text(encoding='utf-8')
+        slugs = re.findall(r'<section class="case" id="([a-z-]+)"', page_html)
+        how = json.loads((ROOT / 'tools/how.json').read_text(encoding='utf-8'))
+        self.assertEqual(sorted(k for k in how if k != '_'), sorted(slugs))
+        for slug in slugs:
+            lines = how[slug]
+            self.assertEqual(list(lines), ['goal', 'data', 'system', 'advice', 'control'], slug)
+            for key, text in lines.items():
+                self.assertNotIn('\u2014', text, slug)
+                self.assertLessEqual(len(text.split()), 30, f'{slug} {key}')
+            self.assertRegex(lines['data'], r'^Inside: .+ Outside: .+', slug)
+            self.assertIn('Ruth', lines['advice'], slug)
+        for width in (390, 1440):
+            page = self.browser.new_page(reduced_motion='reduce', viewport={'width': width, 'height': 900})
+            self.addCleanup(page.close)
+            page.goto(self.origin + f'/examples/#{slugs[0]}')
+            page.wait_for_function("document.documentElement.dataset.navReady")
+            panel = page.locator(f'#{slugs[0]} .case-how')
+            self.assertTrue(panel.is_visible(), width)
+            self.assertEqual(panel.get_by_role('heading').inner_text().strip().lower(), 'how ruth works here')
+            self.assertEqual([t.strip().lower() for t in panel.locator('dt').all_inner_texts()],
+                             ['goal', 'data', 'system', 'advice', 'control'])
+            fits = page.evaluate("""s => [...document.querySelectorAll('section.case .case-how')].every(p => {
+                const c = p.closest('section.case'); c.classList.add('is-current');
+                const ok = p.scrollWidth <= p.clientWidth + 1 && p.getBoundingClientRect().right <= innerWidth + 1;
+                if (c.id !== s) c.classList.remove('is-current');
+                return ok; })""", slugs[0])
+            self.assertTrue(fits, width)
+
+    def test_examples_filter_by_kind_of_organization(self):
+        page = self.browser.new_page(reduced_motion='reduce', viewport={'width': 390, 'height': 844}, has_touch=True)
+        self.addCleanup(page.close)
+        page.goto(self.origin + '/examples/')
+        page.wait_for_function("document.documentElement.dataset.navReady")
+        group = page.get_by_role('group', name='Show use cases for')
+        buttons = group.get_by_role('button')
+        self.assertEqual(buttons.count(), 7)
+        self.assertEqual(group.locator('[aria-pressed="true"]').inner_text().strip().lower(), 'all')
+        audiences = {}
+        for path in sorted((ROOT / 'figures').glob('*.json')):
+            for who in json.loads(path.read_text())['for']:
+                audiences.setdefault(who, set()).add(path.stem)
+        for b in buttons.all()[1:]:
+            who = b.get_attribute('data-for')
+            with self.subTest(audience=who):
+                self.assertIn(who, audiences)
+                b.click()
+                self.assertEqual(b.get_attribute('aria-pressed'), 'true')
+                visible = {a.get_attribute('href')[1:] for a in page.locator('#examples-index li:not([hidden]) a').all()}
+                self.assertEqual(visible, audiences[who])
+                self.assertIn(f'for={who}', page.url)
+                self.assertIn(f'{len(visible)} of', page.locator('.case-filter-count').inner_text())
+                box, row = b.bounding_box(), group.bounding_box()
+                self.assertGreaterEqual(box['x'], row['x'] - 1)
+                self.assertLessEqual(box['x'] + box['width'], row['x'] + row['width'] + 1)
+        self.assertLessEqual(page.evaluate('document.documentElement.scrollWidth'), 390)
+        # Within a filter, previous and next stay inside it, and the last case leads back to the filtered index.
+        page.goto(self.origin + '/examples/?for=funds')
+        page.wait_for_function("document.documentElement.dataset.navReady")
+        funds = [a.get_attribute('href')[1:] for a in page.locator('#examples-index li:not([hidden]) a').all()]
+        page.locator(f'#examples-index a[href="#{funds[0]}"]').click()
+        self.assertEqual(page.locator('.case-bar-pos').inner_text().strip()[:7], f'01 / {len(funds):02d}')
+        self.assertEqual(page.locator('.case-bar-next').get_attribute('href'), '#' + funds[1])
+        page.goto(self.origin + f'/examples/?for=funds#{funds[-1]}')
+        page.wait_for_function("document.documentElement.dataset.navReady")
+        last = page.locator(f'#{funds[-1]} .case-nav .case-next')
+        self.assertEqual(last.get_attribute('href'), '#examples-index')
+        self.assertIn('funds', last.inner_text().lower())
+        # A case outside the filter clears it.
+        outside = sorted(set(self.FIGURES) - set(funds))[0]
+        page.goto(self.origin + f'/examples/?for=funds#{outside}')
+        page.wait_for_function("document.documentElement.dataset.navReady")
+        self.assertNotIn('for=funds', page.url)
+        self.assertTrue(page.locator('.case-bar-pos').inner_text().strip().endswith(f'/ {len(self.FIGURES):02d}'))
+
     def test_examples_sources_are_listed_without_javascript(self):
         page = self.visit('/examples/', 200)
         for slug in self.FIGURES:
@@ -515,7 +635,7 @@ class Pages(unittest.TestCase):
         self.addCleanup(page.close)
         errors = []
         page.on('pageerror', lambda e: errors.append(str(e)))
-        page.goto(self.origin + '/examples/')
+        page.goto(self.origin + '/examples/?all')
         fig = page.locator('[data-figure="sanctions"]')
         self.assertNotEqual(fig.get_attribute('data-state'), 'playing')
         fig.scroll_into_view_if_needed()

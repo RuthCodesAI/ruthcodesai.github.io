@@ -253,14 +253,14 @@ export default function tradeFinance(svg, W, opts = {}) {
   // Notes: after the bill of lading's claim, beside the tank's capacity line, after the invoice verdict.
   const notes = [
     { x: Math.min(b0.x1 - 10, ax - 4 + tw(claimText) + 14), y: ly - (short ? 31 : 33), title: 'What a bill of lading proves',
-      text: 'A shipped bill of lading records goods loaded on a named ship on a given date. It is prima facie evidence that the carrier received the goods as described, and conclusive once transferred to a third party in good faith. A bank lends on that statement, so a loading date the vessel’s own track rules out is a finding.',
-      cite: 'Carriage of Goods by Sea Act 1971, Schedule (Hague-Visby Rules), Art. III r. 3, 4 and 7 (United Kingdom)' },
+      text: 'A shipped bill of lading records goods loaded on a named ship on a given date. Under the Hague-Visby Rules it is prima facie evidence that the carrier received the goods as described, and the carrier cannot disprove it against a good-faith third-party holder. A bank paying under a documentary credit examines the documents on their face; under its own facility it can test them against the vessel’s track.',
+      cite: 'Carriage of Goods by Sea Act 1971, Schedule (Hague-Visby Rules), Art. III r. 3, 4 and 7 (United Kingdom); ICC, UCP 600, Art. 14(a) and 16' },
     { x: Math.min(b1.x1 - 10, tx(CAPACITY) + 16), y: by - 12, title: 'A receipt pledges real goods',
-      text: 'Under Swiss law, pledging a document of title that represents stored goods creates a pledge over the goods, and transferring it counts as transferring the goods. Receipts for more than the tank holds cannot all be backed, and a good-faith acquirer of the goods themselves prevails over a good-faith holder of the paper.',
-      cite: 'Art. 902(1) and Art. 925 ZGB (Switzerland)' },
+      text: 'Where Swiss law applies, pledging a document of title for stored goods pledges the goods, and transferring it transfers them; a good-faith acquirer of the goods prevails over a good-faith holder of the paper. Swiss conflict rules look to where the goods lie; priority between title holders and claimants on the goods follows the law applicable to them. Receipts for more than the tank holds cannot all be backed.',
+      cite: 'Art. 902(1) and Art. 925 ZGB; Art. 100(1), 101 and 106(3) IPRG; Art. 482 OR (Switzerland)' },
     { x: blocks[2].vx + 14 + tw(docs[2].verdict) + 14, y: blocks[2].vy - 4, title: 'One invoice, one drawing',
-      text: 'A borrowing base facility lends against each invoice once. The borrower represents that every document presented is genuine and not already financed, so the bank’s own record of earlier drawings is the first check. A second drawing on INV-2207 breaches that representation and is an event of default.',
-      cite: 'Facility agreement: representations on presented documents and events of default (terms assumed for the example)' },
+      text: 'A borrowing base facility lends against each invoice once. Drawing conditions typically require that presented documents are genuine and not already financed, so a second drawing on INV-2207 fails a condition and the bank can hold it. A documentary credit works differently: the bank pays on compliant documents and must refuse within five banking days. Singapore’s banks share a registry that matches financings across lenders.',
+      cite: 'Facility agreement: conditions to drawing and representations (terms assumed for the example); ICC, UCP 600, Art. 14(b) and 16; Association of Banks in Singapore, Trade Finance Registry' },
   ];
 
   return {
@@ -270,13 +270,13 @@ export default function tradeFinance(svg, W, opts = {}) {
       { a: 0, b: 2.2, label: 'Documents presented',
         say: 'A trader presents a bill of lading, a warehouse receipt and an invoice to draw USD 31.5m.' },
       { a: 2.2, b: 6, label: 'Bill of lading vs the vessel',
-        say: 'The bill of lading says Vessel 1 loaded at Port A on 14 March, but its position track puts it 620 nautical miles away that day.' },
+        say: 'Ruth compares the bill of lading with the vessel’s position track: loading at Port A on 14 March is ruled out, because the vessel was 620 nautical miles away that day.' },
       { a: 6, b: 9, label: 'Receipt vs the tank',
-        say: 'Tank 4 holds 80,000 t and receipts for 50,000 t are already pledged to other banks, so this receipt claims 20,000 t more than the tank can hold.' },
+        say: 'Tank 4 holds 80,000 t and the operator’s register shows receipts for 50,000 t already outstanding and pledged, so this receipt claims 20,000 t more than the tank can hold.' },
       { a: 9, b: 11.8, label: 'Earlier drawings compared',
-        say: 'Invoice INV-2207, for the same cargo, was already financed in a drawing on 2 February.' },
-      { a: 11.8, b: 14, label: 'Flagged before the bank pays',
-        say: 'All three findings are flagged at presentation, and the drawing is held before any money moves.' },
+        say: 'Ruth matches invoice INV-2207 against every earlier drawing in the bank’s own record: the same cargo was already financed on 2 February and cannot back a second drawing.' },
+      { a: 11.8, b: 14, label: 'Held before the bank pays',
+        say: 'All three findings reach the credit officer at presentation, each with the facility clause it engages. The drawing is held for the officer’s sign-off before any money moves.' },
     ],
     result: {
       value: DRAWING, decimals: 1, before: 'USD ', after: 'm', at: 12.0,

@@ -7,6 +7,8 @@
  * and gives the reader the one variable the case turns on. Reduced motion shows
  * each step's settled frame.
  */
+import { initNav } from './examples-nav.js?v=2026-uc6';
+
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const span = (t, a, b) => clamp((t - a) / (b - a));
 const out = x => 1 - Math.pow(1 - x, 3);
@@ -70,6 +72,7 @@ async function mount(fig) {
   let built = null, width = 0, t = 0, playing = false, resume = false, seen = false, raf = 0, last = 0;
   let v = 0, vTarget = 0, vFrom = 0, vStart = 0, vRaf = 0, what = false, sayKey = '', openNote = -1;
   let markers = null;
+  let pendingStep = null;
 
   function maxH() {
     return Math.round(Math.max(320, innerHeight * .8 - 40));
@@ -90,6 +93,8 @@ async function mount(fig) {
     if (!seen && !reduce.matches) t = 0;
     else if (!seen) t = built.duration;
     render();
+    // A step asked for while the case was hidden plays once it is drawn.
+    if (pendingStep !== null) { const i = pendingStep; pendingStep = null; go(i, false); }
   }
 
   /* Steps: one row of five; arrow keys move between them. */
@@ -123,6 +128,7 @@ async function mount(fig) {
   }
 
   function go(i, link) {
+    if (!built) { pendingStep = i; return; }
     seen = true;
     resetWhat();
     const s = built.steps[i];
@@ -307,7 +313,8 @@ async function mount(fig) {
   }
 
   function frame(now) {
-    t = Math.min(built.duration, t + Math.min(.05, (now - last) / 1000));
+    // A frame's timestamp can precede the moment play() started; never run time backwards.
+    t = Math.min(built.duration, t + clamp((now - last) / 1000, 0, .05));
     last = now;
     if (t >= built.duration) playing = false;
     render();
@@ -398,6 +405,24 @@ function visibleBox(svg) {
   return x1 > x0 ? { x: x0, y: y0, width: x1 - x0, height: y1 - y0 } : null;
 }
 
+// Crop each thumbnail to the marks actually visible in its final frame (text is
+// hidden in thumbnails; faded or unused marks do not count). A thumbnail can only
+// be measured while the index is on screen, so this runs again when it returns.
+const uncropped = new Set();
+function cropThumbs() {
+  for (const svg of uncropped) {
+    if (!svg.getBoundingClientRect().width) continue;
+    try {
+      const b = visibleBox(svg) || svg.getBBox();
+      if (b.width > 40 && b.height > 20) {
+        const pad = Math.max(b.width, b.height) * .04;
+        svg.setAttribute('viewBox', `${b.x - pad} ${b.y - pad} ${b.width + 2 * pad} ${b.height + 2 * pad}`);
+      }
+    } catch {}
+    uncropped.delete(svg);
+  }
+}
+
 async function thumbs() {
   const links = document.querySelectorAll('.case-index a[href^="#"]');
   await Promise.all([...links].map(async a => {
@@ -414,23 +439,27 @@ async function thumbs() {
       const s = scene(svg, W, { thumb: true });
       s.render(s.duration, s.control ? s.control.value : 0);
       svg.setAttribute('viewBox', `0 0 ${W} ${s.H}`);
-      // Crop to the marks that are actually visible in the final frame
-      // (text is hidden in thumbnails; faded or unused marks do not count).
-      requestAnimationFrame(() => {
-        try {
-          const b = visibleBox(svg) || svg.getBBox();
-          if (b.width > 40 && b.height > 20) {
-            const pad = Math.max(b.width, b.height) * .04;
-            svg.setAttribute('viewBox', `${b.x - pad} ${b.y - pad} ${b.width + 2 * pad} ${b.height + 2 * pad}`);
-          }
-        } catch {}
-      });
+      uncropped.add(svg);
+      requestAnimationFrame(cropThumbs);
       svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
       a.closest('.case-index')?.classList.add('has-thumbs');
     } catch (e) { console.warn(`thumb ${name}:`, e); }
   }));
 }
 
-Promise.all([...document.querySelectorAll('[data-figure]')].map(mount)).then(followHash);
+// One case at a time: the navigation shows a case, the player opens it at a step.
+let pending = null;
+const nav = initNav({
+  onCase: (slug, step) => {
+    if (step === undefined) return;
+    const p = players.get(slug);
+    if (p) p.go(step); else pending = [slug, step];
+  },
+  onIndex: () => cropThumbs(),
+});
+Promise.all([...document.querySelectorAll('[data-figure]')].map(mount)).then(() => {
+  if (!nav) followHash();
+  else if (pending) players.get(pending[0])?.go(pending[1]);
+});
 thumbs();
-addEventListener('hashchange', followHash);
+if (!nav) addEventListener('hashchange', followHash);

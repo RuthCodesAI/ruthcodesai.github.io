@@ -1,8 +1,12 @@
 {
   "title": "A compliance certificate, recalculated under the loan",
+  "for": [
+    "funds",
+    "banks"
+  ],
   "desc": "A borrower certifies EBITDA of 66.0: 40.0 as reported, plus 12.0 of synergies, 6.0 of restructuring costs and 8.0 for a business acquired after the test date. On that basis leverage is 300.0 ÷ 66.0 = 4.55x against a 5.00x maximum, with 9.1% headroom. The loan’s own definition caps synergies and restructuring together at 20% of reported EBITDA, 8.0, and gives no credit for the acquisition. EBITDA under the loan is 48.0 and leverage 6.25x: a breach, 25% beyond the limit. Applied to 200 loans, each under its own terms, the same method moves the portfolio from no breaches, 29 loans on watch (headroom under 15%) and 171 comfortable, to 6 breaches, 37 on watch and 157 comfortable. Illustrative figures.",
   "sources": {
-    "note": "Illustrative figures. The certificate, the loan's definitions and the 200 loans are assumed for the example; the covenant test, the add-back cap and the treatment of acquisitions are terms of each facility agreement, which governs over the borrower's own presentation.",
+    "note": "Illustrative figures. The certificate, the loan’s definitions and the 200 loans are assumed for the example; the covenant test, the add-back cap, the treatment of acquisitions and any cure period are terms of each facility agreement, which governs over the borrower’s own presentation. The ECB guidance is addressed to credit institutions and is shown as a benchmark, not as a rule that binds a fund.",
     "items": [
       {
         "text": "The facility agreement (assumed terms): leverage, total debt to EBITDA, may not exceed 5.00x on each test date; EBITDA may add back synergies and restructuring costs up to 20% of reported EBITDA together, and includes acquired businesses only for acquisitions closed within the test period."
@@ -10,6 +14,14 @@
       {
         "text": "ECB, Guidance on leveraged transactions (May 2017), Section 3 n. 7: any enhancements to EBITDA should be duly justified and reviewed by a function independent of the front office. Section 5: for most industries, leverage above 6.0 times total debt to EBITDA raises concerns. Section 6: systems should flag weak covenant features, including significant headroom, and track any covenant breach; a breach of a material financial covenant triggers an assessment of financial difficulty and an impairment test.",
         "url": "https://www.bankingsupervision.europa.eu/ecb/pub/pdf/ssm.leveraged_transactions_guidance_201705.en.pdf"
+      },
+      {
+        "text": "ECB Banking Supervision, Supervisory priorities for 2027-29 (November 2026): targeted follow-up on banks’ risk management for fund financing, and an on-site inspection campaign on fund financing, asset-based lending and non-bank exposures.",
+        "url": "https://www.bankingsupervision.europa.eu/ecb/pub/pdf/ssm.supervisory_priorities202611.en.pdf"
+      },
+      {
+        "text": "Financial Stability Board, Report on Vulnerabilities in Private Credit (6 May 2026): growing use of EBITDA adjustments may understate headline leverage; typical leverage is reported at 5 to 6 times debt to EBITDA, possibly closer to 7 times without adjustments.",
+        "url": "https://www.fsb.org/uploads/P060526.pdf"
       }
     ],
     "asof": "1 December 2026"

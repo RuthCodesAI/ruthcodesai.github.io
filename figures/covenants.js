@@ -271,12 +271,12 @@ export default function covenants(svg, W, opts = {}) {
     { x: Math.min(colW - 10, ex(70) + 46), y: barY(5) + BH / 2, title: 'The loan’s own definition',
       text: 'A financial covenant is tested on the loan’s definitions, not the borrower’s. Here EBITDA may add back synergies and restructuring costs only up to 20% of reported EBITDA together, and an acquisition counts only if it closed within the test period. The certificate applied neither limit.',
       cite: 'Facility agreement: definition of EBITDA and the leverage covenant (terms assumed for the example)' },
-    { x: calcW + 16, y: (wide ? levTop + 4 : levTop) - 4, title: 'What supervisors expect',
-      text: 'Euro area bank supervisors expect any enhancement to EBITDA to be justified and reviewed by a function independent of the front office. For most industries, total debt above 6.0 times EBITDA raises concerns. Under the loan’s definition this borrower is at 6.25x.',
+    { x: calcW + 16, y: (wide ? levTop + 4 : levTop) - 4, title: 'What bank supervisors expect',
+      text: 'The ECB guidance is addressed to banks and does not deal expressly with fund borrowers, but it is the benchmark a bank financing a fund will use. It expects any enhancement to EBITDA to be justified and reviewed independently of the front office, and treats total debt above 6.0 times EBITDA as a concern for most industries. Under the loan’s definition this borrower is at 6.25x.',
       cite: 'ECB, Guidance on leveraged transactions (May 2017), Section 3 n. 7 and Section 5' },
     { x: px0 + portHead.length * 7.04 + 16, y: py0 - 4, title: 'Breaches and thin headroom',
-      text: 'The same guidance expects banks’ systems to flag weak covenant features, including significant headroom, and to track any covenant breach. A breach of a material financial covenant calls for an assessment of financial difficulty and an impairment test.',
-      cite: 'ECB, Guidance on leveraged transactions (May 2017), Section 6' },
+      text: 'The same guidance expects banks’ systems to flag weak covenant features, including significant headroom, and to track any covenant breach, and a breach of a material financial covenant calls for an assessment of financial difficulty. The ECB’s priorities for 2027 to 2029 add an on-site campaign on fund financing, so banks lending to funds will be examined on these exposures.',
+      cite: 'ECB, Guidance on leveraged transactions (May 2017), Section 6 · ECB, Supervisory priorities 2027-29 (November 2026)' },
   ];
 
   return {
@@ -290,9 +290,9 @@ export default function covenants(svg, W, opts = {}) {
       { a: 6, b: 8.6, label: 'Leverage recalculated',
         say: 'EBITDA under the loan is 48.0, so leverage is 6.25x: a breach, 25% beyond the limit.' },
       { a: 8.6, b: 11.6, label: 'Two hundred loans, one method',
-        say: 'Applied to 200 loans, each under its own terms, the same method recalculates every certificate’s headroom.' },
+        say: 'Applied to 200 loans, each under its own terms, the same method recalculates every certificate’s headroom as it arrives, and each flag goes to a person for sign-off.' },
       { a: 11.6, b: 14, label: 'Breaches found early',
-        say: `The portfolio moves from no breaches and ${before[1]} loans on watch to ${after[0]} breaches and ${after[1]} on watch, found before anyone relies on the certificates.` },
+        say: `The portfolio moves from no breaches and ${before[1]} loans on watch to ${after[0]} breaches and ${after[1]} on watch, found while the fund can still negotiate a waiver or a cure.` },
     ],
     result: {
       value: leverage, decimals: 2, before: '', after: 'x', at: 7.8,

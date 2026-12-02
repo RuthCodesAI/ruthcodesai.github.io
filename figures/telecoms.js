@@ -278,9 +278,9 @@ export default function telecoms(svg, W, opts = {}) {
       { a: T.pass, b: T.read, label: 'Control passes down the chain',
         say: 'A majority of Sub-holding 2 gives the investor indirect control of Opcos C, D and E, which licences and contracts usually treat as a change of control although no operator’s shares change hands.' },
       { a: T.read, b: T.sum, label: 'Each licence and contract read',
-        say: 'Reading each licence, financing and supply contract shows who must consent: regulators in three countries, two foreign-investment reviews, lenders at C, at E and under the group facility, and six suppliers.' },
+        say: 'Each document’s own test is applied to the deal: consent or notice from regulators in three countries, two foreign-investment reviews, lenders at C, at E and under the group facility, and six suppliers.' },
       { a: T.sum, b: T.end, label: 'Every consent, before signing',
-        say: 'In all, 14 consents must be obtained, and knowing them before signing lets the parties write them into the conditions and the timetable.' },
+        say: 'In all, 14 consents. Ruth recalculates the count whenever the stake, the structure or a national rule changes, keeping the conditions and timetable current for sign-off.' },
     ],
     result: {
       value: v => Math.round(total(v)), decimals: 0, before: '', after: '', at: T.sum + .4,
@@ -297,7 +297,7 @@ export default function telecoms(svg, W, opts = {}) {
         const p = Math.round(v);
         if (kCTL(v) > .5) return `A ${p}% stake gives the investor control of Sub-holding 2 and, through it, of Opcos C, D and E, so 14 consents are needed before signing.`;
         if (kFDI(v) > .5) return `A ${p}% stake stays below control, so the licences and change-of-control clauses are not triggered, but it passes the 25% foreign-investment threshold: 3 consents, counting the group facility.`;
-        return `A ${p}% stake triggers neither control nor the foreign-investment threshold, so only the group facility’s disposal clause needs the lenders’ consent.`;
+        return `A ${p}% stake is below the thresholds assumed here, so only the group facility’s disposal clause needs the lenders’ consent. Real regimes can reach lower stakes, so each country’s test still needs checking.`;
       },
     },
     notes,
@@ -313,8 +313,8 @@ const NOTE = {
   },
   fdi: {
     title: 'Foreign-investment screening',
-    text: 'Screening regimes catch stakes well below control. In the UK, for example, a person gains control of an entity when their shareholding rises above 25%, above 50%, or to 75% or more. Thresholds, covered sectors and whether filing is mandatory differ from country to country.',
-    cite: 'UK National Security and Investment Act 2021, s. 8(2), as an example',
+    text: 'Screening regimes can reach stakes below majority control. In the UK a person gains control of a qualifying entity by crossing 25%, 50% or 75% of shares or votes, by acquiring the power to secure or block resolutions, or by acquiring an interest that gives material influence over its policy. Thresholds, sectors and whether filing is mandatory differ by country.',
+    cite: 'UK National Security and Investment Act 2021, s. 8(2), (5), (6) and (8), as an example',
   },
   facility: {
     title: 'The group facility',

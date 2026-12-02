@@ -272,14 +272,14 @@ export default function shareholders(svg, W) {
   // Each note sits at the end of the heading of the question it answers.
   const notes = [
     { ...headPos[0], title: 'Who each document binds',
-      text: 'The articles bind the company and every shareholder. The shareholders’ agreement and its side letters are contracts that bind only the families who signed them, and a later agreement between the same parties can vary an earlier one. So the board must approve the transfer and Family B must consent: both are needed.',
-      cite: 'Articles of association; shareholders’ agreement; side letters of 2019 and 2022 (assumed terms)' },
+      text: 'The articles bind the company and every shareholder. The shareholders’ agreement and its side letters bind only the families who signed them; a breach is remedied under the contract, usually in damages, and a later agreement can vary an earlier one. A family bound excessively may refuse to perform the agreement. So the board must approve the transfer and Family B must consent: both are needed.',
+      cite: 'Articles of association; shareholders’ agreement; side letters of 2019 and 2022 (assumed terms) · Art. 27 para. 2 ZGB · BGE 143 III 480' },
     { ...headPos[1], title: 'The window to buy first',
-      text: 'The agreement gives Family B 30 days to buy first on the buyer’s terms. The 2019 letter, a later agreement between the same families, extends that to 60 days. The sale cannot complete before the window closes or Family B waives it.',
-      cite: 'Shareholders’ agreement, right of first refusal; side letter of 2019 (assumed terms)' },
+      text: 'The agreement gives Family B 30 days to buy first on the buyer’s terms, and the later 2019 letter extends that to 60. For shares the period is set by contract; the statutory rules on pre-emption rights apply to land. Completing before the window closes breaches the agreement and exposes Family A to damages.',
+      cite: 'Shareholders’ agreement, right of first refusal; side letter of 2019 (assumed terms) · Art. 681 ff. ZGB' },
     { ...headPos[2], title: 'Refusal at the real value',
-      text: 'Where the articles restrict transfers of registered shares, a Swiss company may refuse approval only for an important reason stated in the articles, or by offering to take the shares over at their real value at the time of the request. The court at the company’s seat can be asked to fix that value, which need not equal net asset value.',
-      cite: 'Art. 685b para. 1 and 5 OR (Switzerland)' },
+      text: 'Where the articles restrict transfer of registered shares, the company may refuse consent for an important reason named in the articles, or by offering to take the shares over at their real value when the request was made. If it does not refuse within three months, consent is deemed given. The acquirer can ask the court to fix the real value, which is not net asset value.',
+      cite: 'Art. 685b para. 1, 5 and Art. 685c para. 3 OR · BGE 120 II 259 · BGE 145 III 351' },
   ];
 
   return {
@@ -291,11 +291,11 @@ export default function shareholders(svg, W) {
       { a: 2.8, b: 5.8, label: 'Clauses that conflict',
         say: 'Two pairs of clauses conflict: the agreement gives Family B 30 days to buy first where the 2019 letter gives 60, and the articles price the shares at net asset value where the agreement matches the buyer’s offer.' },
       { a: 5.8, b: 8.8, label: 'Which clause governs',
-        say: 'The articles bind the company and every shareholder while the agreement and the letters bind only the families, so both consents are needed, and the later 2019 letter sets the window at 60 days.' },
+        say: 'The articles bind the company and every shareholder, so both consents are needed. The agreement and the letters bind only the families, and the later 2019 letter sets the window at 60 days.' },
       { a: 8.8, b: 11.6, label: 'Each side’s position',
-        say: 'On price, Family B relies on net asset value from audited accounts, CHF 36m, and Family A on the buyer’s offer, CHF 48m, which leaves CHF 12m in dispute.' },
-      { a: 11.6, b: 14, label: 'The case before any letter',
-        say: 'Before anyone writes, the case is set: notice on day 0, a 60-day window for Family B, the sale with both consents, and CHF 12m on price to negotiate or decide.' },
+        say: 'Family B relies on net asset value, CHF 36m, and Family A on the offer, CHF 48m. Ruth tests both against Art. 685b OR: a takeover is at real value, which a court can fix, so neither figure is certain.' },
+      { a: 11.6, b: 14, label: 'Every clock, one record',
+        say: 'Ruth keeps the clocks: notice on day 0, Family B’s 60-day window, the company’s three months to answer the request, and CHF 12m on price to negotiate or decide, each with a sign-off and a record.' },
     ],
     result: {
       value: v => gapAt(v), decimals: 0, before: 'CHF ', after: 'm', at: 10.9,
