@@ -172,9 +172,7 @@ export function initSiteMenu() {
   // Full-viewport Swiss archival monograph menu overlay.
   const entries = [
     { num: '01', label: 'Home', sub: 'Sovereign legal infrastructure', href: '/' },
-    { num: '02', label: 'About', sub: 'Architecture & how Ruth operates', href: '/about/' },
-    { num: '03', label: 'Use cases', sub: 'Eighteen use cases, figure by figure', href: '/examples/' },
-    { num: '04', label: 'Team', sub: 'Jonas Hertner & Joel Niklaus', href: '/team/' },
+    { num: '02', label: 'Privacy', sub: 'How Ruth handles your data', href: '/privacy/' },
   ];
 
   const sheet = document.createElement('div');
@@ -226,9 +224,7 @@ export function initSiteMenu() {
       </nav>
       <div class="site-menu-foot">
         ${waitlistTrigger}
-        <div class="menu-foot-links">
-          <a class="menu-privacy" href="/privacy/"${isCurrent('/privacy/') ? ' aria-current="page"' : ''}>Privacy</a>
-        </div>
+        <div class="menu-foot-links"></div>
       </div>
     </div>
   `;
