@@ -139,9 +139,16 @@ function initThemeSwitcher(isHome, menuFootLinks) {
 }
 
 export function initSiteMenu() {
+  if (document.getElementById('site-menu-toggle')) return;
   const masthead = document.querySelector('body > .masthead');
   const nav = masthead?.querySelector('.site-nav');
-  if (!masthead || !nav || document.getElementById('site-menu-toggle')) return;
+  // A page without a site nav (the public site before launch) gets no menu,
+  // only the theme switch in its footer.
+  if (!masthead || !nav) {
+    document.documentElement.classList.add('no-menu');
+    initThemeSwitcher(document.body.hasAttribute('data-design'), null);
+    return;
+  }
 
   document.documentElement.classList.add('has-menu-js');
 

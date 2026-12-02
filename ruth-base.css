@@ -880,6 +880,29 @@ body[data-menu-open="true"] {
   }
 }
 
+/* Before launch the public site has no menu. On the homepage the light/dark
+   switch then shows at every size as quiet text, bottom left, where the
+   background is plain. Reading pages keep it in the colophon. */
+.no-menu body[data-design] .home-theme-foot {
+  display: flex;
+}
+
+.no-menu body[data-design] .home-theme-foot .theme-switch {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--quiet);
+  opacity: .88;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.no-menu body[data-design] .home-theme-foot .theme-switch:is(:hover, :focus-visible) {
+  color: var(--ink);
+  opacity: 1;
+}
+
 /* Compact phone landscape (e.g. 667x375): transform monograph sheet into a
    single-screen 3-column Swiss architectural spread so nothing clips off-screen. */
 @media (max-height: 520px) {

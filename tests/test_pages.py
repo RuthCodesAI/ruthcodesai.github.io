@@ -10,7 +10,6 @@ import unittest
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-ROUTES = [('Privacy', '/privacy/')]
 
 
 class PagesHandler(SimpleHTTPRequestHandler):
@@ -49,25 +48,12 @@ class Pages(unittest.TestCase):
         return page
 
     def assert_navigation(self, page, *, home=False):
-        navigation = page.get_by_role('navigation', name='Site', exact=True)
-        links = navigation.get_by_role('link')
-        self.assertEqual([(a.inner_text(), a.get_attribute('href')) for a in links.all()], ROUTES)
+        # Before launch the public site has no menu: the wordmark leads home.
+        self.assertEqual(page.get_by_role('navigation', name='Site', exact=True).count(), 0)
+        self.assertEqual(page.locator('.menu-toggle, #site-menu').count(), 0)
         brand = page.get_by_role('banner').get_by_role('link', name='Ruth', exact=True)
-        if home:
-            self.assertEqual(brand.count(), 0)
-        else:
+        if not home:
             self.assertEqual(brand.get_attribute('href'), '/')
-            self.assertEqual(brand.locator('svg').count(), 1)
-        for width in (320, 390, 768, 1440):
-            with self.subTest(width=width):
-                page.set_viewport_size({'width': width, 'height': 900})
-                right = navigation.bounding_box()
-                self.assertLessEqual(right['x'] + right['width'], width + 1)
-                if home:
-                    continue
-                left = brand.bounding_box()
-                self.assertGreaterEqual(left['x'], 0)
-                self.assertLess(left['x'] + left['width'], right['x'])
 
     def test_nested_missing_page_uses_reading_edition_and_recovers(self):
         page = self.visit('/no/such/citation/', 404)
@@ -124,6 +110,23 @@ class Pages(unittest.TestCase):
         self.assertIn('Sitemap: https://ruth.codes/sitemap.xml', robots.locator('body').inner_text())
         sitemap = (ROOT / 'sitemap.xml').read_text(encoding='utf-8')
         self.assertEqual(re.findall(r'<loc>([^<]+)</loc>', sitemap), ['https://ruth.codes/', 'https://ruth.codes/privacy/'])
+
+    def test_no_menu_but_light_dark_switch_at_every_size(self):
+        for route in ('/', '/privacy/'):
+            for width, height in ((320, 640), (390, 844), (768, 1024), (1440, 900)):
+                with self.subTest(route=route, width=width):
+                    page = self.browser.new_page(viewport={'width': width, 'height': height}, reduced_motion='reduce')
+                    self.addCleanup(page.close)
+                    page.goto(self.origin + route)
+                    switch = page.locator('.theme-switch:visible')
+                    switch.first.wait_for()
+                    self.assertEqual(switch.count(), 1)
+                    self.assertEqual(page.locator('.menu-toggle, #site-menu').count(), 0)
+                    box = switch.bounding_box()
+                    self.assertTrue(0 <= box['x'] and box['x'] + box['width'] <= width, box)
+                    before = page.evaluate('document.documentElement.dataset.ruthTheme || ""')
+                    switch.click()
+                    self.assertNotEqual(page.evaluate('document.documentElement.dataset.ruthTheme || ""'), before)
 
     def test_private_pages_are_not_public(self):
         # About, Use cases and Team are shown only through the private preview.
